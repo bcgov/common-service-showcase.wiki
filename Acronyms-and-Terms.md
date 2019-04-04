@@ -3,6 +3,8 @@
 ## General Acronyms
 
 * CLP - Common Login Page
+* RFC - Request for Change
+* RFD - Request for Deployment
 
 ## WebADE
 
