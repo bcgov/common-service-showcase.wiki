@@ -1,5 +1,7 @@
-## Natural Resources Get Token  
-**Table of Contents**   
-[[acronyms and terms]]   
-[[common services list]]  
-[[getting started]]   
+# Natural Resources Get Token Wiki
+
+## Table of Contents
+
+* [[Acronyms and Terms]]
+* [[Common Services List]]
+* [[Getting Started]]
