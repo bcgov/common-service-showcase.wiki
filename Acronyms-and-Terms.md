@@ -5,6 +5,7 @@
 * CLP - Common Login Page
 * RFC - Request for Change
 * RFD - Request for Deployment
+* [WCC](https://www.oracle.com/technetwork/middleware/webcenter/content/overview/index.html) - Oracle WebCenter Content
 
 ## WebADE
 
