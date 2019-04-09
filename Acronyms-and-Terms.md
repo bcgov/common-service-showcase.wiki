@@ -1,5 +1,3 @@
-# Acronyms and Terms
-
 ## General Acronyms
 
 * CLP - Common Login Page
