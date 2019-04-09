@@ -1,6 +1,4 @@
-# Natural Resources Get Token Wiki
-
-## Table of Contents
+# NR-Get-Token Wiki Table of Contents
 
 * [Acronyms and Terms](Acronyms-and-Terms)
 * [Common Services List](Common-Services-List)
