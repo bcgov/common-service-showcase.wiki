@@ -1,12 +1,15 @@
-# Getting Started Notes  
+# Getting Started Notes
+
 > for on-boarding to Common Services  
 
-## Purpose of this Getting Started page  
+## Purpose of this Getting Started page
+
 Document how to get a Common Services client application up and running from an idea to Production.  
 
 Some steps are not required if you already have an application in the pipeline and just want to add/use a common service.  
 
-## Notes for the Showcase Team 
+## Notes for the Showcase Team
+
 - Learn about common services, high level synopsis of the service, will need fine grained detail on things such as the endpoints and the scopes (security) and what WebADE configuration is required to use the service (SERVICE_CLIENT scripts etc), possibly what environments the services are available in?  Notes on setting up discussions with Enterprise Architects?  Is there an approval process to use a common service?
 
 ## All steps required to become a client/consumer of a Common Service.
@@ -126,4 +129,3 @@ High level, rest of process....
 - At this point, you could start coding.    
 - Different paths such as current NRS path (STASH, RFC/RFD scheduled, Jenkins). Maybe document how to get a java web app into INT?  
 - Open Shift path: what is needed to continue on in Open Shift world - getting GitHub going, get Open Shift environments etc.  
-

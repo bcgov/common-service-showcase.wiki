@@ -3,5 +3,6 @@
 * [Acronyms and Terms](Acronyms-and-Terms)
 * [Common Services List](Common-Services-List)
 * [Getting Started](Getting-Started)
+* [Get-Token Architecture](Get-Token-Architecture)
 * [Product Roadmap](Product-Roadmap)
 * [WebADE Access](WebADE)
