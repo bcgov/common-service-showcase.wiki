@@ -10,7 +10,7 @@ This app will be a front end access point for authorized IDIR users to request a
 
 GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
 
-## A - Foundational setup
+## Foundational setup
 * Openshift
 * Keycloak Realm
      - Routes
@@ -19,7 +19,7 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
 * DNS forwarding (apps.nrs.gov.bc.ca/int/getok)
 * Pipeline
 
-## B - GETOK - Front End ALPHA  
+## A - GETOK - Front End ALPHA  
 * Setup front end application using
      - Vue (progressive JavaScript framework - includes webpack)
      - Vuetify (material design component framework)
@@ -29,14 +29,14 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
 * Submit JSON for <app> and GETOK_SERVICE password
 * Validate JSON schema 
 
-## C - GETOK - Front End BETA
+## B - GETOK - Front End BETA
 * Complete a user friendly form (replace having to write the webade config manually)
 * minimal backend for serving pages and connecting to the webade rest api (protects the password of the webade GETOK_SERVICE client)
 * display the JSON output
 * (optional) copy or download the JSON to go through the current process with Stash, RFDs and App Deliveries Jenkins deployment Job
 * Submit JSON directly
 
-## D - GETOK  - API ALPHA
+## C - GETOK  - API ALPHA
 * setup a backend using
      - node.js
      - backend will make calls out to the webade rest api
@@ -50,7 +50,7 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
      - create password protected file and provide it to the front end application as a download link
      - email the user with a access code to open the file
 
-## E - GETOK - Create Roles and track users in Database
+## D - GETOK - Create Roles and track users in Database
 * setup a database 
 * user request for GETOK Administrator role
      - submit their IRS URL, RFC URL, Approvers
@@ -59,7 +59,7 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
 * Developer role and Application Administrator role can 
      - validate and submit JSON for creating or updating webade configuration using the GETOK_SERVICE client
 
-## F - GETOK - API BETA
+## E - GETOK - API BETA
 * Accept form data from the front end
 * Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)
 * logic to build or compose and validate, 
