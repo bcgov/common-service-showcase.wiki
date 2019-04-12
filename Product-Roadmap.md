@@ -31,7 +31,7 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
 
 ## C - GETOK - Front End BETA
 * Complete a user friendly form (replace having to write the webade config manually)
-* (placeholder for entering items to backlog) minimal backend for serving pages and connecting to the webade rest api (protects the password of the webade GETOK_SERVICE client)
+* minimal backend for serving pages and connecting to the webade rest api (protects the password of the webade GETOK_SERVICE client)
 * display the JSON output
 * (optional) copy or download the JSON to go through the current process with Stash, RFDs and App Deliveries Jenkins deployment Job
 * Submit JSON directly
