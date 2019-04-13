@@ -19,7 +19,7 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
 * DNS forwarding (apps.nrs.gov.bc.ca/int/getok)
 * Pipeline
 
-## A - GETOK - Front End ALPHA  
+## v0.0.1-alpha - GETOK - Front End ALPHA  
 * Setup front end application using
      - Vue (progressive JavaScript framework - includes webpack)
      - Vuetify (material design component framework)
@@ -28,16 +28,20 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
 * Data Visualization of WebADE Configuration 
 * Submit JSON for \<app\> with the GETOK_SERVICE password
 
-## B - GETOK - Front End BETA
+## v0.0.2-alpha - GETOK - Front End BETA
 * Complete a user friendly form (replace having to write the webade config manually)
-* minimal backend for serving the Bearer Authorization Token to the front end web page 
-* back end calls get /token OAuth2-API (protects the password of the webade GETOK_SERVICE client)
 * display the JSON output
 * (optional) copy or download the JSON to go through the current process with Stash, RFDs and App Deliveries Jenkins deployment Job  
 * Validation Tests for WebADE Config JSON output  
-* Submit JSON with a call to GETOK API
+* Submit JSON for \<app\> with the GETOK_SERVICE password
 
-## C - GETOK  - API ALPHA
+## v0.0.3-alpha - GETOK - Secure GETOK_SERVICE Password Management
+* minimal backend for serving the Bearer Authorization Token to the front end web page 
+* back end calls get /token OAuth2-API (protects the password of the webade GETOK_SERVICE client)
+* Submit JSON with a call to WEBADE-REST-API using GETOK_SERVICE
+* Login
+
+## v0.0.4-beta - GETOK  - API ALPHA
 * setup a backend using
      - node.js
      - backend will make calls out to the webade rest api
@@ -51,21 +55,18 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
      - create password protected file and provide it to the front end application as a download link
      - email the user with a access code to open the file
 
-## D - GETOK - Create Roles and track users in Database
+## v0.0.5-beta - GETOK - Create Roles and track users in Database
 * setup a database 
 * user request for GETOK Administrator role
      - submit their IRS URL, RFC URL, Approvers
 * IIT approves the request for Administrator role
-* User with Adminstrator role can grant a Developer Role
+* User with Administrator role can grant a Developer Role
 * Developer role and Application Administrator role can 
      - validate and submit JSON for creating or updating webade configuration using the GETOK_SERVICE client
 
-## E - GETOK - API BETA
-* Accept form data from the front end
+## v0.0.6-beta - GETOK - API BETA
 * Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)
-* logic to build or compose and validate, 
-     - ensuring both a well formed JSON file and 
-     - limitations on what a user can make changes to
+* logic to validate what a user can make changes to (can only change their app)
 * /request
 * /create/{env}
 * /validateWebadeConfig
