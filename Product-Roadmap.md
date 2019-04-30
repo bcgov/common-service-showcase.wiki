@@ -28,7 +28,7 @@ GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
 * Data Visualization of WebADE Configuration 
 * Submit JSON for \<app\> with the GETOK_SERVICE password
 
-## v0.0.2-alpha - GETOK - Front End BETA
+## v0.0.2-alpha - GETOK/MSSC - Front End BETA
 * Complete a user friendly form (replace having to write the webade config manually)
 * display the JSON output
 * (optional) copy or download the JSON to go through the current process with Stash, RFDs and App Deliveries Jenkins deployment Job  
