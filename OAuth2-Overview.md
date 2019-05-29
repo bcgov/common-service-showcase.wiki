@@ -12,7 +12,7 @@ We begin the discussion of OAuth security with some basic terminology. Note that
 
 -**Authorization Server:** responsible for issuing OAuth access tokens after the client authenticates
 
--**Resource Owner:** aka **“**the User”; an entity capable of granting access to a protected resource; when the resource owner is a person, it is referred to as an end-user;
+-**Resource Owner:** aka **“the User”**; an entity capable of granting access to a protected resource; when the resource owner is a person, it is referred to as an end-user;
 
 -**Resource Server:** hosts the API; grants access to the API when a valid access token is presented.
 
@@ -20,7 +20,7 @@ We begin the discussion of OAuth security with some basic terminology. Note that
 
 Figure 1 depicts an OAuth abstract authorization flow. Every application that sends requests to a web service is playing the role of a “client”. When making a request to a Web service that is protected by OAuth, the application must obtain an access token and forward the token as part of the API request.
 
-![](./oauth2-grant-flow.png)
+![](./images/oauth2-grant-flow.png)
 
 **Figure 1- OAuth Authorization Flow (Generic)**
 
@@ -94,7 +94,7 @@ Issuing a refresh token is optional. Typically, refresh tokens are only used wit
 
 Figure 2 depicts a flow chart that can be used to match an application to the appropriate grant type. As indicated previously, use of the Implicit Grant Type is no longer recommended.
 
-![](./oauth2_grant-type-decision-tree.png)
+![](./images/oauth2_grant-type-decision-tree.png)
 
 **Figure 2 - Determining the OAuth Grant Type**
 
