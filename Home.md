@@ -7,3 +7,4 @@
 * [Product Roadmap](Product-Roadmap)
 * [WebADE Access](WebADE-Access)
 * [OAuth2 Overview](oauth2-overview)
+* [OAuth2 Developer Guide](oauth2-developer-guide)
