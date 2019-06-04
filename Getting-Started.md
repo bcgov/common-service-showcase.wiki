@@ -1,44 +1,42 @@
-# Getting Started Notes
+## Purpose
 
-> for on-boarding to Common Services  
+Walk a development team through the steps to acquire access to a common service api  
 
-## Purpose of this Getting Started page
+## A. Preparation
 
-Document how to get a Common Services client application up and running from an idea to Production.  
+1. Application Acronym Approval
+- **Assume**: project approval for your application and usage of common services.
+- **Do**: Request approval for an acronym to use to create an entry in [IRS](https://a100.gov.bc.ca/int/IRS)  
+Application Deliveries is responsible for approving application names/acronyms  
+   a. [Launch JIRA](https://apps.nrs.gov.bc.ca/int/jira/)   
+   b. click Create from menu to create and issue  
+   c. choose the Project: **IRS**  
+   d. choose the Issue Type: **Request**  
+   e. Fill in summary: Approve Acronym  
+   f. Fill in Description: Short Name (Acronym), Long Name for your application.  
+   g. Assign to: CSNR Application Delivery CSNR:EX  
 
-Some steps are not required if you already have an application in the pipeline and just want to add/use a common service.  
+2. Application Entered in IRS
+- **Assume**: IRS approval for acronym  
+- **Do**: Create the IRS entry  
+   a. Launch [IRS](https://a100.gov.bc.ca/int/IRS)  
+   b. Click button: Add an Application.  
+   c. Register your Short Name & Long Name plus other details
+   d. review details with a IITD solutions architect to confirm completeness  
 
-## Notes for the Showcase Team
+## B. Acquire Access Token
+1. Have a GETOK Admin create a user for you with access to manage your app and acquire common service API access  
+2. Use [GETOK](https://apps.nrs.gov.bc.ca/getok) to create a service client for your application  
+3. Test your app service client through the [API Store](https://apistore.nrs.gov.bc.ca/store/). On the API Console tab you can paste in the temporary access token that was provided to you by GETOK 
 
-- Learn about common services, high level synopsis of the service, will need fine grained detail on things such as the endpoints and the scopes (security) and what WebADE configuration is required to use the service (SERVICE_CLIENT scripts etc), possibly what environments the services are available in?  Notes on setting up discussions with Enterprise Architects?  Is there an approval process to use a common service?
+## C. Begin Coding
+1. Implement foundational elements
+2. Identify target technologies    
+3. Review showcase applications
+4. Utilize code templates for accessing common service APIs
 
-## All steps required to become a client/consumer of a Common Service.
 
-- Assume: approval for application and usage of common services.
-  Do: Get an acronym from IRS  
-
-   Application Deliveries is responsible for approving application names/acronyms.  
-   url: https://apps.nrs.gov.bc.ca/int/jira/  
-   Create Task from menu  
-   Project: IRS  
-   Issue Type: Request  
-
-   Fill in summary.  
-   Approve Acronym  
-   
-   Fill in Description:  
-   Short Name (Acronym), Long Name for your application.  
-
-   Assign to: CSNR Application Delivery CSNR:EX  
-
-- Assume: IRS approval for acronym  
-  Do: Create the IRS entry.  
-
-     Url: a100.gov.bc.ca/int/IRS  
-     Click button: Add an Application.  
-
-     Register your Short Name & Long Name plus other details.  
-
+## Old process that GETOK is replacing  
 
 - Assume: Acronym approved and registered  
   Do: get application JIRA (task and issue manager), STASH (source code repository), Confluence (documentation hub) setup for project.  
@@ -52,21 +50,6 @@ Some steps are not required if you already have an application in the pipeline a
    Indicate that you want your Acronym application space initialized.  
    
    Assign to: CSNR Application Delivery CSNR:EX  
-
-## 2. Acquire Access Token
-- Have a GETOK Admin create a user for you with access to manage your app and acquire common service API access  
-- Use [GETOK](https://apps.nrs.gov.bc.ca/getok) to create a service client for your application  
-- Test your app service client through the [API Store](https://apistore.nrs.gov.bc.ca/store/). On the API Console tab you can paste in the temporary access token that was provided to you by GETOK 
-
-## 3. Begin Coding
-- At this point, you could start coding.    
-
-
-- Different paths such as current NRS path (STASH, RFC/RFD scheduled, Jenkins). Maybe document how to get a java web app into INT?  
-- Open Shift path: what is needed to continue on in Open Shift world - getting GitHub going, get Open Shift environments etc.  
-
-
-## Old process that GETOK is replacing  
 
     -  Assume: all work areas (JIRA, Bitbucket, Confluence) are set up (links to how to use, how to onboard team members?)  
     Do: Create bitbucket repository for webade scripts  
