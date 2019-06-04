@@ -1,6 +1,6 @@
 ## Purpose
 
-Walk a development team through the steps to acquire access to a common service api  
+Walk a development team through the steps to acquire access to a common service api. The primary target for this is an agile team using the openshift platform.  
 
 ## A. Preparation
 
@@ -31,6 +31,19 @@ Application Deliveries is responsible for approving application names/acronyms
 
 ## C. Begin Coding
 1. Implement foundational elements
+   * Team training (Agile Fundamentals, DevOps 101)
+   * Team Members IDIR accounts and github accounts
+   * Setup GitHub Repo
+   * Access to [RocketChat](https://chat.pathfinder.gov.bc.ca)  
+      * DevOps-Request to add team members to BCGov or BCDevOps org
+      * Request OpenShift projects
+   * Implement Pipeline as code (example []())
+   * Request Keycloak Realms
+Routes
+Application Roles
+grant users ability to use GETOK by entering their IDIR, and the APP Acronym in KeyCloak
+DNS forwarding (apps.nrs.gov.bc.ca/int/getok)
+Pipeline
 2. Identify target technologies    
 3. Review showcase applications
 4. Utilize code templates for accessing common service APIs
