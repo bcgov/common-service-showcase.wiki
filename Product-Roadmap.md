@@ -6,10 +6,6 @@
 - [DOMO](https://github.com/bcgov/nr-document-management-showcase/)  
 - [WORG](https://github.com/bcgov/nr-document-generation-showcase/)  
 
-## Summary
-
-GETOK_SERVICE will be given a WEBADE-REST ProfileRole Application_Administrator
-
 ## Foundational setup
 * Openshift
 * Keycloak Realm
