@@ -1,10 +1,10 @@
-# Roadmap 
+# Showcase Team Roadmap 
 
-GETOK is an application.
-
-The getok-webade-cfg component will create a service client and grant it the webade-rest profilerole of application_administrator.
-
-This app will be a front end access point for authorized IDIR users to request and approve the creation and deployment of webade-cfg files that will in turn create/update webade service clients, profiles, roles and actions.
+## Applications in Scope  
+- [GETOK](https://github.com/bcgov/nr-get-token/)  
+- [MSSC](https://github.com/bcgov/nr-messaging-service-showcase/)  
+- [DOMO](https://github.com/bcgov/nr-document-management-showcase/)  
+- [WORG](https://github.com/bcgov/nr-document-generation-showcase/)  
 
 ## Summary
 
