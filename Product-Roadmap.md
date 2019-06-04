@@ -6,23 +6,16 @@
 - [DOMO](https://github.com/bcgov/nr-document-management-showcase/)  
 - [WORG](https://github.com/bcgov/nr-document-generation-showcase/)  
 
-## Foundational setup
+## [[Foundational setup]]
 * Openshift
 * Keycloak Realm
      - Routes
      - Application Roles
      - grant users ability to use GETOK by entering their IDIR, and the APP Acronym in KeyCloak
-* DNS forwarding (apps.nrs.gov.bc.ca/int/getok)
+* DNS forwarding (https://dlvr-apps.nrs.gov.bc.ca/getok/ --> https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca/)
 * Pipeline
 
-## v0.0.1-alpha - GETOK - Front End ALPHA  
-* Setup front end application using
-     - Vue (progressive JavaScript framework - includes webpack)
-     - Vuetify (material design component framework)
-     - Vuex (state machine)
-     - d3.js (data visualization library)
-* Data Visualization of WebADE Configuration 
-* Submit JSON for \<app\> with the GETOK_SERVICE password
+## [[v0.0.1-alpha]] - GETOK - Front End ALPHA  
 
 ## v0.0.2-alpha - GETOK/MSSC - Front End BETA
 * Complete a user friendly form (replace having to write the webade config manually)
