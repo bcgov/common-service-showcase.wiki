@@ -37,13 +37,23 @@ Application Deliveries is responsible for approving application names/acronyms
    * Access to [RocketChat](https://chat.pathfinder.gov.bc.ca)  
       * DevOps-Request to add team members to BCGov or BCDevOps org
       * Request OpenShift projects
-   * Implement Pipeline as code (example []())
-   * Request Keycloak Realms
-Routes
-Application Roles
-grant users ability to use GETOK by entering their IDIR, and the APP Acronym in KeyCloak
-DNS forwarding (apps.nrs.gov.bc.ca/int/getok)
-Pipeline
+      * Request Keycloak Realms
+   * Implement Pipeline as code (example [GETOK Infrastructure as Code and PR-based Pipeline](https://github.com/bcgov/nr-get-token/tree/master/openshift))
+   * Determine URL and Reverse Proxy design
+```      
+acronym-pr-23-namespace-dev.pathfinder.gov.bc.ca/
+acronym-namespace-dev.pathfinder.gov.bc.ca/pr-23/
+vanityurl.gov.bc.ca/
+acronym.nrs.gov.bc.ca/
+```
+   * DNS forwarding
+      * [Example Request](https://apps.nrs.gov.bc.ca/int/jira/browse/SHOWCASE-55)
+      * Example patterns:
+      ```      
+      apps.nrs.gov.bc.ca/acronym --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
+      vanityurl.gov.bc.ca/ --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
+      acronym.nrs.gov.bc.ca/ --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
+      ```
 2. Identify target technologies    
 3. Review showcase applications
 4. Utilize code templates for accessing common service APIs
