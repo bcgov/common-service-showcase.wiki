@@ -6,14 +6,7 @@
 - [DOMO](https://github.com/bcgov/nr-document-management-showcase/)  
 - [WORG](https://github.com/bcgov/nr-document-generation-showcase/)  
 
-## [[Foundational setup]]
-* Openshift
-* Keycloak Realm
-     - Routes
-     - Application Roles
-     - grant users ability to use GETOK by entering their IDIR, and the APP Acronym in KeyCloak
-* DNS forwarding (https://dlvr-apps.nrs.gov.bc.ca/getok/ --> https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca/)
-* Pipeline
+## [[Getting Started]]
 
 ## [[v0.0.1-alpha]] - GETOK - Front End ALPHA  
 
