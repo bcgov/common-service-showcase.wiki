@@ -8,21 +8,17 @@ Walk a development team through the steps to acquire access to a common service 
 - **Assume**: project approval for your application and usage of common services.
 - **Do**: Request approval for an acronym to use to create an entry in [IRS](https://a100.gov.bc.ca/int/IRS)  
 Application Deliveries is responsible for approving application names/acronyms  
-   a. [Launch JIRA](https://apps.nrs.gov.bc.ca/int/jira/)   
-   b. click Create from menu to create and issue  
-   c. choose the Project: **IRS**  
-   d. choose the Issue Type: **Request**  
-   e. Fill in summary: Approve Acronym  
-   f. Fill in Description: Short Name (Acronym), Long Name for your application.  
-   g. Assign to: CSNR Application Delivery CSNR:EX  
+   a. [Launch JIRA](https://apps.nrs.gov.bc.ca/int/jira/) and click **Create** from menu to create and issue  
+   b. choose the **Project**: **IRS** and the Issue Type: **Request**  
+   c. Fill in **summary**: Approve Acronym  and the **Description**: "Short Name (Acronym), Long Name for your application.  
+   d. Assign to: CSNR Application Delivery CSNR:EX  
 
 2. Application Entered in IRS
 - **Assume**: IRS approval for acronym  
 - **Do**: Create the IRS entry  
-   a. Launch [IRS](https://a100.gov.bc.ca/int/IRS)  
-   b. Click button: Add an Application.  
-   c. Register your Short Name & Long Name plus other details
-   d. review details with a IITD solutions architect to confirm completeness  
+   a. Launch [IRS](https://a100.gov.bc.ca/int/IRS) and click: **Add an Application**.  
+   b. Register your Short Name & Long Name plus other details
+   c. review details with a IITD solutions architect to confirm completeness  
 
 ## B. Acquire Access Token
 1. Have a GETOK Admin create a user for you with access to manage your app and acquire common service API access  
@@ -40,24 +36,25 @@ Application Deliveries is responsible for approving application names/acronyms
       * Request Keycloak Realms
    * Implement Pipeline as code (example [GETOK Infrastructure as Code and PR-based Pipeline](https://github.com/bcgov/nr-get-token/tree/master/openshift))
    * Determine URL and Reverse Proxy design
-```      
-acronym-pr-23-namespace-dev.pathfinder.gov.bc.ca/
-acronym-namespace-dev.pathfinder.gov.bc.ca/pr-23/
-vanityurl.gov.bc.ca/
-acronym.nrs.gov.bc.ca/
-```
+     ```      
+     acronym-pr-23-namespace-dev.pathfinder.gov.bc.ca/
+     acronym-namespace-dev.pathfinder.gov.bc.ca/pr-23/
+     vanityurl.gov.bc.ca/
+     acronym.nrs.gov.bc.ca/
+     ```
    * DNS forwarding
       * [Example Request](https://apps.nrs.gov.bc.ca/int/jira/browse/SHOWCASE-55)
       * Example patterns:
-      ```      
-      apps.nrs.gov.bc.ca/acronym --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
-      vanityurl.gov.bc.ca/ --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
-      acronym.nrs.gov.bc.ca/ --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
-      ```
+     ```      
+     apps.nrs.gov.bc.ca/acronym --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
+     vanityurl.gov.bc.ca/ --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
+     acronym.nrs.gov.bc.ca/ --> acronym-master-namespace-environment.pathfinder.gov.bc.ca/
+     ```
 2. Identify target technologies    
 3. Review showcase applications
 4. Utilize code templates for accessing common service APIs
 
+-------
 
 ## Old process that GETOK is replacing  
 
