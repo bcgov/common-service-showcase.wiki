@@ -20,9 +20,9 @@ We begin the discussion of OAuth security with some basic terminology. Note that
 
 Figure 1 depicts an OAuth abstract authorization flow. Every application that sends requests to a web service is playing the role of a “client”. When making a request to a Web service that is protected by OAuth, the application must obtain an access token and forward the token as part of the API request.
 
-![](./images/oauth2-grant-flow.png)
+![OAuth2 Grant Flow](images/oauth2-grant-flow.png)
 
-**Figure 1- OAuth Authorization Flow (Generic)**
+**Figure 1 - OAuth Authorization Flow (Generic)**
 
 In the next section of this document, OAuth Grant Types are discussed. Grant Types can be thought of as authorization flows that have been tailored and optimized for specific use cases.
 
@@ -94,14 +94,14 @@ Issuing a refresh token is optional. Typically, refresh tokens are only used wit
 
 Figure 2 depicts a flow chart that can be used to match an application to the appropriate grant type. As indicated previously, use of the Implicit Grant Type is no longer recommended.
 
-![](./images/oauth2_grant-type-decision-tree.png)
+![OAuth2 Grant Type Decision Tree](images/oauth2-grant-type-decision-tree.png)
 
 **Figure 2 - Determining the OAuth Grant Type**
 
 ### Other OAuth Resources
 
--   [OAuth 2.0 Simplified](https://aaronparecki.com/oauth-2-simplified/)
+- [OAuth 2.0 Simplified](https://aaronparecki.com/oauth-2-simplified/)
 
--   [OAuth 2.0 Specification](https://oauth.net/2/)
+- [OAuth 2.0 Specification](https://oauth.net/2/)
 
--   [JWT Bearer Tokens](https://tools.ietf.org/html/rfc7523)
+- [JWT Bearer Tokens](https://tools.ietf.org/html/rfc7523)
