@@ -29,14 +29,7 @@ Tokens are issued to an application (client) by an authorization server with the
 
 ## Bearer Tokens
 
-Bearer Tokens are the predominant type of access token used with OAuth 2.0. A Bearer Token is an opaque string (like a GUID) that does not convey any specific meaning. Some authorization servers will issue bearer tokens that are a short string of hexadecimal characters. Others may use structured tokens such as JSON Web Tokens.
-
-## JSON Web Tokens
-
-A JSON Web Token (JWT) is a standards-based method for representing claims securely between two parties. JWT is described in [RFC 7519](https://tools.ietf.org/html/rfc7519). JWTs can be used as OAuth 2.0 Bearer Tokens to encode all relevant parts of an access token within the token itself. This allows the access token to be verified without the requirements for a database lookup, which can be used to improve service scalability.
-
-A JWT can be digitally signed and/or encrypted. If digitally signed, then the information held in the JWT can be verified and trusted. If digitally encrypted, the information within the JWT is kept secret. JWTs can declare the "scope" of the access token, which is a list of things that the holder of the token (the user) is allowed to do. The JWT should not contain any sensitive information. JWTs are digitally signed using the JSON Web Signature (JWS). JSON Web
-Encryption (JWE) is used to encrypt a JWT which provides a way to hide the information in the JWT from third parties.
+Bearer Tokens are the predominant type of access token used with OAuth 2.0. A Bearer Token is an opaque string (like a GUID) that does not convey any specific meaning as described in [RFC 3749](https://tools.ietf.org/html/rfc6749). Some authorization servers will issue bearer tokens that are a short string of hexadecimal characters. Others may use structured tokens such as [JSON Web Tokens](JWT-Overview).
 
 ## Application Registration
 
@@ -57,7 +50,6 @@ This grant type is used for machine-to-machine authentication. The access token 
 includes the following steps:
 
 1. The application (client) authenticates with the authorization server and requests an access token
-
 2. The authorization server authenticates the application, and if valid, issues an access token
 
 ### Authorization Code Grant
@@ -65,11 +57,8 @@ includes the following steps:
 This grant type is used by Web applications running on a server. The authorization code grant is used when an application exchanges an authorization code for an access token. After the user returns to the application via the redirect URL, the application will get the authorization code from the URL and use it to request an access token. This authorization flow includes the following steps:
 
 1. The application opens a browser to send the user to the authorization end-point
-
 2. The user receives an authorization prompt and approves the application’s request
-
 3. The user is redirected back to the application with an authorization code
-
 4. The application exchanges the authorization code for an access token
 
 ### Resource Owner Password Grant
@@ -98,7 +87,4 @@ Figure 2 depicts a flow chart that can be used to match an application to the ap
 ### Other OAuth Resources
 
 - [OAuth 2.0 Simplified](https://aaronparecki.com/oauth-2-simplified/)
-
 - [OAuth 2.0 Specification](https://oauth.net/2/)
-
-- [JWT Bearer Tokens](https://tools.ietf.org/html/rfc7523)

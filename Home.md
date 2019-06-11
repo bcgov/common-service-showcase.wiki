@@ -2,6 +2,7 @@
 
 * [Acronyms and Terms](Acronyms-and-Terms)
 * [Authentication Overview](Authentication-Overview)
+  * [JWT Overview](JWT-Overview)
   * [OAuth2 Overview](oauth2-overview)
   * [OAuth2 WebADE Developer Guide](oauth2-webade-developer-guide)
   * [WebADE Access](WebADE-Access)
