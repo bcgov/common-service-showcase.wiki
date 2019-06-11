@@ -8,13 +8,10 @@ There are a number of documents describing OAuth available on-line. Regretfully,
 
 We begin the discussion of OAuth security with some basic terminology. Note that the terms “application”, “client” and “user” have special meaning in OAuth terminology:
 
--**Application:** aka “the Client”; is an entity that makes authorized resource requests on behalf of the resource owner;
-
--**Authorization Server:** responsible for issuing OAuth access tokens after the client authenticates
-
--**Resource Owner:** aka **“the User”**; an entity capable of granting access to a protected resource; when the resource owner is a person, it is referred to as an end-user;
-
--**Resource Server:** hosts the API; grants access to the API when a valid access token is presented.
+- **Application:** aka “the Client”; is an entity that makes authorized resource requests on behalf of the resource owner;
+- **Authorization Server:** responsible for issuing OAuth access tokens after the client authenticates
+- **Resource Owner:** aka **“the User”**; an entity capable of granting access to a protected resource; when the resource owner is a person, it is referred to as an end-user;
+- **Resource Server:** hosts the API; grants access to the API when a valid access token is presented.
 
 ## OAuth Authorization Flow (Abstract)
 
