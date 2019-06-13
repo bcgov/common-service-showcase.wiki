@@ -1,6 +1,7 @@
-# Showcase Team Roadmap 
+# Showcase Team Roadmap
 
-## Applications in Scope  
+## Applications in Scope
+
 - [GETOK](https://github.com/bcgov/nr-get-token/)
 - [MSSC](https://github.com/bcgov/nr-messaging-service-showcase/)  
 - [DOMO](https://github.com/bcgov/nr-document-management-showcase/)  

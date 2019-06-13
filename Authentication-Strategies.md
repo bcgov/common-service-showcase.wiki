@@ -24,21 +24,21 @@ A good strategy for handling authentication is using a combination of OpenID Con
 
 For login, we use the standard OIDC flow which strongly resembles OAuth 2 authentication flow. Essentially a user is redirected to the authentication provider. Upon successful authentication, the user will be redirected back to the backend server with an authorization code. The backend server uses that code to authorize the user, and yields a session cookie for the frontend user. The backend then redirects the user back to the root of the frontend, where it will use that session to acquire and store the JWT access token, as well as the refresh token into local storage. An abstract visualization of the flow is shown in Figure 1.
 
-![OpenID Connect Flow](images/oidc-flow.png)
+![OpenID Connect Flow](images/authentication/oidc-flow.png)  
 **Figure 1 - OpenID Connect Flow with scope `openid`**
 
 ### Stateless Authorization
 
 Once a user has a JWT and refresh token, they no longer need to concern themselves with the session as that the JWT itself will contain all of the authorization assertions they need to access protected resources if they have permission to do so. As such, the backend endpoint will only need to check that the JWT Bearer token in the Authorization header is valid and contains the correct groups and/or roles. This is shown in Figure 2.
 
-![JWT Access](images/jwt-access.png)
+![JWT Access](images/authentication/jwt-access.png)  
 **Figure 2 - Accessing protected resources via JWT**
 
 ### Refresh Token Flow
 
 As that a JWT token has a short time window before expiry, a user will frequently need to ask for a new JWT token in order to continue to access protected resources. To do this, the frontend should intercept the protected resource call and check if it failed due to an authorization failure. If it is an authorization failure, it should ask the refresh endpoint to issue a new JWT token, and then reattempt the protected resource call, as shown in Figure 3.
 
-![JWT Refresh](images/jwt-refresh.png)
+![JWT Refresh](images/authentication/jwt-refresh.png)  
 **Figure 3 - Refreshing expired JWT with refresh token**
 
 Once a user signs out, the frontend will remove both the JWT access token and refresh token from local storage, thus completing the cycle.

@@ -14,7 +14,7 @@ This configuration JSON can be fetched again via a GET on the same API endpoint.
 
 The application configuration for the new app and service client can be created as a bare-bones webade-cfg. An example is presented below.
 
-```
+```json
 {
     "@type": "http://webade.gov.bc.ca/applicationConfiguration",
     "applicationAcronym": "GETOK",
@@ -53,13 +53,16 @@ The application configuration for the new app and service client can be created 
     "groupAuthorizations": []
 }
 ```
+
 The **applicationAcronym** and **accountName** fields would correspond to the new app being added.
 The **secret** field is described in the "SDK Config setup" section below.
 
 ### Add webade-cfg and structure to Bitbucket project
+
 In the Bitbucket project for 
 
 ### SDK Config setup
+
 The current process for filling variables into deployed components occurs during the Jenkins job promotion process. Components have variables marked with #{}, that correspond to values that are configured in a shared Bitbucket repository called SDK Config.
 
 Repository link: [sdk-config](https://apps.nrs.gov.bc.ca/int/stash/projects/SDK/repos/sdk-config/browse)
@@ -75,7 +78,7 @@ The current convention is that SDK config properties go into **master** under th
 
 For this GETOK application example, the following file was created
 
-```
+```sh
 getok-webade-cfg.properties
 at
 https://apps.nrs.gov.bc.ca/int/stash/projects/SDK/repos/sdk-config/browse/GETOK/
@@ -83,7 +86,7 @@ https://apps.nrs.gov.bc.ca/int/stash/projects/SDK/repos/sdk-config/browse/GETOK/
 
 This name corresponds to the Bitbucket repository where the application configuration JSON is stored. The contents are as below
 
-```
+```sh
 target-slave-name=wii2
 deployer.class=ca.bc.gov.nrs.cd.util.RestDeployer
 
