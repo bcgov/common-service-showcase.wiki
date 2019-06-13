@@ -3,6 +3,7 @@
 * [Acronyms and Terms](Acronyms-and-Terms)
 * [Authentication Strategies](Authentication-Strategies)
   * [JWT Overview](JWT-Overview)
+  * [Keycloak Setup](Keycloak-Setup)
   * [OAuth2 Overview](oauth2-overview)
   * [OAuth2 WebADE Developer Guide](oauth2-webade-developer-guide)
   * [WebADE Access](WebADE-Access)
