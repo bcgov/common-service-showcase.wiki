@@ -9,4 +9,5 @@
 * [Common Services List](Common-Services-List)
 * [Getting Started](Getting-Started)
 * [Get-Token Architecture](Get-Token-Architecture)
+* [Password Generation](Password-Generation)
 * [Product Roadmap](Product-Roadmap)
