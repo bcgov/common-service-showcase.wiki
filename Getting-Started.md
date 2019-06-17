@@ -29,7 +29,7 @@ Application Deliveries is responsible for approving application names/acronyms
 1. Implement foundational elements
    * Team training (Agile Fundamentals, DevOps 101)
    * Team Members IDIR accounts and github accounts
-   * Setup GitHub Repo
+   * [[Setup GitHub Repo]]
    * Access to [RocketChat](https://chat.pathfinder.gov.bc.ca)  
       * DevOps-Request to add team members to BCGov or BCDevOps org
       * Request OpenShift projects
