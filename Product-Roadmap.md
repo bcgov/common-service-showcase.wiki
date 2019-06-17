@@ -17,7 +17,7 @@
      - an environment specific webade configuration is built (passwords are inserted)
      - called the WEBADE-REST-API endpoint "POST applicationConfigurations"
      - confirm successful response from the WEBADE-REST-API
-* secure password generation and encrypted transport
+* [[secure password generation and encrypted transport|Password-Generation]]
 
 ## v0.0.5-beta - GETOK - Create Roles and track users in Database
 * setup a database 
