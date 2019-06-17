@@ -5,6 +5,7 @@
 ## Grant Access  
 3. Add collaborators with "write" access  
 4. Add a collaborator with "admin" access (use a generic team github account such as "bcgov-nr-csst"  
+  a. Login to github as bcgov-nr-csst and accept the invitation to collaborate
 
 ## Protect Your Code
 5. setup branch protection rules  
