@@ -2,22 +2,9 @@
 
 ## Applications in Scope
 
-- [GETOK](https://github.com/bcgov/nr-get-token/)
-- [MSSC](https://github.com/bcgov/nr-messaging-service-showcase/)  
-- [DOMO](https://github.com/bcgov/nr-document-management-showcase/)  
-- [WORG](https://github.com/bcgov/nr-document-generation-showcase/)  
+[GETOK](https://github.com/bcgov/nr-get-token/), [MSSC](https://github.com/bcgov/nr-messaging-service-showcase/), [DOMO](https://github.com/bcgov/nr-document-management-showcase/), [WORG](https://github.com/bcgov/nr-document-generation-showcase/)   
 
-## [[Getting Started]]
-
-## [[v0.0.1-alpha]] - GETOK - Front End ALPHA  
-
-## [[v0.0.2-alpha]] - GETOK/MSSC - Front End BETA  
-
-## v0.0.3-alpha - GETOK - Secure GETOK_SERVICE Password Management
-* minimal backend for serving the Bearer Authorization Token to the front end web page 
-* back end calls get /token OAuth2-API (protects the password of the webade GETOK_SERVICE client)
-* Submit JSON with a call to WEBADE-REST-API using GETOK_SERVICE
-* Login
+## [[Passed Milestones]]
 
 ## v0.0.4-beta - GETOK  - API ALPHA
 * setup a backend using
