@@ -9,7 +9,7 @@
 ## Protect Your Code
 5. setup branch protection rules  
   - [x] Require pull request reviews before merging  
-  - [x] Require status checks to pass before merging  
+  - [x] Require status checks to pass before merging (will need to go back to this after you have built your pipeline stages)   
      - [x] Stage: Deploy - Dev  
      - [x] Stage: RuntimeImages  
 
