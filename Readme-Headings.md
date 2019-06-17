@@ -33,7 +33,7 @@ This repository contains code to \<provide features\>.  It demonstrates how to \
 
 ## Getting Help or Reporting an Issue
 
-To report bugs/issues/features requests, please file an [issue](/issues/new/choose).
+To report bugs/issues/features requests, please file an [issue](../issues/new/choose).
 
 ## How to Contribute
 
