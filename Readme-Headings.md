@@ -1,6 +1,6 @@
 # Purpose of Repo
 
-This repository contains code to <provide features>.  It demonstrates how to <accomplish outcomes>.  The technologies we use for this are: (examples) 
+This repository contains code to \<provide features\>.  It demonstrates how to \<accomplish outcomes\>.  The technologies we use for this are: (examples) 
 - [Node.js](https://nodejs.org/) for the backend server or api  
 - [React.js](https://reactjs.org) for the frontend UI.
 
