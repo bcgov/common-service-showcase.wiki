@@ -1,36 +1,53 @@
-## Create  
-1. GitHub User in the BCGov repo can create new repos  
-2. Create the repo with a descriptive name and select a LICENCE, choose to auto create readme.  
+# GitHub Repo Setup
 
-## Grant Access  
-3. Add collaborators with "write" access  
-4. Add a collaborator with "admin" access (use a generic team github account such as "bcgov-nr-csst"  
-  a. Login to github as bcgov-nr-csst and accept the invitation to collaborate
+In order to set up a high quality GitHub repository, ensure that the following guidelines are considered and implemented.
 
-## Protect Your Code
-5. setup branch protection rules  
-  - [x] Require pull request reviews before merging  
-  - [x] Require status checks to pass before merging (will need to go back to this after you have built your pipeline stages)   
-     - [x] Stage: Deploy - Dev  
-     - [x] Stage: RuntimeImages  
+## Create
 
-## Add Starter Files  
-6. Prime repo with files  
-> README.md - Suggested [[Readme Headings]]  
-LICENSE - [Sample]()  
-CONTRIBUTING.md - [Sample]()  
-CODE-OF-CONDUCT.md - [Sample]()  
-.gitignore - [Sample]()  
-.gitattributes - [Sample]()  
-.editorconfig - [Sample]()  
-_config.yml - [Sample]()  
-7. Create a pull_request_template.md ([Sample]()) in the .github folder
-8. setup the Issue Templates 
+- You will require a GitHub User in the BCGov repo who can create new repos.  
+- Create the repo with a descriptive name and select a LICENCE. Choose to auto create readme.  
 
-## Make it Transparent  
-9. enable the GitHub Wiki for documentation that you want to publish but not version
-10. turn on GitHub Pages pointing to the main readme
+## Grant Access
+
+- Add collaborators with "write" access  
+- Add a collaborator with "admin" access (use a generic team github account such as `bcgov-nr-csst`
+- Login to github as your generic team account such as `bcgov-nr-csst` and accept the invitation to collaborate
+
+## Add Starter Files
+
+- Prime the repository with standard files
+
+| File | Example |
+| --- | --- |
+| CONTRIBUTING.md | [Sample](https://developer.gov.bc.ca/Code-Management/Sample-Contributing-File) |
+| CODE-OF-CONDUCT.md | [Sample](https://developer.gov.bc.ca/Code-Management/Sample-Code-of-Conduct) |
+| LICENSE | [Guidelines](https://developer.gov.bc.ca/Code-Management/Licensing-Your-Project) |
+| README.md | [Sample](https://developer.gov.bc.ca/Code-Management/Sample-Readme-File) |
+| .editorconfig | [Sample](https://github.com/bcgov/nr-get-token/blob/master/.editorconfig) |
+| .gitignore | [Templates](https://github.com/github/gitignore) |
+| .gitattributes | [Sample](https://github.com/bcgov/nr-get-token/blob/master/.gitattributes) |
+| _config.yml | [Sample](https://github.com/bcgov/nr-get-token/blob/master/_config.yml) |
+
+- Create a `pull_request_template.md` in the .github folder ([Sample](https://raw.githubusercontent.com/bcgov/nr-get-token/master/.github/pull_request_template.md))
+- Setup the Issue Templates in the .github folder ([Sample](https://github.com/bcgov/nr-get-token/tree/master/.github/ISSUE_TEMPLATE))
+
+## Make it Transparent
+
+- Enable the GitHub Wiki for documentation that you want to publish but not version
+- Turn on GitHub Pages pointing to the main readme
 
 ## After Development Begins
-11. In Settings --> Webhooks, you don't need to do anything here if you are going to be leveraging this: bcdevops/jenkins-pipeline-shared-lib    - webhooks will be created for you
-12. In Settings --> Security Alerts, select users to be given access to the security tab
+
+- Setup any needed webhooks under Settings --> Webhooks. You will not need to do anything if you are using [BCDevOps/jenkins-pipeline-shared-lib](https://github.com/BCDevOps/jenkins-pipeline-shared-lib) as the webhooks will be created for you automatically.
+- Under Settings --> Security Alerts, select users to be given access to the security tab
+- In the Security tab, consider enabling the Automated security fixes in the top right dropdown menu
+
+## Protect Your Code
+
+This step assumes you have set up a PR based pipeline which will report back to Github the pipeline stages.
+
+- Setup branch protection rules under Settings --> Branches and adding a new rule
+  - Set the branch name pattern to `master` or whatever your main branch will be
+  - [x] Require pull request reviews before merging  
+  - [x] Require status checks to pass before merging
+    - Select the stages that you will want to require passing. Refer to your pipeline for details.
