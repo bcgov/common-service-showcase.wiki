@@ -2,41 +2,43 @@
 
 ## Applications in Scope
 
-[GETOK](https://github.com/bcgov/nr-get-token/), [MSSC](https://github.com/bcgov/nr-messaging-service-showcase/), [DOMO](https://github.com/bcgov/nr-document-management-showcase/), [WORG](https://github.com/bcgov/nr-document-generation-showcase/)   
+[GETOK](https://github.com/bcgov/nr-get-token/), [MSSC](https://github.com/bcgov/nr-messaging-service-showcase/), [DOMO](https://github.com/bcgov/nr-document-management-showcase/), [WORG](https://github.com/bcgov/nr-document-generation-showcase/)
 
-## [[Passed Milestones]]
+## [Passed Milestones](Passed-Milestones)
 
 ## v0.0.4-beta - GETOK  - API ALPHA
-* setup a backend using
-     - node.js
-     - backend will make calls out to the webade rest api
-     - the GETOK_SERVICE will have the profilerole APPLICATION_ADMINISTRATOR
-* backend api will 
-     - validate the JSON
-     - generate the password for each service client in the JSON configuration
-     - an environment specific webade configuration is built (passwords are inserted)
-     - called the WEBADE-REST-API endpoint "POST applicationConfigurations"
-     - confirm successful response from the WEBADE-REST-API
-* [[secure password generation and encrypted transport|Password-Generation]]
+
+- setup a backend using
+  - node.js
+  - backend will make calls out to the webade rest api
+  - the GETOK_SERVICE will have the profilerole APPLICATION_ADMINISTRATOR
+- backend api will
+  - validate the JSON
+  - generate the password for each service client in the JSON configuration
+  - an environment specific webade configuration is built (passwords are inserted)
+  - called the WEBADE-REST-API endpoint "POST applicationConfigurations"
+  - confirm successful response from the WEBADE-REST-API
+- [[secure password generation and encrypted transport|Password-Generation]]
 
 ## v0.0.5-beta - GETOK - Create Roles and track users in Database
-* setup a database 
-* user request for GETOK Administrator role
-     - submit their IRS URL, RFC URL, Approvers
-* IIT approves the request for Administrator role
-* User with Administrator role can grant a Developer Role
-* Developer role and Application Administrator role can 
-     - validate and submit JSON for creating or updating webade configuration using the GETOK_SERVICE client
+
+- setup a database 
+- user request for GETOK Administrator role
+  - submit their IRS URL, RFC URL, Approvers
+- IIT approves the request for Administrator role
+- User with Administrator role can grant a Developer Role
+- Developer role and Application Administrator role can 
+  - validate and submit JSON for creating or updating webade configuration using the GETOK_SERVICE client
 
 ## v0.0.6-beta - GETOK - API BETA
-* Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)
-* logic to validate what a user can make changes to (can only change their app)
-* /request
-* /create/{env}
-* /validateWebadeConfig
-* track events
-     - who, what, when, change comments
-* store configuration changes
-* show the changes that will be made, check for merge conflicts
-* (possibly) delete the configuration after it goes to prod, or maintain it for rollback (maybe?)
 
+- Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)
+- logic to validate what a user can make changes to (can only change their app)
+- /request
+- /create/{env}
+- /validateWebadeConfig
+- track events
+  - who, what, when, change comments
+- store configuration changes
+- show the changes that will be made, check for merge conflicts
+- (possibly) delete the configuration after it goes to prod, or maintain it for rollback (maybe?)
