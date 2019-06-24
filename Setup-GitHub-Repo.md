@@ -5,17 +5,23 @@ In order to set up a high quality GitHub repository, ensure that the following g
 ## Create
 
 - You will require a GitHub User in the BCGov repo who can create new repos.  
-- Create the repo with a descriptive name and select a LICENCE. Choose to auto create readme.  
+- You will need to create a generic collaborator account (i.e. `bcgov-nr-csst`). It will be used to manage the repository, as well as act as a handle for CI/CD reporting.
+  - Your CI/CD chain will require an access token to that generic account. On that account, go into Settings, then Developer settings and look for Personal access tokens. You will need to Generate a new token named `nr-csst-jenkins` with the following permissions (and their respective children permissions):
+    - [x] repo
+    - [x] admin:repo_hook
+    - [x] user
+  - Note: You will only be able to see the generated token **once**. Make sure you save it or you will need to regenerate it if it is lost!
+- Create the repo with a descriptive name and select a LICENSE. Choose to auto create readme.  
 
 ## Grant Access
 
-- Add collaborators with "write" access  
-- Add a collaborator with "admin" access (use a generic team github account such as `bcgov-nr-csst`
+- Add all human collaborators with "write" access
+- Add the generic collaborator account with "admin" access (use a generic team github account such as `bcgov-nr-csst`
 - Login to github as your generic team account such as `bcgov-nr-csst` and accept the invitation to collaborate
 
 ## Add Starter Files
 
-- Prime the repository with standard files
+- Prime the repository with the following standard files
 
 | File | Example |
 | --- | --- |
@@ -44,10 +50,12 @@ In order to set up a high quality GitHub repository, ensure that the following g
 
 ## Protect Your Code
 
-This step assumes you have set up a PR based pipeline which will report back to Github the pipeline stages.
+By adding protections to the codebase, this will prevent any direct commits or PR merges into `master` unless all required CI/CD stages are reporting a pass AND the PR has at least one explicit approval review from the team. This type of gatekeeping helps ensure that code quality is maintained.
+
+This step assumes you have set already set up a PR based pipeline which will report back to Github the pipeline stages.
 
 - Setup branch protection rules under Settings --> Branches and adding a new rule
   - Set the branch name pattern to `master` or whatever your main branch will be
-  - [x] Require pull request reviews before merging  
-  - [x] Require status checks to pass before merging
-    - Select the stages that you will want to require passing. Refer to your pipeline for details.
+    - [x] Require pull request reviews before merging
+    - [x] Require status checks to pass before merging
+      - Select the stages that you will want to require passing. Refer to your pipeline for details.
