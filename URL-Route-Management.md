@@ -4,13 +4,12 @@ As your application matures, you will likely encounter situations where the defa
 
 ## Complexity Factors
 
-As requirements and technologies are introduced to the application, they have the possibility of making the default `/` path strategy no longer work. Below we outline some of the complexity factors that you may encounter, their background, and what the solutions for them are.
+As requirements and technologies are introduced to the application, they have the possibility of making the default `/` path strategy no longer work. Below we outline some of the complexity factors that you may encounter, their background, and what the solutions for them could be.
 
 1. Keycloak
 2. Vanity URL with `/path`
 3. PR Based Pipeline
 4. Multi-Pod Deployment
-5. Reverse Proxy Design
 
 ### Keycloak
 
@@ -49,5 +48,25 @@ Single-pod deployments generally do not have much route issues simply because bo
 
 Openshift routes must be set up in such a way that network traffic is able to reach the right deployment. One of the common methods of handling this problem is to use a reverse proxy design, which is outlined in the next section. Another approach to exposing the services is to have a combination of different domains and paths in order to find the correct deployment. Either approach will need to consider network architecture concerns and a decent understanding of how the pods will be used in the application.
 
-### Reverse Proxy Design
+## Reverse Proxy Design
 
+A reverse proxy is a proxy server that fetches resources from one or more servers on behalf of a client. Effectively the reverse proxy server's main function is to manage the different deployment endpoints and provide clients with one single entrypoint to access those resources.
+
+![Reverse Proxy Flow](images/reverse-proxy-flow.png)  
+**Figure 1 - Example of Reverse Proxy Flow**
+
+One of the advantages of this network pattern is that it provides the ability to easily change the urls and paths in order to fit any imposed pathing or routing constraints by redirecting or rewriting the network traffic as necessary. Some common implementations of reverse proxys include [Caddy](https://caddyserver.com), [Nginx](https://www.nginx.com) and [Apache Http Server](https://httpd.apache.org).
+
+### OpenShift Specifics
+
+As our applications are generally targeted for deployment on OpenShift, we need to ensure that our implementation is compatible with that platform. We want our network traffic from the client to all enter OpenShift through our reverse proxy service with Edge based TLS termination. Internally, we want to proxy the traffic from our reverse proxy to the backend and frontend services by leveraging the internal cluster DNS service. We want our reverse proxy service to be the only thing that is exposed to the internet at large.
+
+While any of the above three reverse proxy solutions can work, we ultimately chose to use Caddy for the following reasons:
+
+- Caddy configuration supports environment variable templating
+- It is written in Go, which makes the pod extremely lightweight and efficient
+- The configuration file of Caddy is generally much simpler to write and understand
+
+We create a new, separate OpenShift deployment config which solely manages the reverse proxy lifecycle. The reverse proxy needs to know about the services it will proxy for and their ports, as well as the base path root that it expects all incoming traffic to have. Here we take advantage of Caddy's environment variable templating to fill in those details upon runtime. The variables can either be embedded into the OpenShift template as a named variable, or can be generated on the Jenkins pipeline as a variable parameter depending on how it is configured.
+
+For more specific details on one of the potential implementations, take a look at the following [example](https://github.com/bcgov/nr-messaging-service-showcase/tree/master/reverse-proxy). You will likely also be interested in the associated OpenShift [build config](https://github.com/bcgov/nr-messaging-service-showcase/blob/master/openshift/reverse-proxy.bc.yaml) and [deployment config](https://github.com/bcgov/nr-messaging-service-showcase/blob/master/openshift/reverse-proxy.dc.yaml) and an example of how a [Jenkinsfile](https://github.com/bcgov/nr-messaging-service-showcase/blob/master/Jenkinsfile) would look like with parameterization.
