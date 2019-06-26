@@ -25,6 +25,16 @@ Lastly, visit the Credentials tab and note down the client secret. You will need
 
 In order to do some access control to restricted actions, we use a role-based authorization system. A user is only able to perform a specific action if they have the associated role. In the interim, we have created a one to one binding between a role and a group. A group will have a set of associated roles, and a user can be a member of a group. By virtue of a user being a member of a group, they will automatically inerit all of the roles that a user has. These roles will be represented in the JWT token and the application uses that as the source of truth on whether they are authorized to use it.
 
+### Realm Management
+
+In order to manage the Keycloak realm(s), you will need to visit one of the following endpoint patterns. Don't forget to remember to swap out `YOURREALM` with whatever your realm is called.
+
+| Stage | URL Pattern |
+| --- | --- |
+| DEV | https://sso-dev.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console |
+| TEST | https://sso-test.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console |
+| PROD | https://sso.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console |
+
 ### Roles
 
 At this time, we have generated a one to one representation of application acronyms with roles. For example, in order to submit an application configuration for the acronym `DOMO`, they must have the `DOMO` role. Roles may be added under the Configure Roles section of the Keycloak admin panel.
