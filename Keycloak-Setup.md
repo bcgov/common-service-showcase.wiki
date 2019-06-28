@@ -31,9 +31,9 @@ In order to manage the Keycloak realm(s), you will need to visit one of the foll
 
 | Stage | URL Pattern |
 | --- | --- |
-| DEV | https://sso-dev.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console |
-| TEST | https://sso-test.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console |
-| PROD | https://sso.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console |
+| DEV | <https://sso-dev.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console> |
+| TEST | <https://sso-test.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console> |
+| PROD | <https://sso.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console> |
 
 ### Roles
 
@@ -44,3 +44,15 @@ At this time, we have generated a one to one representation of application acron
 At this time, we have generated a one to one representation of application acronyms with groups. For example, in order to submit an application configuration for the acronym `DOMO`, the user must be a part of the `DOMO` group. When we create the group, we go into the Role Mappings tab, and ensure that the associated role has been assigned and added into the group.
 
 By virtue of being a member of a group that has the same name as the application acronym in question, the user should be able to submit an application configuration change for the specified application acronym.
+
+## Application Configuration
+
+Once you have your realm set up, you will need to set up your application to leverage Keycloak. While there are many routes, one of the recommended approaches is to use the provided OpenID Connect strategy to handle login and authentication, and then stateless JWT token authorization for protected API endpoint resources.  Before you begin authentication implementation, please ensure you have a working understanding of [Authentication Flow Strategies](Authentication-Strategies), [OAuth2 Flow](oauth2-overview) and [JWT Tokens](JWT-Overview).
+
+In order to ensure there is a way to assert the validity of a JWT token but still keep it relatively easy to parse the payload, we use the RS256 asymmetric signing strategy. This provides us with a strong assertion that a valid JWT has been signed by our Keycloak realm because it was signed by the private key held by Keycloak. In order to verify the signature, we need to make sure that the applications doing the verification are aware of the corresponding public key.
+
+### Public Key insertion
+
+How the public key is handled on the application side depends largely on what language your application is written in, as well as what libraries are leveraging it. For an example on how to encode the public key into a Node.js app using the config library, please take a look at this example [here](https://github.com/bcgov/nr-get-token/tree/master/backend#localjson). For an example on how to insert the public key contents into Openshift as a secret, take a look at [this](https://github.com/bcgov/nr-get-token/tree/master/openshift#secrets) example.
+
+The key thing of note is that when inserting via command line, newlines should not be encoded, but should be visible when invoking the command. This is because the oc cli tool will automatically reinterpret the new lines and serialize them correctly. On the other hand, encoding the value into the config json requires the newlines to be encoded because it does not do any intelligent interpretation.
