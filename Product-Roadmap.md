@@ -2,6 +2,7 @@
 
 ## Applications in Scope
 |Acronym|Name|Type|Vision|Status|
+|---|---|---|---|---|
 |[GETOK](https://github.com/bcgov/nr-get-token/)|Get Token|Standard Application|Enable Self Service Access to Common Services for Developers|TEST|  
 |[MSSC](https://github.com/bcgov/nr-messaging-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|INTEGRATION|   
 |[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|PLANNED|  
