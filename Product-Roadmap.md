@@ -8,7 +8,7 @@
 |[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Current-state Process Documented|  
 |[WORG](https://github.com/bcgov/nr-document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Current-state Process Documented|  
 |[MSSC-API](https://github.com/bcgov/nr-email-microservice/)|Messaging Service Wrapper|Microservice|Can be deployed as a container in your product to enable sending email, and checking the status|Ready for onboarding to Messaging API V1|
-|[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Common Component|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Development underway|   
+|[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Common Component|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Component being pull out into its own Repo for re-use across products|   
 
 
 ## [Passed Milestones](Passed-Milestones)
