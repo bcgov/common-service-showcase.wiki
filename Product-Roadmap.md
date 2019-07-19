@@ -4,11 +4,11 @@
 |Acronym|Name|Type|Vision|Status|
 |---|---|---|---|---|
 |[GETOK](https://github.com/bcgov/nr-get-token/)|Get Token|Standard Application|Enable Self Service Access to Common Services for Developers|TEST|  
-|[MSSC](https://github.com/bcgov/nr-messaging-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|INTEGRATION|   
-|[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|PLANNED|  
-|[WORG](https://github.com/bcgov/nr-document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|PLANNED|  
-|[MSSC-API](https://github.com/bcgov/nr-email-microservice/)|Messaging Service Wrapper|Microservice|Can be deployed as a container in your product to enable sending email, and checking the status|COMPLETE|
-|[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Common Component|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Development|   
+|[MSSC](https://github.com/bcgov/nr-messaging-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|Can send Emails using the INT environment API|   
+|[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Current-state Process Documented|  
+|[WORG](https://github.com/bcgov/nr-document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Current-state Process Documented|  
+|[MSSC-API](https://github.com/bcgov/nr-email-microservice/)|Messaging Service Wrapper|Microservice|Can be deployed as a container in your product to enable sending email, and checking the status|Ready for onboarding to Messaging API V1|
+|[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Common Component|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Development underway|   
 
 
 ## [Passed Milestones](Passed-Milestones)
