@@ -15,9 +15,22 @@ see also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 ## [Passed Milestones](Passed-Milestones)
 For a description of previously completed work by the Common Service Showcase Team see the [Passed Milestones](Passed-Milestones) page.
 
-## v0.0.5-beta - GETOK - Create Roles and track users in Database
+## Work in Progress   
 
-- setup a database 
+### v0.0.5-beta - GETOK - API BETA
+
+- setup a database (using postgresql and [Sequelizejs](http://docs.sequelizejs.com/manual/) for the ORM)  
+- track events  
+     - who, what, when, change comments  
+- store configuration changes  
+- show the changes that will be made  
+- Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)  
+- logic to validate what a user can make changes to (can only change their app)  
+
+### v0.0.6-beta - GETOK - Create Roles and track users in Database
+
+- check for merge conflicts  
+- (possibly) delete the configuration after it goes to prod, or maintain it for rollback (maybe?)  
 - user request for GETOK Administrator role
   - submit their IRS URL, RFC URL, Approvers
 - IIT approves the request for Administrator role
@@ -25,15 +38,11 @@ For a description of previously completed work by the Common Service Showcase Te
 - Developer role and Application Administrator role can 
   - validate and submit JSON for creating or updating webade configuration using the GETOK_SERVICE client
 
-## v0.0.6-beta - GETOK - API BETA
-
-- Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)
-- logic to validate what a user can make changes to (can only change their app)
-- /request
-- /create/{env}
-- /validateWebadeConfig
-- track events
-  - who, what, when, change comments
-- store configuration changes
-- show the changes that will be made, check for merge conflicts
-- (possibly) delete the configuration after it goes to prod, or maintain it for rollback (maybe?)
+### v0.0.7-beta - MSSC - V1.1 Messaging Service   
+- Attempt to make a version of cmsg-messaging-api that runs on openshift and is backwards compatible to the current version  
+- Make the new messaging service operate without need of WebADE  
+- make the new messaging service operate without Oracle UMS
+- setup the shared Keycloak realm for hosting multiple common service "clients"  
+-   
+-   
+- 
