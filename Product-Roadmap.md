@@ -1,4 +1,5 @@
 # Showcase Team Roadmap
+see also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/display/SHOWCASE/Common+Service+Showcase+Team)
 
 ## Applications in Scope
 |Acronym|Name|Type|Vision|Status|
@@ -12,20 +13,7 @@
 
 
 ## [Passed Milestones](Passed-Milestones)
-
-## v0.0.4-beta - GETOK  - API ALPHA
-
-- setup a backend using
-  - node.js
-  - backend will make calls out to the webade rest api
-  - the GETOK_SERVICE will have the profilerole APPLICATION_ADMINISTRATOR
-- backend api will
-  - validate the JSON
-  - generate the password for each service client in the JSON configuration
-  - an environment specific webade configuration is built (passwords are inserted)
-  - called the WEBADE-REST-API endpoint "POST applicationConfigurations"
-  - confirm successful response from the WEBADE-REST-API
-- [[secure password generation and encrypted transport|Password-Generation]]
+For a description of previously completed work by the Common Service Showcase Team see the [Passed Milestones](Passed-Milestones) page.
 
 ## v0.0.5-beta - GETOK - Create Roles and track users in Database
 
