@@ -27,7 +27,7 @@ For a description of previously completed work by the Common Service Showcase Te
 - Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)  
 - logic to validate what a user can make changes to (can only change their app)  
 
-### v0.0.6-beta - GETOK - Create Roles and track users in Database
+### v0.0.6-beta - GETOK - Create Roles and Store users in Database
 
 - check for merge conflicts  
 - (possibly) delete the configuration after it goes to prod, or maintain it for rollback (maybe?)  
@@ -43,6 +43,6 @@ For a description of previously completed work by the Common Service Showcase Te
 - Make the new messaging service operate without need of WebADE  
 - make the new messaging service operate without Oracle UMS
 - setup the shared Keycloak realm for hosting multiple common service "clients"  
--   
+- investigate use of the BC registries delegation  
 -   
 - 
