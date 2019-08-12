@@ -8,6 +8,7 @@
   - [OAuth2 WebADE Developer Guide](oauth2-webade-developer-guide)
   - [WebADE Access](WebADE-Access)
 - [Common Services List](Common-Services-List)
+- [Database](Database)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
 - [Get-Token Architecture](Get-Token-Architecture)
