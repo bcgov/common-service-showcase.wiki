@@ -26,3 +26,10 @@
      - Formal user engagement sessions (demos, observation testing)  
           - Task completion success rate, time to complete, experience  
           - Identify acceptance tests that could be automated (each acceptance test should have a business case for its existence)  
+
+# AAARRRP  
+`Awareness, Acquisition, Activation, Retention, Referral, Revenue, Product`  
+
+"Pick work that has a high AAARRRP score"  
+See the [Introduction to AAARRRP](https://www.slideshare.net/leggetter/an-introduction-to-the-aaarrrp-developer-relations-strategy-framework-and-how-you-can-use-it-devrelcon-london-2016) for an example of how to score your efforts.
+
