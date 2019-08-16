@@ -4,10 +4,15 @@
 We are creating and maintaining this wiki to share what the Common Service Showcase Team has learned while working to support Developer Relations in the Information, Innovation and Technology Division.  
 
 ## What is GETOK?  
-GETOK is fundamentally a tool that help developers gain access to APIs.
+GETOK is fundamentally a tool to automate the process for developers to receive access to APIs that require permission to use.
 
 ## What are Common Services?
-A common service can be many different things. The characteristic they all share is that they were built once to provide benefit many times.  Here are some examples:
+A common service can be many different things. The characteristic they all share is that they were built once to provide benefit many times. Characteristics of a healthy common services are
+- A self-service process for usage is fully documented  
+- A showcase application is available to demonstrate its capabilities    
+- Examples are provided for how to implement the common service  
+
+## Common Service Types  
 ### Common Hosted Services  
 These are running and supported in one location where many applications or people go to us it.
 > EXAMPLE: apps.smtp.gov.bc.ca is an SMTP Server that runs and accepts requests from other applications to send out emails from within the SPANBC Network.  
