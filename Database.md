@@ -51,27 +51,17 @@ This list will be in the format:
     ```
 
 4. Normally you will want to connect to the pod numbered 0. In order to expose the pod's database port locally, you need to create a temporary port-forward to that pod. This can be achieved by doing `oc port-forward -n NAMESPACE patroni-master-0 15432:5432`. The default Postgres port is `5432`, and the previous command forwards that port to `15432` on your local machine.
-5. Once you have a successful port-forward, you may use your database application of choice to connect to the database at the forwarded port.
+5. 
+     1. Once you have a successful port-forward, you may use your database application of choice to connect to the database at the forwarded port.   
+     1. If you have [Postgres installed](https://postgresapp.com/documentation/cli-tools.html), you can open a new terminal window and start psql and connect to the database "getok" using command line:  `psql -h localhost -p 15432 -d getok -U postgres`   
+     1. It will prompt you for a password which you will need to acquire from OpenShift Console --> Resources --> Secrets --> Petroni-Master-Secret (Use the project environment corresponding to the namespace you setup your portforwarding to)  Reveal and copy the super user password to paste back in your terminal window.  
+> At this point you are ready to begin using sql commands.
 
 ## Security Auditing Queries
 
 As of this time, there is no frontend panel designed to provide a view of actions that occured on the GETOK app. However, all critical actions are logged by the application (i.e. someone pushes out an appConfig update). In order to acquire these questions in the event of a security audit, the following lists a couple of projected common SQL queries that may be used.
 
-* What happened between a timeframe
-
-```sql
-select lh."createdAt", u."keycloakId", u."username", a."acronym", lh."env", l."appConfig"
-from lifecycle_history as lh
-inner join "user" as u
-on lh."userId" = u."userId"
-inner join lifecycle as l
-on lh."lifecycleId" = l."lifecycleId"
-inner join acronym as a
-on l."acronymId" = a."acronymId"
-where lh."createdAt" between '2019-08-01' and '2019-08-10'
-```
-
-* What did user x do on getok
+* What did user "IDIR" do on getok?
 
 ```sql
 select lh."createdAt", u."keycloakId", u."username", a."acronym", lh."env", l."appConfig"
@@ -84,3 +74,17 @@ inner join acronym as a
 on l."acronymId" = a."acronymId"
 where u."username" like '%jerho%'
 ```
+
+* What happened between a timeframe?
+
+```sql
+select lh."createdAt", u."keycloakId", u."username", a."acronym", lh."env", l."appConfig"
+from lifecycle_history as lh
+inner join "user" as u
+on lh."userId" = u."userId"
+inner join lifecycle as l
+on lh."lifecycleId" = l."lifecycleId"
+inner join acronym as a
+on l."acronymId" = a."acronymId"
+where lh."createdAt" between '2019-08-01' and '2019-08-20'
+```  
