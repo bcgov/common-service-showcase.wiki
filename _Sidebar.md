@@ -7,6 +7,7 @@
   - [OAuth2 Overview](oauth2-overview)
   - [OAuth2 WebADE Developer Guide](oauth2-webade-developer-guide)
   - [WebADE Access](WebADE-Access)
+- [Coding Style Guide](coding-style-guide)
 - [Common Services List](Common-Services-List)
 - [Database](Database)
 - [Developer Relations](Developer-Relations)
