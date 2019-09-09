@@ -54,7 +54,7 @@ This list will be in the format:
 5. 
      1. Once you have a successful port-forward, you may use your database application of choice to connect to the database at the forwarded port.   
      1. If you have [Postgres installed](https://postgresapp.com/documentation/cli-tools.html), you can open a new terminal window and start psql and connect to the database "getok" using command line:  `psql -h localhost -p 15432 -d getok -U postgres`   
-     1. It will prompt you for a password which you will need to acquire from OpenShift Console --> Resources --> Secrets --> Petroni-Master-Secret (Use the project environment corresponding to the namespace you setup your portforwarding to)  Reveal and copy the super user password to paste back in your terminal window.  
+     1. It will prompt you for a password which you will need to acquire from OpenShift Console --> Resources --> Secrets --> Patroni-Master-Secret (Use the project environment corresponding to the namespace you setup your portforwarding to)  Reveal and copy the super user password to paste back in your terminal window.  
 > At this point you are ready to begin using sql commands.
 
 ## Security Auditing Queries
