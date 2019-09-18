@@ -1,4 +1,26 @@
 # Passed Milestones
+
+## v0.0.6-beta - GETOK - Create Roles and Store users in Database
+
+- check for merge conflicts  
+- (possibly) delete the configuration after it goes to prod, or maintain it for rollback (maybe?)  
+- user request for GETOK Administrator role
+  - submit their IRS URL, RFC URL, Approvers
+- IIT approves the request for Administrator role
+- User with Administrator role can grant a Developer Role
+- Developer role and Application Administrator role can 
+  - validate and submit JSON for creating or updating webade configuration using the GETOK_SERVICE client
+
+## v0.0.5-beta - GETOK - API BETA
+
+- setup a database (using postgresql and [Sequelizejs](http://docs.sequelizejs.com/manual/) for the ORM)  
+- track events  
+     - who, what, when, change comments  
+- store configuration changes  
+- show the changes that will be made  
+- Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)  
+- logic to validate what a user can make changes to (can only change their app)  
+
 ## v0.0.4-beta - GETOK  - API ALPHA
 
 - setup a backend using
