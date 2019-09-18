@@ -28,7 +28,7 @@ There are thousands of libraries in use today that are used to build modern web 
 - Leaflet
 - Python
 ```
-## Shared Best Practices  
-| Best Practice Name | Github Repo | Example | Self-Serve Documentation |
+## Shared Process / Documentation  
+| Name | Github Repo | Example | Self-Serve Documentation |
 | --- | --- | --- | --- |
 |  NR Showcase DevOps Tools | [repo](https://github.com/bcgov/nr-showcase-devops-tools) | [sample sonarqube demo app](https://github.com/bcgov/nr-showcase-devops-tools-demo-sq) | [GitHub Docs](https://github.com/bcgov/nr-showcase-devops-tools/blob/master/tools/README.md) |
