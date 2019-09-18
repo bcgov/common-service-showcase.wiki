@@ -3,9 +3,9 @@
 ### OpenShift Services
 | Service Name | API Gateway | Authentication | Github | Showcase Application | Self-Service Documentation |  
 | --- | --- | --- | --- | --- | --- |   
-|CHES - Common Hosted Email Service|tbd|Keycloak Realm: YAMS|[repo](https://github.com/bcgov/common-hosted-email-service)||[](https://github.com/bcgov/common-hosted-email-service/blob/master/app/README.md)|  
-|GETOK - NR Get Token|tbd|Keycloak Realm: ||n/a||  
-|MSSC - Messaging Service ShowCase|tbd|Keycloak Realm: NR-Showcase ||for CMSG and CHES||  
+|CHES - Common Hosted Email Service|tbd|Keycloak Realm: YAMS|[bcgov/common-hosted-email-service](https://github.com/bcgov/common-hosted-email-service)||Application [README.md](https://github.com/bcgov/common-hosted-email-service/blob/master/app/README.md)|  
+|GETOK - NR Get Token|tbd|Keycloak Realm: |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-get-token/)||n/a||  
+|MSSC - Messaging Service ShowCase|tbd|Keycloak Realm: NR-Showcase |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-messaging-service-showcase/)|for CMSG and CHES||  
 
 ### ISSS Services
 | Service Name | API Gateway | DevHub | Github | Showcase Application | Self-Service Documentation | 
