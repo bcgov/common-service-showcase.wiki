@@ -19,4 +19,7 @@ For a description of previously completed work by the Common Service Showcase Te
 
 ## Work in Progress   
 
-### v0.0.7-beta - MSSC - V1.1 Messaging Service   
+### v0.0.7-beta - Common Hosted Email Service   
+### v0.0.8-beta - Email message queueing, delay send, cancel pending, outage recovery and persistance
+### v0.0.9-beta - Dashboard for Hosting Expenses Reduction project
+### v0.1.0-beta - GETOK Workflow for delegation and authorization approvals
