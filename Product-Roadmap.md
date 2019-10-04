@@ -19,7 +19,33 @@ For a description of previously completed work by the Common Service Showcase Te
 
 ## Work in Progress   
 
-### v0.0.7-beta - Common Hosted Email Service   
-### v0.0.8-beta - Email message queueing, delay send, cancel pending, outage recovery and persistance
+### v0.0.7-beta - Common Hosted Email Service (CHES)
+> This is an API that replaces the CMSG-Messaging-API acting as "Common Messaging v2".  
+JIRA Release Dashboard: [v0.0.7-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13829#release-report-tab-body)   
+### v0.0.8-beta - Email message queueing, delay send, cancel pending, outage recovery and persistance  
+> This release of CHES implements a robust, persistent, logged, and reliable message queue to ensure email submission integrity.  
+JIRA Release Dashboard: [v0.0.8-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13929#release-report-tab-body)   
 ### v0.0.9-beta - Dashboard for Hosting Expenses Reduction project
-### v0.1.0-beta - GETOK Workflow for delegation and authorization approvals
+> There is a hosted instance of Metabase running that is serving up Dashboards which are being made viewable  within a secure Dashboard Viewer app that is secured by keycloak using IDIR login. Also included in this work is an instruction guide for setting up an running an instance of metabase "BI Analytics Tool Setup"    
+JIRA Release Dashboard: [v0.0.9-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14067#release-report-tab-body)   
+### v0.1.0-beta - GETOK Workflow for delegation and authorization approvals  
+> This release of GETOK will bring an automated workflow for requesting and approving access to APIs. This will give IITD the ability to monitor and manage who has access.
+JIRA Release Dashboard: [v0.1.0-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13830#release-report-tab-body)   
+
+## Future Work
+
+### Backlog Items
+See Product Backlog
+
+### Roadmap Opportunities
+The follow list has not been expanded upon further than simply identifying them as opportunities where a common service team could add value.
+
+* Common Web Mapping v2 - This could be starting with looking at what the PRC Team built 
+* Document Generation v2 - There are a few examples in use currently that we should look - WindWard & [Carbone](https://github.com/Ideolys/carbone)
+* Document Management v2 - Want to investigate agile teams' use of Minio and do a prototype with OpenKM. Also figure out how to leverage the new Object Storage (DELL ECS)
+* Object storage migration tool (some solution that facilitates moving documents to object storage when appropriate)
+* Sprint Zero Accelerator Kit - The biggest headache for new teams is the effort to get started. Each team ends up spending 2-3 months figuring out how to setup automated deployment pipelines, how to implement automated testing, how to setup a github repo, how to setup JIRA project and track backlog.  This Sprint Zero Accelerator Kit would give teams a starting point from which they could get familiar with the tools and begin to adjust their methodology to fit the needs of their team. Currently there are many disparate sources for teams to get help in this area. Bringing it all together and filling the gaps would be the purpose of this product.
+* Automated Testing Framework - There is a solution already in place but it has not been polished up and packaged in a way that yet makes it a mature common service offering. The exchange lab will be the stewards of this product, but when my team go to implement the automated test framework on our application, I propose that we do some contribution back to the project at that time to help it become a full common service.
+* Ongoing User Experience Research
+
+
