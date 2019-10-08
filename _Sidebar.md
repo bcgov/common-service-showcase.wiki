@@ -10,6 +10,7 @@
 - [Coding Style Guide](coding-style-guide)
 - [Common Services List](Common-Services-List)
 - [Database](Database)
+  - [High Availability](High-Availability)
 - [Developer Relations](Developer-Relations)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
