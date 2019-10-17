@@ -25,9 +25,9 @@ For the remainder of this article, we will be running with the assumption that P
 
 ### Openshift Deployment
 
-When using Patroni on OpenShift, the Patroni instances should be managed and defined by a Stateful set. You can reasonably expect 3 pods to exist in your designated namespace with the following nomenclature: patroni-<cluster>-<#>, where cluster is the cluster's name, and # is the stateful number of the pod instance.
+When using Patroni on OpenShift, the Patroni instances should be managed and defined by a Stateful set. You can reasonably expect 3 pods to exist in your designated namespace with the following nomenclature: patroni-`<cluster>`-`<#>`, where cluster is the cluster's name, and # is the stateful number of the pod instance.
 
-You should expect to see the configuration and state of Patroni to be stored within the ConfigMaps. A standalone instance of Patroni cluster should have two configmaps named <cluster>-config and <cluster>-leader, where <cluster> is your cluster's name. The config configmap should contain generic properties for configuring the Patroni cluster, whereas the master configmap will specify which of the pods in the Patroni statefulset is the currently designated master node. You should also expect to see something along the lines of patroni-<cluster>-secret, which will contain the usernames and passwords related to connecting to and managing the database.
+You should expect to see the configuration and state of Patroni to be stored within the ConfigMaps. A standalone instance of Patroni cluster should have two configmaps named `<cluster>`-config and `<cluster>`-leader, where `<cluster>` is your cluster's name. The config configmap should contain generic properties for configuring the Patroni cluster, whereas the master configmap will specify which of the pods in the Patroni statefulset is the currently designated master node. You should also expect to see something along the lines of patroni-`cluster`-secret, which will contain the usernames and passwords related to connecting to and managing the database.
 
 For more specific details, refer to the [Patroni Documentation](https://patroni.readthedocs.io/en/latest/).
 
