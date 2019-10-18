@@ -1,6 +1,6 @@
 # High Availability Database
 
-As with any production grade database, it requires a certain degree of high availability in order to ensure that applications and users are relatively unaffected due to unplanned crashes, forced pod rescheduling, and accidents. Especially in a cloud-native environment, any persistence providers should have mechanisms in place to handle semi-frequent termination and rescheduling, meaning you should expect your database containers to not be long lived.
+A certain degree of high availability is required for any databases that consider themselves "production grade". This is to ensure that applications and users are relatively unaffected due to unplanned crashes, forced pod rescheduling, and accidents. Especially in a cloud-native environment, any persistence providers should have mechanisms in place to handle semi-frequent termination and rescheduling, meaning you should expect your database containers to not be long lived.
 
 ## Postgres
 
@@ -25,9 +25,9 @@ For the remainder of this article, we will be running with the assumption that P
 
 ### Openshift Deployment
 
-When using Patroni on OpenShift, the Patroni instances should be managed and defined by a Stateful set. You can reasonably expect 3 pods to exist in your designated namespace with the following nomenclature: patroni-`<cluster>`-`<#>`, where cluster is the cluster's name, and # is the stateful number of the pod instance.
+When using Patroni on OpenShift, the Patroni instances can be managed and defined by a Stateful set. You can reasonably expect 3 pods to exist in your designated namespace with the following nomenclature: patroni-`<cluster>`-`<#>`, where cluster is the cluster's name, and # is the stateful number of the pod instance.
 
-You should expect to see the configuration and state of Patroni to be stored within the ConfigMaps. A standalone instance of Patroni cluster should have two configmaps named `<cluster>`-config and `<cluster>`-leader, where `<cluster>` is your cluster's name. The config configmap should contain generic properties for configuring the Patroni cluster, whereas the master configmap will specify which of the pods in the Patroni statefulset is the currently designated master node. You should also expect to see something along the lines of patroni-`cluster`-secret, which will contain the usernames and passwords related to connecting to and managing the database.
+You can expect to see the configuration and state of Patroni to be stored within the ConfigMaps. A standalone instance of Patroni cluster will create two configmaps named `<cluster>`-config and `<cluster>`-leader, where `<cluster>` is your cluster's name. The config configmap generally contains generic properties for configuring the Patroni cluster, whereas the master configmap will specify which of the pods in the Patroni statefulset is the currently designated master node. You can also expect to see something along the lines of patroni-`cluster`-secret, which will contain the usernames and passwords related to connecting to and managing the database.
 
 For more specific details, refer to the [Patroni Documentation](https://patroni.readthedocs.io/en/latest/).
 
@@ -57,7 +57,7 @@ If you prefer a persistent Patroni cluster, run the following instead:
 oc process -n <yournamespace> -f https://github.com/bcgov/nr-get-token/blob/master/openshift/patroni.secret.yaml INSTANCE=<cluster> -o yaml | oc apply -n <yournamespace> -f -
 ```
 
-While the above can get you up and running, we strongly suggest you spend some time taking a look at the available parameters in the above openshift templates should you require any further customization.
+While the above can get you up and running, we strongly suggest you spend some time taking a look at the available parameters in the above openshift templates if you require any further customization.
 
 #### Jenkins Pipeline Integration
 
@@ -67,7 +67,7 @@ For a Jenkinsfile example of a pipeline that handles Patroni standup, you can ch
 
 ### Using Patroni
 
-Assuming you have a Patroni managed HA Postgres DB, you will only need to direct your application to listen to the patroni-<cluster> service. Any standard JDBC or equivalent database connection will behave the same as a standard Postgres connection since Patroni does not modify Postgres' network behavior.
+Assuming you have a Patroni managed HA Postgres DB, you will only need to direct your application to listen to the patroni-`cluster` service. Any standard JDBC or equivalent database connection will behave the same as a standard Postgres connection since Patroni does not modify Postgres' network behavior.
 
 #### Failover Behavior
 
