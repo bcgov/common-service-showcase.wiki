@@ -10,8 +10,9 @@ see also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 |[DOMO-MV](https://github.com/bcgov/nr-document-management-showcase/)|Metabase Dashboard Viewer|Showcase Application|To display capabilities and provide documentation for implementing|Alpha Prototype|  
 |[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Shared Documentation|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Documentation Tested and Ready for use|   
 |[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Current-state implementation process documented|  
-|[WORG](https://github.com/bcgov/nr-document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Current-state implementation process documented|  
-|[MSSC-API](https://github.com/bcgov/nr-email-microservice/)|Messaging Service Wrapper|Microservice|Can be deployed as a container in your product to enable sending email, and checking the status|Onboarding to Messaging API V1 not recommended for new apps|
+|[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|In Development|  
+|[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|In Development, to be the modernized version of DGEN-API|  
+|[NREM](https://github.com/bcgov/nr-email-microservice/)|Messaging Service Wrapper|Microservice|Can be deployed as a container in your product to enable sending email to the CMSG-Messaging-API, and checking the status|Onboarding to Messaging API V1 not recommended for new apps|
 
 
 ## [Passed Milestones](Passed-Milestones)
