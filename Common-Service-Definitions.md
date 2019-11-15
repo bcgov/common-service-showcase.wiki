@@ -1,2 +1,3 @@
 ## Purpose
-The common service definitions below are meant to assist with gaining an understanding of the purposes for each service.  
+TO give Product Owners an easy to understand description of each common service.  
+  
