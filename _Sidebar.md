@@ -11,6 +11,7 @@
 - [Coding Style Guide](coding-style-guide)
 - [Common Services List](Common-Services-List)
   - [Common Service Definitions](Common-Service-Descriptions)
+  - [Common Service Guidelines](Common-Service-Guidelines)
 - [Database](Database)
   - [High Availability](High-Availability)
 - [Developer Relations](Developer-Relations)
