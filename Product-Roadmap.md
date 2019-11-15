@@ -8,19 +8,19 @@ For a description of previously completed work by the Common Service Showcase Te
 ## Work in Progress   
 
 ### v1.1.0 - Common Document Generation Service (CDOGS) and a Document Generation Showcase app (DGRSC)  
-> Documentation Generation API and Showcase Application can merge data into a template and configure file output metadata.
+> Documentation Generation API and Showcase Application can merge data into a template and configure file output metadata.  
 JIRA Release Dashboard: [v1.1.0 Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14198#release-report-tab-body) 
 
 ### v1.0.0 - CHES has High Availability and Disaster Recovery  
-> This release initiates the continuous improvement efforts for the Common Hosted Email Service.
+> This release initiates the continuous improvement efforts for the Common Hosted Email Service.  
 JIRA Release Dashboard: [v1.0.0 Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14132#release-report-tab-body) 
 
 ### v0.1.0-beta - GETOK Workflow for delegation and authorization approvals  
-> This release of GETOK will bring an automated workflow for requesting and approving access to APIs. This will give IITD the ability to monitor and manage who has access.
+> This release of GETOK will bring an automated workflow for requesting and approving access to APIs. This will give IITD the ability to monitor and manage who has access.  
 JIRA Release Dashboard: [v0.1.0-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13830#release-report-tab-body)   
 
 ### v0.0.9-beta - Dashboard for Hosting Expenses Reduction project
-> There is a hosted instance of Metabase running that is serving up Dashboards which are being made viewable  within a secure Dashboard Viewer app that is secured by keycloak using IDIR login. Also included in this work is an instruction guide for setting up an running an instance of metabase "BI Analytics Tool Setup"    
+> There is a hosted instance of Metabase running that is serving up Dashboards which are being made viewable  within a secure Dashboard Viewer app that is secured by keycloak using IDIR login. Also included in this work is an instruction guide for setting up an running an instance of metabase "BI Analytics Tool Setup"      
 JIRA Release Dashboard: [v0.0.9-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14067#release-report-tab-body)   
 
 ## Future Work
