@@ -10,7 +10,7 @@
   - [WebADE Access](WebADE-Access)
 - [Coding Style Guide](coding-style-guide)
 - [Common Services List](Common-Services-List)
-  - [Common Service Definitions](Common-Service-Definitions)
+  - [Common Service Definitions](Common-Service-Descriptions)
 - [Database](Database)
   - [High Availability](High-Availability)
 - [Developer Relations](Developer-Relations)
