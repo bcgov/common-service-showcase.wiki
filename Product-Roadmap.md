@@ -20,12 +20,6 @@ For a description of previously completed work by the Common Service Showcase Te
 
 ## Work in Progress   
 
-### v0.0.7-beta - Common Hosted Email Service (CHES)
-> This is an API that replaces the CMSG-Messaging-API acting as "Common Messaging v2".  
-JIRA Release Dashboard: [v0.0.7-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13829#release-report-tab-body)   
-### v0.0.8-beta - Email message queueing, delay send, cancel pending, outage recovery and persistance  
-> This release of CHES implements a robust, persistent, logged, and reliable message queue to ensure email submission integrity.  
-JIRA Release Dashboard: [v0.0.8-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13929#release-report-tab-body)   
 ### v0.0.9-beta - Dashboard for Hosting Expenses Reduction project
 > There is a hosted instance of Metabase running that is serving up Dashboards which are being made viewable  within a secure Dashboard Viewer app that is secured by keycloak using IDIR login. Also included in this work is an instruction guide for setting up an running an instance of metabase "BI Analytics Tool Setup"    
 JIRA Release Dashboard: [v0.0.9-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14067#release-report-tab-body)   
