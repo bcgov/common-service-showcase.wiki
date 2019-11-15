@@ -1,5 +1,13 @@
 # Passed Milestones
 
+## v0.0.7-beta - Common Hosted Email Service (CHES)
+> This is an API that replaces the CMSG-Messaging-API acting as "Common Messaging v2".  
+JIRA Release Dashboard: [v0.0.7-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13829#release-report-tab-body)   
+
+## v0.0.8-beta - Email message queueing, delay send, cancel pending, outage recovery and persistance  
+> This release of CHES implements a robust, persistent, logged, and reliable message queue to ensure email submission integrity.  
+JIRA Release Dashboard: [v0.0.8-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13929#release-report-tab-body)   
+
 ## v0.0.6-beta - GETOK - Create Roles and Store users in Database
 
 - check for merge conflicts  
