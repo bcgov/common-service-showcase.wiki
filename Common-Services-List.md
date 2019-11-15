@@ -1,3 +1,7 @@
+> Also see [[Common Service Definitions]]   
+
+The following are a list of Common Services that the Common Service Showcase Team is working on:  
+
 ## Common Hosted Services
 
 ### OpenShift Services
