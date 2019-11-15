@@ -1,6 +1,33 @@
 # Showcase Team Roadmap
 see also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/display/SHOWCASE/Common+Service+Showcase+Team)
 
+
+## [Passed Milestones](Passed-Milestones)
+For a description of previously completed work by the Common Service Showcase Team see the [Passed Milestones](Passed-Milestones) page.
+
+## Work in Progress   
+
+### v1.1.0 - Common Document Generation Service (CDOGS) and a Document Generation Showcase app (DGRSC)  
+> Documentation Generation API and Showcase Application can merge data into a template and configure file output metadata.
+JIRA Release Dashboard: [v1.1.0 Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14198#release-report-tab-body) 
+
+### v1.0.0 - CHES has High Availability and Disaster Recovery  
+> This release initiates the continuous improvement efforts for the Common Hosted Email Service.
+JIRA Release Dashboard: [v1.0.0 Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14132#release-report-tab-body) 
+
+### v0.1.0-beta - GETOK Workflow for delegation and authorization approvals  
+> This release of GETOK will bring an automated workflow for requesting and approving access to APIs. This will give IITD the ability to monitor and manage who has access.
+JIRA Release Dashboard: [v0.1.0-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13830#release-report-tab-body)   
+
+### v0.0.9-beta - Dashboard for Hosting Expenses Reduction project
+> There is a hosted instance of Metabase running that is serving up Dashboards which are being made viewable  within a secure Dashboard Viewer app that is secured by keycloak using IDIR login. Also included in this work is an instruction guide for setting up an running an instance of metabase "BI Analytics Tool Setup"    
+JIRA Release Dashboard: [v0.0.9-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14067#release-report-tab-body)   
+
+## Future Work
+
+### Backlog Items
+See Product Backlog
+
 ## Applications in Scope
 |Acronym|Name|Type|Vision|Status|
 |---|---|---|---|---|
@@ -12,25 +39,7 @@ see also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 |[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Current-state implementation process documented|  
 |[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|In Development|  
 |[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|In Development, to be the modernized version of DGEN-API|  
-|[NREM](https://github.com/bcgov/nr-email-microservice/)|Messaging Service Wrapper|Microservice|Can be deployed as a container in your product to enable sending email to the CMSG-Messaging-API, and checking the status|Onboarding to Messaging API V1 not recommended for new apps|
-
-
-## [Passed Milestones](Passed-Milestones)
-For a description of previously completed work by the Common Service Showcase Team see the [Passed Milestones](Passed-Milestones) page.
-
-## Work in Progress   
-
-### v0.0.9-beta - Dashboard for Hosting Expenses Reduction project
-> There is a hosted instance of Metabase running that is serving up Dashboards which are being made viewable  within a secure Dashboard Viewer app that is secured by keycloak using IDIR login. Also included in this work is an instruction guide for setting up an running an instance of metabase "BI Analytics Tool Setup"    
-JIRA Release Dashboard: [v0.0.9-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14067#release-report-tab-body)   
-### v0.1.0-beta - GETOK Workflow for delegation and authorization approvals  
-> This release of GETOK will bring an automated workflow for requesting and approving access to APIs. This will give IITD the ability to monitor and manage who has access.
-JIRA Release Dashboard: [v0.1.0-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13830#release-report-tab-body)   
-
-## Future Work
-
-### Backlog Items
-See Product Backlog
+|[NREM](https://github.com/bcgov/nr-email-microservice/)|Messaging Service Wrapper|Microservice|Can be deployed as a container in your product to enable sending email to the CMSG-Messaging-API, and checking the status|Onboarding to Messaging API V1 not recommended for new apps|  
 
 ### Roadmap Opportunities
 The follow list has not been expanded upon further than simply identifying them as opportunities where a common service team could add value.
