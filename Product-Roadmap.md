@@ -26,7 +26,7 @@ JIRA Release Dashboard: [v0.0.9-beta Release Report](https://apps.nrs.gov.bc.ca/
 ## Future Work
 
 ### Backlog Items
-See Product Backlog
+See [Product Backlog](https://apps.nrs.gov.bc.ca/int/jira/secure/RapidBoard.jspa?rapidView=2025&projectKey=SHOWCASE&view=planning.nodetail&versions=visible&epics=visible)
 
 ## Applications in Scope
 |Acronym|Name|Type|Vision|Status|
