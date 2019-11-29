@@ -6,7 +6,7 @@ The following are a list of Common Services that the Common Service Showcase Tea
 
 ### OpenShift Services
 | Service Name | Authentication | Github | Showcase Application | Self-Service Documentation |  
-| --- | --- | --- | --- | --- | --- |    
+| --- | --- | --- | --- | --- |   
 |CHES - Common Hosted Email Service|Keycloak Realm: YAMS|[bcgov/common-hosted-email-service](https://github.com/bcgov/common-hosted-email-service)||Application [README.md](https://github.com/bcgov/common-hosted-email-service/blob/master/app/README.md)|   
 |CDOGS - Common Document Generation Service|Keycloak Realm: YAMS|[bcgov/common-document-generation-service](https://github.com/bcgov/common-document-generation-service)||Application [README.md](https://github.com/bcgov/common-document-generation-service/blob/master/app/README.md)|
 |GETOK - NR Get Token|Keycloak Realm: GETOK |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-get-token/)||n/a||  
