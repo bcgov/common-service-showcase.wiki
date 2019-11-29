@@ -5,11 +5,13 @@ The following are a list of Common Services that the Common Service Showcase Tea
 ## Common Hosted Services
 
 ### OpenShift Services
-| Service Name | API Gateway | Authentication | Github | Showcase Application | Self-Service Documentation |  
-| --- | --- | --- | --- | --- | --- |   
-|CHES - Common Hosted Email Service|tbd|Keycloak Realm: YAMS|[bcgov/common-hosted-email-service](https://github.com/bcgov/common-hosted-email-service)||Application [README.md](https://github.com/bcgov/common-hosted-email-service/blob/master/app/README.md)|  
-|GETOK - NR Get Token|tbd|Keycloak Realm: |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-get-token/)||n/a||  
-|MSSC - Messaging Service ShowCase|tbd|Keycloak Realm: NR-Showcase |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-messaging-service-showcase/)|for CMSG and CHES||  
+| Service Name | Authentication | Github | Showcase Application | Self-Service Documentation |  
+| --- | --- | --- | --- | --- | --- |    
+|CHES - Common Hosted Email Service|Keycloak Realm: YAMS|[bcgov/common-hosted-email-service](https://github.com/bcgov/common-hosted-email-service)||Application [README.md](https://github.com/bcgov/common-hosted-email-service/blob/master/app/README.md)|   
+|CDOGS - Common Document Generation Service|Keycloak Realm: YAMS|[bcgov/common-document-generation-service](https://github.com/bcgov/common-document-generation-service)||Application [README.md](https://github.com/bcgov/common-document-generation-service/blob/master/app/README.md)|
+|GETOK - NR Get Token|Keycloak Realm: GETOK |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-get-token/)||n/a||  
+|MSSC - Messaging Service ShowCase|Keycloak Realm: NR-Showcase |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-messaging-service-showcase/)|for CMSG and CHES ([link](https://mssc.pathfinder.gov.bc.ca/mssc/))||  
+|DGRSC - Document Generation Service ShowCase|Keycloak Realm: NR-Showcase |[bcgov/document-generation-showcase](https://github.com/bcgov/document-generation-showcase/)|for CDOGS ([link](https://dgrsc-dev.pathfinder.gov.bc.ca/manual))||    
 
 ### ISSS Services
 | Service Name | API Gateway | DevHub | Github | Showcase Application | Self-Service Documentation | 
@@ -36,3 +38,4 @@ There are thousands of libraries in use today that are used to build modern web 
 | Name | Github Repo | Example | Self-Serve Documentation |
 | --- | --- | --- | --- |
 |  NR Showcase DevOps Tools | [repo](https://github.com/bcgov/nr-showcase-devops-tools) | [sample sonarqube demo app](https://github.com/bcgov/nr-showcase-devops-tools-demo-sq) | [GitHub Docs](https://github.com/bcgov/nr-showcase-devops-tools/blob/master/tools/README.md) |
+|  Metabase QuickStart | [repo](https://github.com/bcgov/nr-metabase-showcase) | | [QuickStart doc](https://github.com/bcgov/nr-metabase-showcase/blob/master/docs/metabase.md) |
