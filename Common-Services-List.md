@@ -1,4 +1,4 @@
-> Also see [[Common Service Definitions]]   
+> Also see [[Common Service Descriptions]]   
 
 The following are a list of Common Services that the Common Service Showcase Team is working on:  
 
