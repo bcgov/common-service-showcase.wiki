@@ -1,14 +1,20 @@
-Steps to gain Access and starting using a common service API:  
-1. Try out the Showcase app to see the capabilities of what you could build with access to it.
-- Messaging Showcase Application: https://mssc.pathfinder.gov.bc.ca/mssc/  
-- Document Generation Showcase Application: https://dgrsc.pathfinder.gov.bc.ca/dgrsc/#/ 
-2. The app developer must go to getok and login https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca/  
-     a. click create new account and tell us you app name and the idir of the person who will put the password in openshift  
-     b. The GETOK support team will receive your request and confirm that approval to use the NRS Common Services  
-3. The app developer will need to then logout and login. They should now see that they have access to manage their app's access to common services  
-4. follow the steps to grant access to the Common Hosted Email Service (currently this also grants access to the Common Document Generation Service  
-     a. Create an Openshift secret to store the service client name and password that was created  
-     b. test out the service client access to the api  
-     c. utilize the postman collection and test data to get familiar with the API usage  
-5. write REST calls in your application to get a token and call one or more of the CHES endpoints to send emails, send bulk mail merge, get message status, and if needed cancel pending messages, or bulk merge transactions  
+Try out the Showcase Applications and preview what the Common Services can provide to your business.  
+Onboard with [Get Token (GETOK)](https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca) to use the services in your application.   
 
+| Common Service | Showcase Application |
+| --- | --- |
+| [Common Hosted Email Service (CHES)](https://ches-master-9f0fbe-prod.pathfinder.gov.bc.ca/) | [Messaging Service Showcase (MSSC)](https://mssc.pathfinder.gov.bc.ca/mssc/) |
+| [Common Document Generation Service (CDOGS)](https://cdogs-master-idcqvl-prod.pathfinder.gov.bc.ca/) | [Document Generation Showcase  (DGRSC)](https://dgrsc.pathfinder.gov.bc.ca/dgrsc) |
+
+
+## Onboarding with GETOK
+
+1. Log in using your IDIR to [GetOK](https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca)  
+	a. Click the _Register New App_ button to send the GETOK an email with your application acronym (short name) and your IDIR account name.  
+	b. The GETOK support team will receive your request and confirm that approval to use the NRS Common Services.  
+1. Start a new [GetOK](https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca) session (log out and log in) and see that you are authorized to configure your new application.  
+1. Follow the steps in GETOK to create a client and get credentials.  
+1. **IMPORTANT:** Securely store your newly created client id and secret.  For example, create an Openshift secret to store the client's credentials.  
+1. Test your client's access to the Common Service API(s).  
+1. Utilize the Postman collection(s) and test data to get familiar with the API usage.  
+1. Write REST calls in your application to get a token and call the Common Services 
