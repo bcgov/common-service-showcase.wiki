@@ -10,6 +10,7 @@
   - [WebADE Access](WebADE-Access)
 - [Coding Style Guide](coding-style-guide)
 - [Common Services List](Common-Services-List)
+  - [Onboarding Process](onboarding-process)
   - [Common Service Definitions](Common-Service-Descriptions)
   - [Common Service Guidelines](Common-Service-Guidelines)
 - [Database](Database)
