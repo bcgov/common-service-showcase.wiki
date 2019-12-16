@@ -3,8 +3,8 @@ Onboard with [Get Token (GETOK)](https://getok-master-k8vopl-dev.pathfinder.gov.
 
 | Common Service | Showcase Application |
 | --- | --- |
-| [Common Hosted Email Service (CHES)](https://ches-master-9f0fbe-prod.pathfinder.gov.bc.ca/) | [Messaging Service Showcase (MSSC)](https://mssc.pathfinder.gov.bc.ca/mssc/) |
-| [Common Document Generation Service (CDOGS)](https://cdogs-master-idcqvl-prod.pathfinder.gov.bc.ca/) | [Document Generation Showcase  (DGRSC)](https://dgrsc.pathfinder.gov.bc.ca/dgrsc) |
+| [Common Hosted Email Service (CHES)](https://github.com/bcgov/common-hosted-email-service/blob/master/README.md) | [Messaging Service Showcase (MSSC)](https://mssc.pathfinder.gov.bc.ca/mssc/) |
+| [Common Document Generation Service (CDOGS)](https://github.com/bcgov/common-document-generation-service/blob/master/README.md) | [Document Generation Showcase  (DGRSC)](https://dgrsc.pathfinder.gov.bc.ca/dgrsc) |
 
 
 ## Onboarding with GETOK
