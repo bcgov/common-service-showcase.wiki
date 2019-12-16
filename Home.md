@@ -4,7 +4,7 @@
 We are creating and maintaining this wiki to share what the Common Service Showcase Team has learned while working to support Developer Relations in the Information, Innovation and Technology Division.  
 
 ## What is GETOK?  
-GETOK is fundamentally a tool to automate the process for developers to receive access to APIs that require permission to use.
+GETOK is fundamentally a tool to automate the process for developers to receive access to APIs that require permission to use.  Current APIs available are for [Email Messaging]() and [Document Generation]() capabilities.
 
 ## What are Common Services?
 A common service can be many different things. The characteristic they all share is that they were built once to provide benefit many times.  
@@ -13,6 +13,9 @@ A common service can be many different things. The characteristic they all share
 ### Definition  
 In a software context, common services consist of one or more existing business capabilities that can be enabled and cost-effectively used by multiple business units.
 > Read more about [Common Service Descriptions](Common-Service-Descriptions)
+
+## How do I get access to use the Common Services?
+> Read more about the [Onboarding Process](onboarding-process)
 
 ## Common Service Examples  
 ### Common Hosted Services  
