@@ -7,7 +7,7 @@ For a description of previously completed work by the Common Service Showcase Te
 
 ## Work in Progress   
 
-### v1.2.0
+### v1.2.0 - Showcase application for storage, cataloguing and retrieval of attachments, documents, maps, photos and brief videos.
 
 ### v1.1.0 - Common Document Generation Service (CDOGS) and a Document Generation Showcase app (DGRSC)  
 > Documentation Generation API and Showcase Application can merge data into a template and configure file output metadata.  
