@@ -11,7 +11,7 @@ The following are a list of Common Services that the Common Service Showcase Tea
 |CDOGS - Common Document Generation Service|Keycloak Realm: YAMS|[bcgov/common-document-generation-service](https://github.com/bcgov/common-document-generation-service)||Application [README.md](https://github.com/bcgov/common-document-generation-service/blob/master/app/README.md)|
 |GETOK - NR Get Token|Keycloak Realm: GETOK |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-get-token/)||n/a||  
 |MSSC - Messaging Service ShowCase|Keycloak Realm: NR-Showcase |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-messaging-service-showcase/)|for CMSG and CHES ([link](https://mssc.pathfinder.gov.bc.ca/mssc/))||  
-|DGRSC - Document Generation Service ShowCase|Keycloak Realm: NR-Showcase |[bcgov/document-generation-showcase](https://github.com/bcgov/document-generation-showcase/)|for CDOGS ([link](https://dgrsc-dev.pathfinder.gov.bc.ca/manual))||    
+|DGRSC - Document Generation Service ShowCase|Keycloak Realm: NR-Showcase |[bcgov/document-generation-showcase](https://github.com/bcgov/document-generation-showcase/)|for CDOGS ([link](https://dgrsc.pathfinder.gov.bc.ca/dgrsc/#/))||    
 
 ### ISSS Services
 | Service Name | API Gateway | DevHub | Github | Showcase Application | Self-Service Documentation | 
