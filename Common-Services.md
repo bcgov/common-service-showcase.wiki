@@ -16,7 +16,7 @@ The following are a list of Common Services that the Common Service Showcase Tea
 ## Shared Software Components
 | Component Name | Github Repo | Example | Self-Serve Documentation |
 | --- | --- | --- | --- |
-|  NR Email Microservice | [repo](https://github.com/bcgov/nr-email-microservice) | [mssc](https://github.com/bcgov/nr-messaging-service-showcase) | [GitHub Docs](https://github.com/bcgov/nr-email-microservice/tree/master/api) |
+| | | | |
 
 ## Shared Libraries  
 There are thousands of libraries in use today that are used to build modern web applications. A single application often ranges having between hundreds to over a thousands dependencies.  There are however some big ones that are worth mentioning here are they are good examples of recommended technologies that have healthy community support and are inline with modern approaches to development. With the API first approach The Common Service Showcase Team will make an effort to provide examples for how to implement common services APIs in the following:
