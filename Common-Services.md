@@ -13,13 +13,6 @@ The following are a list of Common Services that the Common Service Showcase Tea
 |MSSC - Messaging Service ShowCase|Keycloak Realm: NR-Showcase |[bcgov/nr-messaging-service-showcase](https://github.com/bcgov/nr-messaging-service-showcase/)|for CMSG and CHES ([link](https://mssc.pathfinder.gov.bc.ca/mssc/))||  
 |DGRSC - Document Generation Service ShowCase|Keycloak Realm: NR-Showcase |[bcgov/document-generation-showcase](https://github.com/bcgov/document-generation-showcase/)|for CDOGS ([link](https://dgrsc.pathfinder.gov.bc.ca/dgrsc/#/))||    
 
-### ISSS Services
-| Service Name | API Gateway | DevHub | Github | Showcase Application | Self-Service Documentation | 
-| --- | --- | --- | --- | --- | --- |   
-|CMSG - Messaging Service|WSO2 API Store [cmsg-messaging-api v1](https://apistore.nrs.gov.bc.ca/store/apis/info?name=cmsg-messaging-api&version=v1&provider=admin)||[Overview](https://github.com/bcgov/nr-messaging-service-showcase/tree/master/docs/overview.md), [Developer Guide](https://github.com/bcgov/nr-messaging-service-showcase/blob/master/docs/developer-guide.md)||| 
-|DMS - Document Management|WSO2 API Store [dms-api v1](https://apistore.nrs.gov.bc.ca/store/apis/info?name=dms-api&version=v1&provider=admin)||[Overview](https://github.com/bcgov/nr-document-management-showcase/blob/master/docs/overview.md), [Developer Guide](https://github.com/bcgov/nr-document-management-showcase/blob/master/docs/developer-guide.md)||| 
-|DGEN - Document Generation|WSO2 API Store [dgen-api v1](https://apistore.nrs.gov.bc.ca/store/apis/info?name=dgen-api&version=v1&provider=admin)||[Overview](https://github.com/bcgov/nr-document-generation-showcase/blob/master/docs/overview.md), [Developer Guide](https://github.com/bcgov/nr-document-generation-showcase/blob/master/docs/developer-guide.md)||| 
-
 ## Shared Software Components
 | Component Name | Github Repo | Example | Self-Serve Documentation |
 | --- | --- | --- | --- |
