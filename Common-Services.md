@@ -4,7 +4,6 @@ The following are a list of Common Services that the Common Service Showcase Tea
 
 ## Common Hosted Services
 
-### OpenShift Services
 | Service Name | Authentication | Github | Showcase Application | Self-Service Documentation |  
 | --- | --- | --- | --- | --- |   
 |CHES - Common Hosted Email Service|Keycloak Realm: YAMS|[bcgov/common-hosted-email-service](https://github.com/bcgov/common-hosted-email-service)||Application [README.md](https://github.com/bcgov/common-hosted-email-service/blob/master/app/README.md)|   
