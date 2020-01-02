@@ -9,7 +9,7 @@ Onboard with [Get Token (GETOK)](https://getok-master-k8vopl-dev.pathfinder.gov.
 
 ## Onboarding with GETOK
 
-1. Log in using your IDIR to [GetOK](https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca)  
+1. A developer on your team can use their IDIR credentials to [Login to GetOK](https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca)  
 	a. Click the _Register New App_ button to send the GETOK an email with your application acronym (short name) and your IDIR account name.  
 	b. The GETOK support team will receive your request and confirm that approval to use the NRS Common Services.  
 1. Start a new [GetOK](https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca) session (log out and log in) and see that you are authorized to configure your new application.  
