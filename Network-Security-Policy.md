@@ -39,4 +39,31 @@ Some of the key points to take away from the resources above:
 
 ### Decision Points
 
+For the most part, we put in a best-effort to adhere to the best practices as outlined in the previous section. However, we do have some exceptions which we will explain:
+
+* We elected to only use the `app` and `role` labels. We decided not to use the `env` label as that we found it redundant. As that our environments are already logically separated into namespaces, we elected to ensure that all of our NSP definitions also has a selector for the namespace explicitly added into the definition.
+* Instead of allowing all containers access to the k8s API, we have gone and only explicitly allowed the deployer (and patroni if applicable) service accounts to have explicit access to the k8s API. This is because most of the application containers have no business talking with the k8s control plane. An example source and destination NSP with the k8s API is
+
+``` yaml
+  source:
+    - - "$namespace=${namespace}"
+      - "@app:k8s:serviceaccountname=deployer"
+  destination:
+    - - int:network=internal-cluster-api-endpoint
+```
+
+* For the moment, any pods that require internet access can egress to the linternet without restriction. We would like to create more fine-tuned policies to perhaps network traffic to just `*.pathfinder.gov.bc.ca` DNS entries, we are not sure how to achieve this and are waiting for further input.
+* We have embedded our NSP manifests directly into our deployment configuration templates. While this was done to minimize effort, we have since learned that the non-atomic nature of NSP propagation can cause a potential service to be up and running before the policy has been propagated and enforced in the cluster. This can potentially cause the deployment to fail because of failed network traffic. We are currently awaiting a programmatic solution to be able to poll for when an NSP is fully in effect in the cluster.
+
 ### Process
+
+Our transition to a Custom Network Security Policy is straightforwards.
+
+1. Analyze and enumerate all expected outgoing network traffic in the namespace
+2. Create an NSP object for each expected network connection
+3. Add the NSP manifests into the existing deployment configurations in the pipeline
+4. Add the new/missing labels to your deployment configurations as required
+5. Remove the grandfathered permissive network policies from the namespace
+6. Test to make sure deployments and application behavior is behaving as intended
+
+The hardest part with transitioning to the ZTS model is ensuring that you have handled steps 1 and 2 thoroughly. Once you have properly identified and handled all of that, the transition to ZTS should behave as intended.
