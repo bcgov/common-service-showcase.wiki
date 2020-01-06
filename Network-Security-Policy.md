@@ -42,7 +42,7 @@ Some of the key points to take away from the resources above:
 For the most part, we put in a best-effort to adhere to the best practices as outlined in the previous section. However, we do have some exceptions which we will explain:
 
 * We elected to only use the `app` and `role` labels. We decided not to use the `env` label as that we found it redundant. As that our environments are already logically separated into namespaces, we elected to ensure that all of our NSP definitions also has a selector for the namespace explicitly added into the definition.
-* Instead of allowing all containers access to the k8s API, we have gone and only explicitly allowed the deployer (and patroni if applicable) service accounts to have explicit access to the k8s API. This is because most of the application containers have no business talking with the k8s control plane. An example source and destination NSP with the k8s API is
+* Instead of allowing all containers access to the k8s API, we have gone and only explicitly allowed ONLY the `deployer` (and Patroni if applicable) service accounts to have explicit access to the k8s API. This is because most of the application containers have no business talking with the k8s control plane. While there is also a `builder` service account, as our pipelines build our containers in the tools namespace, the actual deployment environments have no need to access the `builder` portion of the API. An example source and destination NSP with the k8s API is
 
 ``` yaml
   source:
