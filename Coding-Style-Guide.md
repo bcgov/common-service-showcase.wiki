@@ -6,6 +6,7 @@ In order to produce consistent, highly quality and readable code, our team follo
 
 * [General Formatting](#general-formatting)
   * [Repository Files](#repository-files)
+    * [Example Resources](#example-resources)
   * [File Formating](#file-formatting)
   * [Logging](#logging)
   * [Testing](#testing)
@@ -28,11 +29,17 @@ Independent of any programming languages, we strive to make sure that all of our
 
 In each of our repositories, we leverage the following tools in order to programatically enforce certain formatting and styles:
 
-* [**.editorconfig**](https://editorconfig.org/) - General coding styles for consistency across IDEs.
+* [**Editor Config**](https://editorconfig.org/) - General coding styles for consistency across IDEs.
   * *For Visual Studio Code users, you will need [this](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig) extension*
-* **.gitattributes** - Force all text files to use Unix style line endings. This is necessary in order to prevent many headaches on Windows as we code for Unix platforms. Most of the time, this file will only contain the following line: `* text=auto eol=lf`
+* [**Git Attributes**](https://git-scm.com/docs/gitattributes) - Enforces certain source control formatting paradigms such as line endings.
+  * In our case, we want to force all text files to use Unix style line endings. This is necessary in order to prevent many headaches on Windows as we code for Unix platforms. Most of the time, this file will only contain the following line: `* text=auto eol=lf`
 
-If you are starting out a new repository, one of the first few commits should address adding the above two files into source control as it will help ensure all developers are able to produce consistently styled code.
+If you are starting out a new repository, one of the first few commits should be adding the above tools into source control as it will help ensure that all developers are able to produce consistently styled and formatted code. Check the following section for these example files to use.
+
+#### Example Resources
+
+* [.editorconfig](assets/.editorconfig) - Editor Config File
+* [.gitattributes](assets/.gitattributes) - Git Attributes File
 
 ### File Formatting
 
