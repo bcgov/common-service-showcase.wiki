@@ -2,6 +2,24 @@
 
 In order to produce consistent, highly quality and readable code, our team follows certain coding styles and conventions. This document is a reflection of our team's commitment to continuous improvement. Please use this guide as a guidepost on how to keep the code reviews and the overall quality of code high.
 
+## Table of Contents
+
+* [General Formatting](#general-formatting)
+  * [Repository Files](#repository-files)
+  * [File Formating](#file-formatting)
+  * [Logging](#logging)
+* [Languages](#languages)
+  * [Groovy](#groovy)
+  * [Javascript](#javascript)
+    * [Documentation](#documentation)
+    * [Formatting](#formatting)
+    * [Node.js](#nodejs)
+    * [React.js](#react)
+    * [Vue.js](#vue)
+  * [SQL](#sql)
+  * [YAML](#yaml)
+    * [OpenShift](#openshift)
+
 ## General Formatting
 
 Independent of any programming languages, we strive to make sure that all of our source code content can be utilized in both Windows, Mac and Unix, with an emphasis on Unix conventions.
@@ -46,6 +64,8 @@ debug generateDocument generated filename abc_123__.docx
 
 While the above guidelines apply to all types of source code, there are also additional conventions that we try to adhere to based on the language and framework being used.
 
+### Groovy
+
 ### Javascript
 
 While there are plenty of Javascript style guidelines out there, we generally tend to loosely adhere to the [Google Javascript Style Guide](https://google.github.io/styleguide/jsguide.html) as that it generally aligns with most of the reasonable guidelines from [ESLint](https://eslint.org/docs/rules/) recommended defaults. For our codebases in Javascript, we store our ESLint configurations as part of the `package.json` file.
@@ -67,16 +87,14 @@ In general, the Google style guide on formatting [here](https://google.github.io
 
 Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style.
 
-##### Node.js
+#### Node.js
 
-##### React
+#### React
 
-##### Vue
+#### Vue
+
+### SQL
 
 ### YAML
 
 #### OpenShift
-
-### Groovy
-
-### PostgreSQL
