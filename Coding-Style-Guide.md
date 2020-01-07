@@ -71,7 +71,7 @@ Our team strives to ensure that all of our code is reasonably well unit tested i
   * Try to ensure there is a one-to-one correspondence with a source code file and its associated code test file.
   * Group tests together based on logical functions and units of functionality.
   * Whenever possible, describe the path to the component to be tested as discretely as possible. Suppose you are testing the `content` function inside the attachment object which is a part of the models class. A good descriptor for this would be `models.attachment.content` as it shows where the function you are testing is in the object structure.
-* Tests should be written to follow the Assemble, Act, Assert model ([ref](http://wiki.c2.com/?ArrangeActAssert)). While there will be exceptions, the AAA model helps improve test code readability.
+* Tests should be written to follow the Arrange, Act, Assert model ([ref](http://wiki.c2.com/?ArrangeActAssert)). While there will be exceptions, the AAA model helps improve test code readability.
 * Ensure that your tests are as concise and specific as possible. While it is easy to get caught up in the environmental details which can affect the outcome of a test, strive to either mock or eliminate those variables from your tests so that they can test exact, specific and concise cases.
 * It is easier to read many small discrete tests checking for assertions than it is to have a large test function which tests many conditions at once.
 
