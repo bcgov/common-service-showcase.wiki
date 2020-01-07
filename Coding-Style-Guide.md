@@ -82,6 +82,16 @@ While the above guidelines apply to all types of source code, there are also add
 
 ### Groovy
 
+For the most part, Groovy code is mainly used in our Jenkinsfiles to dictate what needs to occur in our pipelines for deployment. While Groovy is very Java-like in syntax, we generally try to adhere to the [Official Apache Groovy Style Guide](https://groovy-lang.org/style-guide.html) as it emphasizes the use of more idiomatic and concise Groovy code. Key things of note are the following:
+
+* 2 spaces for indentation
+* No semicolons at the end - they are optional and are not needed at all
+* Return statements are optional - the last evaluated expression is always implicitly the return value
+* Prefer using `def` keyword over exact types - Groovy is an optionally typed language so let the language handle the type handling
+* Omit parentheses unless they improve code readability
+* Use single quotes for string literals without interpretation
+* Use double quotes for interpreted strings
+
 ### Javascript
 
 While there are plenty of Javascript style guidelines out there, we generally tend to loosely adhere to the [Google Javascript Style Guide](https://google.github.io/styleguide/jsguide.html) as that it generally aligns with most of the reasonable guidelines from [ESLint](https://eslint.org/docs/rules/) recommended defaults. For our codebases in Javascript, we store our ESLint configurations as part of the `package.json` file.
