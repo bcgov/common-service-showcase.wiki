@@ -114,9 +114,45 @@ Generally we will want to let our IDE's formatter handle the formatting as the .
 
 #### Node.js
 
+For the most part, Node.js does not have anything special on top of standard Javascript. The only major difference is that as of Node.js v12, we still need to import objects through the CommonJS syntax. At the time of writing (Jan 2020), native ES6 style imports are possible and allowed by default on Node.js v13 and above. However, until Node.js v14 LTS is out (which is what we use for production releases), we will continue to use the CommonJS style of import. A quick difference between the two formats is shown below:
+
+CommonJS
+
+``` js
+const axios = require('axios');
+```
+
+Native ES6
+
+``` js
+import axios from 'axios';
+```
+
+Aside from the import differences, the only other main guideline is to focus on ensuring the code is logically broken down into logical components and parts in order to facilitate ease of code traversal.
+
 #### React
 
+For React code, we currently enforce the `eslint:recommended` and `plugin:react/recommended` guidelines and have them implemented as part of the package.json. While we do not have an official style guide at this time, one commonly used style is the [Airbnb JavaScript Style Guide](https://airbnb.io/javascript/react/). Key things of note are the following:
+
+* 2 spaces for indentation
+* Prefer class notation for any components with internal state
+* Avoid using mixins - they needlessly increase code complexity
+* Use PascalCase for React components and camelCase for their instances
+
+Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style.
+
 #### Vue
+
+For any Vue code, we generally adhere to the [Official Vue Style Guide](https://vuejs.org/v2/style-guide/). We will specifically attempt to adhere to their Priority A and B priorities. Key things of note are the following:
+
+* 2 spaces for indentation
+* Component names should always be multi-word to avoid collisions ([ref](https://vuejs.org/v2/style-guide/#Multi-word-component-names-essential))
+* Data must always be a function ([ref](https://vuejs.org/v2/style-guide/#Component-data-essential))
+* Filenames of single-file components will always be in PascalCase
+* Prefer self-closing components for components with no content ([ref](https://vuejs.org/v2/style-guide/#Self-closing-components-strongly-recommended))
+* Use PascalCase for referring to components ([ref](https://vuejs.org/v2/style-guide/#Component-name-casing-in-templates-strongly-recommended))
+
+Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. For Visual Studio Code users, we leverage the [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) plugin and let it manage our code formatting and consistency as its defaults generally align with the official Vue style guide.
 
 ### SQL
 
