@@ -25,6 +25,23 @@ For all of our source code, please ensure that they adhere to the following guid
 * **UTF-8 File encoding** - Unless there exists a reason to do otherwise, all source code shall be formatted in UTF-8 character encoding.
 * **Use special characters inline** - Unless there exists a reason to do otherwise, it is best to use the special non-ASCII character directly as part of the code as it improves readability (i.e. `const units = 'μs';` vs `const units = '\u03bcs';`).
 
+### Logging
+
+As with any application, there will usually be multiple levels of logging severity. Depending on the content that needs to be emitted, we suggest the following in order of severity:
+
+* **error** - Any code failures or exceptions
+* **warning** - Any potentially concerning or unintended behaviors here
+* **info** - Any general operation logging statements - Do NOT emit any potentially identifiable information and secrets at this level
+* **debug** - Emit generalized debugging messages here - Avoid emitting any potentially identifiable information and secrets at this level
+* **verbose** - Use this level for emitting any potentially sensitive information which aids with debugging
+* **silly / trace** - If required, use this level for any function entry/exit tracing and anything else that would only be useful for fine-grained code behavior tracking.
+
+Whenever possible, when emitting logs, aim to ensure that the name of the function it is being emitted from is also a part of the log message. We suggest this convention as to ensure that we can more easily isolate any bugs or defects just from looking at the logs at a glance and know where to look next. For example, suppose you have a debug level statement coming from the `generateDocument` method. You would ideally want a log statement which looks similar to the following:
+
+``` text
+debug generateDocument generated filename abc_123__.docx
+```
+
 ## Languages
 
 While the above guidelines apply to all types of source code, there are also additional conventions that we try to adhere to based on the language and framework being used.
