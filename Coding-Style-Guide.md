@@ -27,13 +27,34 @@ For all of our source code, please ensure that they adhere to the following guid
 
 ## Languages
 
+While the above guidelines apply to all types of source code, there are also additional conventions that we try to adhere to based on the language and framework being used.
+
 ### Javascript
 
-#### Node.js
+While there are plenty of Javascript style guidelines out there, we generally tend to loosely adhere to the [Google Javascript Style Guide](https://google.github.io/styleguide/jsguide.html) as that it generally aligns with most of the reasonable guidelines from [ESLint](https://eslint.org/docs/rules/) recommended defaults. For our codebases in Javascript, we store our ESLint configurations as part of the `package.json` file.
 
-#### React
+#### Documentation
 
-#### Vue
+We generally emphasize the use of [JSDoc](https://jsdoc.app/) to annotate our code. This has the added benefit of allowing certain IDEs to immediately pick up on things such as code descriptions, parameters, return values, errors, and more upon hover-over, which can help other developers when they use our codebase. Each function should have an attached JSDoc to describe its function and purpose.
+
+#### Formatting
+
+In general, the Google style guide on formatting [here](https://google.github.io/styleguide/jsguide.html#formatting) provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
+
+* Use braces for all control structures
+* 2 spaces for indentation
+* Prefer using functional expressions (i.e. `(arg1, arg2) => { code stuff... }`)
+* Indent 2 spaces for switch statements
+* Semicolons are required at end of statement
+* Attempt to limit lines to 80 characters
+
+Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style.
+
+##### Node.js
+
+##### React
+
+##### Vue
 
 ### YAML
 
