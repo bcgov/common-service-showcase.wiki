@@ -8,6 +8,7 @@ In order to produce consistent, highly quality and readable code, our team follo
   * [Repository Files](#repository-files)
   * [File Formating](#file-formatting)
   * [Logging](#logging)
+  * [Testing](#testing)
 * [Languages](#languages)
   * [Groovy](#groovy)
   * [Javascript](#javascript)
@@ -59,6 +60,21 @@ Whenever possible, when emitting logs, aim to ensure that the name of the functi
 ``` text
 debug generateDocument generated filename abc_123__.docx
 ```
+
+### Testing
+
+Our team strives to ensure that all of our code is reasonably well unit tested in order to provide assurances that our code behaves as intended. We suggest the following guidelines:
+
+* There should be a separate tests directory in the repository.
+  * This directory should be structured so that it has `common`, `fixtures`, `integration` and `unit` test folders if they apply.
+  * Common should store any test framework level constructs that are used across many tests. Fixtures should contain any static data objects that are used as part of testing. Integration tests should reside in here if they exist, and unit tests should reside in the unit test folder.
+* Whenever possible, attempt to mimic the code structure in the main source code, including its directory structure.
+  * Try to ensure there is a one-to-one correspondence with a source code file and its associated code test file.
+  * Group tests together based on logical functions and units of functionality.
+  * Whenever possible, describe the path to the component to be tested as discretely as possible. Suppose you are testing the `content` function inside the attachment object which is a part of the models class. A good descriptor for this would be `models.attachment.content` as it shows where the function you are testing is in the object structure.
+* Tests should be written to follow the Assemble, Act, Assert model ([ref](http://wiki.c2.com/?ArrangeActAssert)). While there will be exceptions, the AAA model helps improve test code readability.
+* Ensure that your tests are as concise and specific as possible. While it is easy to get caught up in the environmental details which can affect the outcome of a test, strive to either mock or eliminate those variables from your tests so that they can test exact, specific and concise cases.
+* It is easier to read many small discrete tests checking for assertions than it is to have a large test function which tests many conditions at once.
 
 ## Languages
 
