@@ -19,7 +19,6 @@ In order to produce consistent, highly quality and readable code, our team follo
     * [Vue.js](#vue)
   * [SQL](#sql)
   * [YAML](#yaml)
-    * [OpenShift](#openshift)
 
 ## General Formatting
 
@@ -121,6 +120,63 @@ Generally we will want to let our IDE's formatter handle the formatting as the .
 
 ### SQL
 
+While we do not currently have too much explicit SQL code in our codebases, we will ideally want to focus more on consistency than anything else. For any non-trivial SQL statements, we recommend using the [Mozilla SQL Style Guide](https://docs.telemetry.mozilla.org/concepts/sql_style.html) as a starting point.
+
 ### YAML
 
-#### OpenShift
+We mainly use YAML in two places - the OpenAPI 3 specifications for our APIs, and any OpenShift / Kubernetes templates. Since YAML is technically a superset language of JSON ([ref](https://yaml.org/spec/1.2/spec.html#id2759572)) and focuses on human readability, we suggest the following general guidelines:
+
+* All YAML files shall start with an explicit `---` to denote the beginning of a YAML document
+  * Should there be other YAML documents within the same file, they will also start with an explicit `---`
+* 2 spaces for indentation
+* Always indent children elements
+* Do not align values as this makes it harder to parse and manage
+* Insert newlines between modules in an array
+
+Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. An example of a well formatted YAML is as follows:
+
+``` yaml
+---
+apiVersion: v1
+kind: Template
+labels:
+  app: "${APP_NAME}-${JOB_NAME}"
+  template: "${REPO_NAME}-template"
+metadata:
+  name: "${REPO_NAME}-app-dc"
+objects:
+  - apiVersion: secops.pathfinder.gov.bc.ca/v1alpha1
+    kind: NetworkSecurityPolicy
+    metadata:
+      name: "${APP_NAME}-app-${JOB_NAME}-pods-to-egress-${NAMESPACE}"
+    spec:
+      description: |
+        Allow pods to open connections to the internet
+      source:
+        - - "$namespace=${NAMESPACE}"
+          - "app=${APP_NAME}-${JOB_NAME}"
+          - "deploymentconfig=${APP_NAME}-app-${JOB_NAME}"
+          - role=app
+      destination:
+        - - ext:network=any
+
+  - apiVersion: secops.pathfinder.gov.bc.ca/v1alpha1
+    kind: NetworkSecurityPolicy
+    metadata:
+      name: "${APP_NAME}-app-${JOB_NAME}-pods-to-patroni-master-${NAMESPACE}"
+    spec:
+      description: |
+        Allow pods to open connections to patroni cluster
+      source:
+        - - "$namespace=${NAMESPACE}"
+          - "app=${APP_NAME}-${JOB_NAME}"
+          - "deploymentconfig=${APP_NAME}-app-${JOB_NAME}"
+          - role=app
+        - - "$namespace=${NAMESPACE}"
+          - "openshift.io/deployer-pod.type=hook-pre"
+      destination:
+        - - "$namespace=${NAMESPACE}"
+          - "cluster-name=${JOB_NAME}"
+          - "statefulset=patroni-${JOB_NAME}"
+          - role=master
+```
