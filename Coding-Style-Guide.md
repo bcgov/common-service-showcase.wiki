@@ -27,14 +27,14 @@ For all of our source code, please ensure that they adhere to the following guid
 
 ### Logging
 
-As with any application, there will usually be multiple levels of logging severity. Depending on the content that needs to be emitted, we suggest the following in order of severity:
+As with any application, there will usually be multiple levels of logging severity. With event logging, we attempt to conform to the syslog protocol as defined in [RFC5424](https://tools.ietf.org/html/rfc5424). Depending on the content that needs to be emitted, we suggest the following contexts in order of severity:
 
 * **error** - Any code failures or exceptions
 * **warning** - Any potentially concerning or unintended behaviors here
 * **info** - Any general operation logging statements - Do NOT emit any potentially identifiable information and secrets at this level
 * **debug** - Emit generalized debugging messages here - Avoid emitting any potentially identifiable information and secrets at this level
 * **verbose** - Use this level for emitting any potentially sensitive information which aids with debugging
-* **silly / trace** - If required, use this level for any function entry/exit tracing and anything else that would only be useful for fine-grained code behavior tracking.
+* **silly / trace** - If required, use this level for any function entry/exit tracing and anything else that would only be useful for fine-grained code behavior tracking
 
 Whenever possible, when emitting logs, aim to ensure that the name of the function it is being emitted from is also a part of the log message. We suggest this convention as to ensure that we can more easily isolate any bugs or defects just from looking at the logs at a glance and know where to look next. For example, suppose you have a debug level statement coming from the `generateDocument` method. You would ideally want a log statement which looks similar to the following:
 
