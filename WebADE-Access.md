@@ -1,4 +1,13 @@
-The GETOK applicaiton aims to reduce the barriers to setting up applications in WebADE, obtaining WebADE Service Clients, and setting up roles and permissions. The existing process for this onboarding is described below. 
+The GETOK application aims to reduce the barriers to setting up applications in WebADE, obtaining WebADE Service Clients, and setting up roles and permissions. The existing process for this onboarding is described below in "Existing Process for Obtaining WebADE Service Client". 
+
+## Access to WebADE services through GETOK
+If access to a WebADE service is needed, an application development team using GETOK can request to have their application acronym granted special permissions to use WebADE.  
+There are currently 2 of these special permissions:
+
+- WEBADE_PERMISSION - The application can grant access to the common services in WebADE that are currently supported by GETOK.
+- WEBADE_PERMISSION_NROS_DMS - The application can grant access to a special scope in DMS that allows access to all NROS documents in WCC through DMS. This role **must** be approved by the NROS data custodian before going forward.
+
+In order to apply a permission, the role named above will need to be granted to one of the groups that the user belongs to in keycloak. As well the acronym must have the flags enabled in the GETOK database.
 
 ## Existing Process for Obtaining WebADE Service Client
 
