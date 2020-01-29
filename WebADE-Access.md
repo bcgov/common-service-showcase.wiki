@@ -1,6 +1,9 @@
+# WebADE Access
+
 The GETOK application aims to reduce the barriers to setting up applications in WebADE, obtaining WebADE Service Clients, and setting up roles and permissions. The existing process for this onboarding is described below in "Existing Process for Obtaining WebADE Service Client". 
 
 ## Access to WebADE services through GETOK
+
 If access to a WebADE service is needed, an application development team using GETOK can request to have their application acronym granted special permissions to use WebADE.  
 There are currently 2 of these special permissions:
 
@@ -13,10 +16,11 @@ In order to apply a permission, the role named above will need to be granted to 
 
 ### Prerequisites
 
- - The new application being built has its acronym approved and an approved IRS entry.
- - JIRA and Bitbucket projects are created for the new application. These can be requested via an ITREQUESTS JIRA ticket.
+- The new application being built has its acronym approved and an approved IRS entry.
+- JIRA and Bitbucket projects are created for the new application. These can be requested via an ITREQUESTS JIRA ticket.
 
 ### Set up desired application configuration
+
 WebADE application configuration is controlled by POSTing JSON files (known as webade-cfg) to the WEBADE-API. This pocess is idempotent, in that this config file will always set the current state of a WebADE application configuration to what is POSTed at that time.
 
 This configuration JSON can be fetched again via a GET on the same API endpoint.
@@ -82,8 +86,7 @@ For purposes of including the service client secret, this would correspond to a 
 
 SDK Config can keep sets of configuration in a heirarchical structure, including environmental and component defaults, but that is out of the scope of this document. For these purposes, just the map from the placeholder in the application configuration to the Jenkins Credential is required, and since Jenkins can vary this per environment it can just be added in a default file.
 
-
-The current convention is that SDK config properties go into **master** under the folder for the relevant application acronym. 
+The current convention is that SDK config properties go into **master** under the folder for the relevant application acronym.
 
 For this GETOK application example, the following file was created
 
@@ -101,4 +104,5 @@ deployer.class=ca.bc.gov.nrs.cd.util.RestDeployer
 
 service.client.GETOK_SERVICE.password=${GETOK_SERVICE.password}
 ```
+
 **GETOK_SERVICE** corresponds with the name of the Jenkins Credential (and .password is the password field).
