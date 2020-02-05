@@ -9,7 +9,7 @@ The Common Services team should take the following steps to set up another team 
 
 2. **Authorization** can be achieved with the &#39;enterprise&#39; security features and platform level configuration. For example: using OIDC integration and file-based rules.
 A team should only have access to data in Elasticsearch that relates to their line of business. This isn&#39;t available &#39;out of the box. For now, we could use this (inferior) index-based approach:
-    * In Kibana \&gt; management \&gt; index patterns, Create an Index Pattern named:
+    * In Kibana > management \&gt; index patterns, Create an Index Pattern named:
 &#39;parking\_service\_client-\*&#39;
     * on Roles page, &#39;Create Role&#39;. Give the role name something like &#39;client\_parking\_1&#39;. Under the section &#39;Index Privileges add the allowed indices. For example: &#39;parking\_service\_client-\*&#39; with privilege: &#39;manage&#39;
     * on Users page, &#39;Create User&#39;. For example: &#39;John&#39; and add the role &#39;client\_parking\_1&#39;
