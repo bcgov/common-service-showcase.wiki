@@ -17,7 +17,7 @@ A team should only have access to data in Elasticsearch that relates to their li
     Notes:
     * Access to Kibana features can also be configured using Roles and Spaces. For example: a &#39;Marketing&#39; role could be given read-only access for creating visualizations.
     * the Kibana visualisations are shown on a dashboard made public through a reverse proxy server. There should be a way to set this up via the CLOGS API.
-    * Currently the public dashboard can be edited because it is access via the root Kibana user account. We can create a new Kibana user account that has &#39;kibana\_dashboard\_only\_user&#39; role to hide edit and create controls.
+    * Currently the public dashboard can be edited because it is access via the root Kibana user account. We can use a dedicated Kibana user account for sharing dashboards that has &#39;kibana\_dashboard\_only\_user&#39; role to hide edit and create controls.
 
 3. **Searching and querying** documents (records) is done on the Discover Page.
     * At the top of the left-hand column of search filters, make sure the Team&#39;s index pattern is applied (parking\_service\_client-\*)
