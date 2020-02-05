@@ -1,6 +1,6 @@
 ## Using Kibana
 
-The Common Services team should take the following steps to set up another team with Kibana. As an example to explain the process, these instructions are written for a &#39;Parking Enforcement&#39; Team.
+The Common Services team should take the following steps to set up another team with Kibana. As an example to explain the process, these instructions are written for a &#39;Parking Enforcement&#39; team.
 
 1. **Know the format of the team&#39;s indices:**
    * The Client&#39;s log data is stored in Elasticsearch in indices whose name matches a format defined in the Logstash deployment configuration like this:<br />
