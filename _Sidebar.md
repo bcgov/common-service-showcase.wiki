@@ -13,6 +13,7 @@
   - [Onboarding Process](Onboarding-Process)
   - [Common Service Descriptions](Common-Service-Descriptions)
   - [Common Service Guidelines](Common-Service-Guidelines)
+- [Elastic-Stack](Elastic-Stack-(ELK-Stack))
 - [Database](Database)
   - [High Availability](High-Availability)
 - [Developer Relations](Developer-Relations)
