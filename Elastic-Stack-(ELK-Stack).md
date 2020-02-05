@@ -9,7 +9,7 @@ The Common Services team should take the following steps to set up another team 
 
 2. **Authorization** can be achieved with the &#39;enterprise&#39; security features and platform level configuration. For example: using OIDC integration and file-based rules.
 A team should only have access to data in Elasticsearch that relates to their line of business. This isn&#39;t available &#39;out of the box. For now, we could use this (inferior) index-based approach:
-    * In Kibana > management \&gt; index patterns, Create an Index Pattern named:
+    * In Kibana > management > index patterns, Create an Index Pattern named:
 &#39;parking\_service\_client-\*&#39;
     * on Roles page, &#39;Create Role&#39;. Give the role name something like &#39;client\_parking\_1&#39;. Under the section &#39;Index Privileges add the allowed indices. For example: &#39;parking\_service\_client-\*&#39; with privilege: &#39;manage&#39;
     * on Users page, &#39;Create User&#39;. For example: &#39;John&#39; and add the role &#39;client\_parking\_1&#39;
@@ -42,9 +42,9 @@ You are now able to create visualizations form your CLOGS data.
     * Remember to save this visualization by clicking on the link in the top menu.
 
     Notes:
-    * It was necessary to update the mappings cache in management \&gt; index patterns to ensure all our custom fields were available in the visualizations UI
+    * It was necessary to update the mappings cache in management > index patterns to ensure all our custom fields were available in the visualizations UI
     * Refresh / the visualization panel by clicking on the blue arrow.
-    * Data from you index can be reformatted by editing the index mapping or the way the field is formatted. See: management \&gt; index patterns \&gt; the field \&gt; formatters
+    * Data from you index can be reformatted by editing the index mapping or the way the field is formatted. See: management > index patterns > the field > formatters
 
 5. **You can then add this visualization to a dashboard**.
     * In the Dashboards page, click &#39;Add&#39; in top menu and choose your visualizations
@@ -52,4 +52,4 @@ You are now able to create visualizations form your CLOGS data.
     * Once you&#39;ve finished editing the dashboard click &#39;Save&#39; and &#39;share&#39; to get Iframe code
 
 6. **Backup** your searches, queries, visualizations and settings.
-    * In management \&gt; saved objects you can export these objects and re-import them anytime. The backup file is in JSON format
+    * In management > saved objects you can export these objects and re-import them anytime. The backup file is in JSON format
