@@ -26,7 +26,7 @@ A team should only have access to data in Elasticsearch that relates to their li
     * Save your search by clicking on &#39;Save&#39; above the top search bar. Choose a name that you will recognise. For example, &#39;Error Logs – search 1&#39;
 
     Notes:
-    * The queries on the data can be applied as filters or typed KQL / Lucene.
+    * The queries on the data can be applied as filters or typed KQL / Lucene. For example: 'clogs.data.response.status.keyword:201'
     * Make sure you set the desired time period in top right input.
 
 4. **To create a visualization** , click on &#39;Visualize&#39;
