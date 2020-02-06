@@ -19,7 +19,7 @@ The following onboarding process has been tested and we are looking for feedback
 
 1. A developer on your team must create an account by using their IDIR credentials to Login to [GETOK](https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca)  
     a. Click the _Register New App_ button to send the GETOK an email with your application acronym (short name) and your IDIR account name.  
-    b. The GETOK support team will receive your request and confirm that approval to use the NRS Common Services.  The email you receive will be sent using this [Outlook email template](assets/register-reply-email-template.oft)
+    b. The GETOK support team will receive your request and confirm that approval to use the NRS Common Services.
 2. After you are notified about your registration being completed, start a new GetOK session (log out and log in) to see that you are authorized to configure the requested application.  
 3. Follow the steps in GETOK to create a client and get credentials.  
 4. **IMPORTANT:** Securely store your newly created client id and secret.  For example, create an Openshift secret to store the client's credentials.  
