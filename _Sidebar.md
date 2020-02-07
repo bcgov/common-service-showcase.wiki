@@ -16,7 +16,7 @@
 - [Database](Database)
   - [High Availability](High-Availability)
 - [Developer Relations](Developer-Relations)
-- [Elastic Stack](Elastic-Stack-(ELK-Stack))
+- [Elastic Stack](Elastic-Stack)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
 - [Get-Token Architecture](Get-Token-Architecture)

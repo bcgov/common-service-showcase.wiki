@@ -1,3 +1,5 @@
+# Elastic (ELK) Stack
+
 ## Using Kibana
 
 The Common Services team should take the following steps to set up another team with Kibana. As an example to explain the process, these instructions are written for a &#39;Parking Enforcement&#39; team.
