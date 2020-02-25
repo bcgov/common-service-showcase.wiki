@@ -5,9 +5,9 @@ The current GETOK database model is relatively simple. It is designed to general
 * Answer security auditing questions (who did what promotion event actions and when)
 * Model the relation between users and acronyms (who owns acronym and is allowed to deploy promotions)
 
-GETOK database is implemented with [[High Availability]]
+GETOK database is implemented with [[High Availability]] and has a [[Database Backup]] strategy.
 
-The following is an entity relational diagram of the getok database model as of August 12, 2019.
+The following is an entity relational diagram of the getok database model.
 
 ![GETOK ER Diagram](images/getok-erdiagram.png)  
 **Figure 1 - An ER Diagram of the GETOK Database**  

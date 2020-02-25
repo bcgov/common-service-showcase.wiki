@@ -1,4 +1,4 @@
-# Table of Contents
+#### Table of Contents
 
 - [Acronyms and Terms](Acronyms-and-Terms)
 - [Authentication Strategies](Authentication-Strategies)
@@ -14,6 +14,7 @@
   - [Common Service Descriptions](Common-Service-Descriptions)
   - [Common Service Guidelines](Common-Service-Guidelines)
 - [Database](Database)
+  - [Database Backup](Database-Backup)
   - [High Availability](High-Availability)
 - [Developer Relations](Developer-Relations)
 - [Elastic Stack](Elastic-Stack)
