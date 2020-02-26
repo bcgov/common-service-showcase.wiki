@@ -6,21 +6,88 @@ Production level databases need some form of automated backup strategy in order 
 
 Below are some of the resources that were used in order to achieve our backup strategy:
 
-* <https://github.com/BCDevOps/backup-container>
-* <https://github.com/BCDevOps/provision-nfs-apb>
+* [BCDevOps/backup-container](https://github.com/BCDevOps/backup-container)
+* [BCDevOps/provision-nfs-apb](https://github.com/BCDevOps/provision-nfs-apb)
 
 ## Setup
 
-TBD
+The main goal is to be able to generate full database snapshot dumps at a regular schedule and store these files in a different location. In order to achieve this, we need an off-cluster space to store exported files, and a scheduled job that will perform the database snapshots.
 
-### Build
+### Storage Provision
 
-TBD
+One of the ways we can achieve this is by leveraging off-site NFS Storage. In our case, we leverage the BC Gov NFS Storage provisioned service. For full details on how this is provisioned, visit the supporting repository [BCDevOps/provision-nfs-apb](https://github.com/BCDevOps/provision-nfs-apb). For caveats on using NFS storage, check [here](https://github.com/BCDevOps/backup-container#backup-storage-volume).
 
-### Deploy
+For each namespace environment that requires NFS Storage, you will need to request a Provisioned Service which will create an NFS Space for us to leverage. This must be done out of band of the backup deployment job because NFS storage is provisioned asynchronously (it takes a few minutes for the request to complete).
 
-TBD
+#### Requesting NFS Storage
 
-## Recover
+1. Log into the [OpenShift Console](https://console.pathfinder.gov.bc.ca:8443/console/catalog). Under Service Catalog, look for the `BC Gov NFS Storage` entry in the catalog. It should look like the following:
+
+![NFS Storage Tile](images/nfs/nfs-step-1.png)  
+**Figure 1 - The Provisioned Service tile for NFS Storage**
+
+This will open up a wizard. On the configuration step as seen below, you will want to select the namespace you want your NFS Storage to be mounted on, and the size of the PVC. At this time, we recommend setting the PVC storage size to 5GB.
+
+![NFS Storage Entry](images/nfs/nfs-step-2.png)  
+**Figure 2 - User Entry wizard for NFS Storage**
+
+Once this request has been submitted, it will take a few minutes before the storage is allocated and ready for use.
+
+### Backup Management
+
+For managing the backup operations, we leverage [BCDevOps/backup-container](https://github.com/BCDevOps/backup-container). The backup-container generates database dumps as well as database dump cycling based on a specified retention schedule. It supports two modes of operation: a legacy mode where there is a long-standing deployment which sleeps between job executions, and a CronJob mode which is managed by OpenShift. After evaluating both approaches, we have elected to use the CronJob mode as it is less resource intensive on the OCP platform, needing to have a pod instantiated only when the backup task needs to run.
+
+#### Build
+
+In order to run backup-container, this image needs to be built. We can do this by running the following (replacing `YOURNAMESPACE` with the appropriate variables):
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/BCDevOps/backup-container/master/openshift/templates/backup/backup-build.json -o yaml | oc -n $NAMESPACE apply -f -
+```
+
+This will create a new build and imagestream named `backup` which should be ready in a few minutes.
+
+#### Deploy
+
+Once your NFS PVC has been provisioned and the backup-container image is built, you can then deploy the OpenShift CronJob which will manage your database backups. You can figure out what your NFS PVC is called with the following command:
+
+``` sh
+oc get -n YOURNAMESPACE pvc
+```
+
+You will be looking for a PVC with StorageClass of `nfs-backup`, and a name following the pattern `bk-YOURNAMESPACE-SOMETHING`.
+
+Run the following, updating the export variables as necessary:
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+export PVC=YOURPVCOBJECTNAME
+export DBNAME=YOURAPPDBNAME
+
+oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/master/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 1 * * *" -p DAILY_BACKUPS=14 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
+```
+
+Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 14 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
+
+![Rolling Retention Diagram](images/nfs/retention-diagram.jpg)  
+**Figure 3 - Rolling Retention Schedule Diagram**
+
+With this schedule, we will be retaining at minimum the state of the database 90 days ago, and at most 119 days ago (4 months, or 120 days minus 1). We will also have more frequent resolution for recent database backups coming from the daily and weekly backups.
+
+#### Updating the CronJob
+
+In the event the CronJob parameters need to be updated, you will not be able to just oc apply and edit the existing CronJob object due to an int32 parsing error. As a workaround, you will need to delete, and then recreate the CronJob manifest object. To delete the CronJob object, you can run the following:
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+
+oc delete -n $NAMESPACE cronjob backup
+```
+
+After the old cronjob is cleared, re-run the steps in the previous section.
+
+## Recovery
 
 TBD
