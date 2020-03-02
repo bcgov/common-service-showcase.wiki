@@ -25,6 +25,10 @@ A PVC migration, regardless of the contents inside the PVC, will generally follo
 
 In a nutshell, the process is to create a temporary PVC, graft the contents over to it, delete and recreate the PVC in question, and then graft the contents back. This pattern will generally apply to most PVC deployments as the contents are usually relatively mounted into the containers on startup.
 
+## Patroni Example
+
+Patroni PVC migrations also follow the same high-level principles. However, as it is a self-healing, High Availability implementation, we can skip a few explicit steps and defer to Patroni to manage the copying for us instead. For more details on how this could be achieved, refer to the following Github Gist: <https://gist.github.com/jujaga/51c11383d07bf30f006e1610327c745c>
+
 ## Redis Example
 
 Following the above high level strategy, these were the general commands and steps used to achieve the PVC migration with Redis. These commands can be reused with minor modifications to match other applications.
