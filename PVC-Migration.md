@@ -6,6 +6,13 @@ There may be times when the contents in a [Persistent Volume Claim](https://kube
 - The storage class needs to change for some reason
 - The existing PVC no longer satisfies requirements
 
+## Table of Contents
+
+- [High Level Strategy](#high-level-strategy)
+- [Patroni Example](#patroni-example)
+- [Redis Example](#redis-example)
+- [Other Resources](#other-resources)
+
 ## High Level Strategy
 
 A PVC migration, regardless of the contents inside the PVC, will generally follow this general strategy:
@@ -27,7 +34,9 @@ In a nutshell, the process is to create a temporary PVC, graft the contents over
 
 ## Patroni Example
 
-Patroni PVC migrations also follow the same high-level principles. However, as it is a self-healing, High Availability implementation, we can skip a few explicit steps and defer to Patroni to manage the copying for us instead. For more details on how this could be achieved, refer to the following Github Gist: <https://gist.github.com/jujaga/51c11383d07bf30f006e1610327c745c>
+Patroni PVC migrations also follow the same high-level principles. However, as it is a self-healing, High Availability implementation, we can skip a few explicit steps and defer to Patroni to manage the copying for us instead. For more details on how this could be achieved, refer to the following Github Gist:
+
+<https://gist.github.com/jujaga/51c11383d07bf30f006e1610327c745c>
 
 ## Redis Example
 
@@ -195,3 +204,11 @@ Finally, remove any temporary NSP overrides you applied temporarily earlier. Aft
 ``` sh
 oc delete -n $NAMESPACE nsp -l template=networksecurity-template
 ```
+
+## Other Resources
+
+Below are some potentially useful resources related to PVC migrations:
+
+- [BCDevOps/provision-nfs-apb](https://github.com/BCDevOps/provision-nfs-apb)
+- [BCDevOps/StorageMigration](https://github.com/BCDevOps/StorageMigration)
+- [cvarjao/platform-services](https://github.com/cvarjao/platform-services/tree/patroni-supporting-scripts/apps/pgsql/patroni/scripts)
