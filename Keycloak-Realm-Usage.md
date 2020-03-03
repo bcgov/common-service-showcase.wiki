@@ -49,7 +49,7 @@ This realm is used to control authentication and authorization for applications 
 | GETOK       | GETOK API request             | GETOK (frontend)    | GETOK API (backend) | getok                | GETOK        |                                                     |
 | GETOK       | manage service clients        | GETOK API (backend) | Keycloak API        | KEYCLOAK_REALM_ADMIN | YAMS         |                                                     |
 | GETOK       | authenticate GETOK API        | GETOK               | GETOK API (backend) | GETOK_SERVICE_CLIENT | YAMS         |                                                     |
-| GETOK       | manage WebADE service clients | GETOK (frontend)    | WebADE REST API     | GETOK_SERVICE        | n/a (WebADE) | APPLICATION_ADMINISTRATOR (WEBADE_RESR profileRole) |
+| GETOK       | manage WebADE service clients | GETOK API (backend)   | WebADE REST API     | GETOK_SERVICE        | n/a (WebADE) | APPLICATION_ADMINISTRATOR (WEBADE_RESR profileRole) |
 |             |                               |                     |                     |                      |              |                                                     |
 | MSSC        | user actions                  | MSSC (frontend)     | MSSC (backend)      | mssc                 | Showcase     |                                                     |
 | MSSC        | CHES API request              | MSSC (backend)      | CHES API            | MSSC_SERVICE_CLIENT  | YAMS         |                                                     |
