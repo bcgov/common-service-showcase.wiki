@@ -42,8 +42,8 @@ This realm is used to control authentication and authorization for applications 
 
 ## Client / Realm set-up
 
-An overview of how all our apps talk to all our KC realms.
-This docunmentation is a work in progress.
+An overview of how all our apps talk to all our Keycloak realms.
+This documentation is a work in progress.
 
 ![Keycloak realm communications](images/authentication/realm_comms_1.jpg)  
 
