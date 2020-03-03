@@ -42,18 +42,25 @@ This realm is used to control authentication and authorization for applications 
 
 ## Client / Realm set-up
 
+An overview of how all our apps talk to all our KC realms.
+This docunmentation is a work in progress.
+
+![Keycloak realm communications](images/authentication/realm_comms_1.jpg)  
+
+![Keycloak realm communications](images/authentication/realm_comms_2.jpg)  
+
 | application | action                        | from                | to                  | keycloak client      | Realm        | role                                                |
 |-------------|-------------------------------|---------------------|---------------------|----------------------|--------------|-----------------------------------------------------|
-| GETOK       | user actions                  | GETOK (frontend)    | GETOK API (backend) | getok                | GETOK        |                                                     |
-| GETOK       | GETOK API request             | GETOK (frontend)    | GETOK API (backend) | getok                | GETOK        |                                                     |
-| GETOK       | manage service clients        | GETOK API (backend) | Keycloak API        | KEYCLOAK_REALM_ADMIN | YAMS         |                                                     |
-| GETOK       | authenticate GETOK API        | GETOK               | GETOK API (backend) | GETOK_SERVICE_CLIENT | YAMS         |                                                     |
-| GETOK       | manage WebADE service clients | GETOK API (backend)   | WebADE REST API     | GETOK_SERVICE        | n/a (WebADE) | APPLICATION_ADMINISTRATOR (WEBADE_RESR profileRole) |
-|             |                               |                     |                     |                      |              |                                                     |
 | MSSC        | user actions                  | MSSC (frontend)     | MSSC (backend)      | mssc                 | Showcase     |                                                     |
 | MSSC        | CHES API request              | MSSC (backend)      | CHES API            | MSSC_SERVICE_CLIENT  | YAMS         |                                                     |
 | CHES        | authenticate CHES API         | CHES                | CHES                | CHES                 | YAMS         | EMAILER                                             |
 |             |                               |                     |                     |                      |              |                                                     |
-| DGRSC       | user actions                  | DGRSC (frontend)    | DGRSC (backend)    | dgrsc_frontend       | Showcase     | user                                                |
+| DGRSC       | user actions                  | DGRSC (frontend)    | DGRSC (frontend)    | dgrsc_frontend       | Showcase     | user                                                |
 | DGRSC       | CDOGS API request             | DGRSC (backend)     | CDOGS API           | DGRSC_SERVICE_CLIENT | YAMS         |                                                     |
 | CDOGS       | authenticate CDOGS API        | CDOGS               | CDOGS               | CDOGS                | YAMS         | GENERATOR                                           |
+|             |                               |                     |                     |                      |              |                                                     |
+| GETOK       | user actions                  | GETOK (frontend)    | GETOK API (backend) | getok                | GETOK        |                                                     |
+| GETOK       | GETOK API request             | GETOK (frontend)    | GETOK API (backend) | getok                | GETOK        |                                                     |
+| GETOK       | manage service clients        | GETOK API (backend) | Keycloak API        | KEYCLOAK_REALM_ADMIN | YAMS         |                                                     |
+| GETOK       | authenticate GETOK API        | GETOK               | GETOK API (backend) | GETOK_SERVICE_CLIENT | YAMS         |                                                     |
+| GETOK       | manage WebADE service clients | GETOK (frontend)    | WebADE REST API     | GETOK_SERVICE        | n/a (WebADE) | APPLICATION_ADMINISTRATOR (WEBADE_RESR profileRole)
