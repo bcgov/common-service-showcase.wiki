@@ -49,7 +49,7 @@ This documentation is a work in progress.
 
 ![Keycloak realm communications](images/authentication/realm_comms_2.jpg)  
 
-| application | action                        | from                | to                  | keycloak client      | Realm        | role                                                |
+| application | request         | from                | to                  | keycloak client      | Realm        | role                                                |
 |-------------|-------------------------------|---------------------|---------------------|----------------------|--------------|-----------------------------------------------------|
 | MSSC        | user actions                  | MSSC (frontend)     | MSSC (backend)      | mssc                 | Showcase     |                                                     |
 | MSSC        | CHES API request              | MSSC (backend)      | CHES API            | MSSC_SERVICE_CLIENT  | YAMS         |                                                     |
