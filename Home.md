@@ -1,4 +1,4 @@
-# NR-Get-Token-Wiki
+# GETOK Wiki
 
 ## Purpose
 
