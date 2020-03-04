@@ -1,5 +1,3 @@
-# NR Get Token Wiki  
-
 ## Purpose
 
 We are creating and maintaining this wiki to share what the Common Service Showcase Team has learned while working to support Developer Relations in the Information, Innovation and Technology Division.  
