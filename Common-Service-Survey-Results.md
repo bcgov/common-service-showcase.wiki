@@ -19,6 +19,7 @@
 
 ## Requested Components
 |Component Name|Description|  
+|---|---|  
 |Queuing system|handles the load, order and status of large quantities of requests|  
 |Workflow|this is actually already an existing component in the NROS foundational components also called business process modelling|
 
