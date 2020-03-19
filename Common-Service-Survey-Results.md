@@ -1,6 +1,6 @@
 ## Response Summary								
-11 Respondants (7 Completed CS questions)								
-7 Respondants did ranking exercise (5 Completed)*								
+11 Respondants (7 Completed CS questions)  
+7 Respondants did ranking exercise (5 Completed)*  								
 								
 |Component / Service|Ranking Score*|Rank Votes|Created / OS	Interested|Not Interested|< 3 Months|6 - 12 Months|> 12 Months|  
 |---|---|---|---|---|---|---|---|
@@ -16,15 +16,16 @@
 |Client Mgmt Service 	|0 |0|3|1|0|1|0|0|  
 |Client Portal 		|0 |0|2|1|2|1|0|0|  
 								
-Requested Components		20 Components have been written by product teams					
-Queuing system			2 Components created but interested in common					
-Workflow			1 OS Component found					
-								
-								
-								
-								
-								
-								
+
+## Requested Components
+|Component Name|Description|  
+|Queuing system|handles the load, order and status of large quantities of requests|  
+|Workflow|this is actually already an existing component in the NROS foundational components also called business process modelling|
+
+> 1 OS Component found
+> 20 Components have been written by product teams  
+> 2 Components created but interested in common  
+							
 								
 								
 								
