@@ -19,9 +19,17 @@ The following are a list of Common Services that the Common Service Showcase Tea
 
 | Component Name | Github Repo | Example | Self-Serve Documentation |
 | --- | --- | --- | --- |
-| BCDevOps Backup Container | [backup-container](https://github.com/BCDevOps/backup-container) | n/a | [readme](https://github.com/BCDevOps/backup-container/blob/mongo/README.md) |
+| BCDevOps Backup Container | [backup-container](https://github.com/BCDevOps/backup-container) | | [readme](https://github.com/BCDevOps/backup-container/blob/mongo/README.md) |
+| Document Generation API image | [dockerhub:bcgovimages/doc-gen-api](https://hub.docker.com/r/bcgovimages/doc-gen-api)| | |
+|Libre Office Image for generating PDFs|[dockerhub:bcgovimages/alpine-node-libreoffice](https://hub.docker.com/r/bcgovimages/alpine-node-libreoffice)|||
 
 ## Shared Libraries
+
+| Package Name | Github Repo | Example | Self-Serve Documentation |
+| --- | --- | --- | --- |
+|File Cache|[common-services-team-library](https://github.com/bcgov/common-services-team-library/tree/master/npm/file-cache)|[NPM Package](https://www.npmjs.com/package/@bcgov/file-cache)|[readme](https://github.com/bcgov/common-services-team-library/blob/master/npm/file-cache/README.md)|
+|Carbone Copy API |[common-services-team-library](https://github.com/bcgov/common-services-team-library/tree/master/npm/carbone-copy-api)|[NPM Package](https://www.npmjs.com/package/@bcgov/carbone-copy-api )|[readme](https://github.com/bcgov/common-services-team-library/blob/master/npm/carbone-copy-api/README.md)|
+|Carbone Render|[common-services-team-library](https://github.com/bcgov/common-services-team-library/tree/master/npm/carbone-render)|[NPM Package](https://www.npmjs.com/package/@bcgov/carbone-render)|[readme](https://github.com/bcgov/common-services-team-library/blob/master/npm/carbone-render/README.md)|
 
 There are thousands of libraries in use today that are used to build modern web applications. A single application often ranges having between hundreds to over a thousands dependencies.  There are however some big ones that are worth mentioning here are they are good examples of recommended technologies that have healthy community support and are inline with modern approaches to development. With the API first approach The Common Service Showcase Team will make an effort to provide examples for how to implement common services APIs in the following:
 
