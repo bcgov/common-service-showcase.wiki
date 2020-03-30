@@ -19,6 +19,7 @@
   - [Database Backup](Database-Backup)
   - [High Availability](High-Availability)
 - [Developer Relations](Developer-Relations)
+- [Document Generation](Document-Generation)
 - Document Management
   - [Object Storage](Object-Storage)
 - [Elastic Stack](Elastic-Stack)
