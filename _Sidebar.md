@@ -19,6 +19,8 @@
   - [Database Backup](Database-Backup)
   - [High Availability](High-Availability)
 - [Developer Relations](Developer-Relations)
+- Document Management
+  - [Object Storage](Object-Storage)
 - [Elastic Stack](Elastic-Stack)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
