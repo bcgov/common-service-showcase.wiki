@@ -23,6 +23,7 @@
 - Document Management
   - [Object Storage](Object-Storage)
 - [Elastic Stack](Elastic-Stack)
+- Forms
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
 - [Get-Token Architecture](Get-Token-Architecture)
