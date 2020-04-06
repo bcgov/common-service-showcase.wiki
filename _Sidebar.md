@@ -28,6 +28,7 @@
   - [Setup GitHub Repo](Setup-GitHub-Repo)
 - [Get-Token Architecture](Get-Token-Architecture)
 - [Message Queue Evaluation](Message-Queue-Evaluation)
+- [Metabase](Metabase)
 - [Network Security Policy](Network-Security-Policy)
 - [Password Generation](Password-Generation)
 - [Product Roadmap](Product-Roadmap)
