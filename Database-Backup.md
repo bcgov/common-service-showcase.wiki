@@ -37,14 +37,17 @@ Once this request has been submitted, it will take a few minutes before the stor
 
 For managing the backup operations, we leverage [BCDevOps/backup-container](https://github.com/BCDevOps/backup-container). The backup-container generates database dumps as well as database dump cycling based on a specified retention schedule. It supports two modes of operation: a legacy mode where there is a long-standing deployment which sleeps between job executions, and a CronJob mode which is managed by OpenShift. After evaluating both approaches, we have elected to use the CronJob mode as it is less resource intensive on the OCP platform, needing to have a pod instantiated only when the backup task needs to run.
 
+_Note: At the time of writing, we are currently using version 1.1.2 of the backup-container._
+
 #### Build
 
 In order to run backup-container, this image needs to be built. We can do this by running the following (replacing `YOURNAMESPACE` with the appropriate variables):
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
+export GIT_REF=1.1.2
 
-oc process -n $NAMESPACE -f https://raw.githubusercontent.com/BCDevOps/backup-container/master/openshift/templates/backup/backup-build.json -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/BCDevOps/backup-container/1.1.2/openshift/templates/backup/backup-build.json -p GIT_REF=$GIT_REF -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 This will create a new build and imagestream named `backup` which should be ready in a few minutes.
@@ -54,7 +57,9 @@ This will create a new build and imagestream named `backup` which should be read
 Once your NFS PVC has been provisioned and the backup-container image is built, you can then deploy the OpenShift CronJob which will manage your database backups. You can figure out what your NFS PVC is called with the following command:
 
 ``` sh
-oc get -n YOURNAMESPACE pvc
+export NAMESPACE=YOURNAMESPACE
+
+oc get -n $NAMESPACE pvc
 ```
 
 You will be looking for a PVC with StorageClass of `nfs-backup`, and a name following the pattern `bk-YOURNAMESPACE-SOMETHING`.
@@ -66,7 +71,7 @@ export NAMESPACE=YOURNAMESPACE
 export PVC=YOURPVCOBJECTNAME
 export DBNAME=YOURAPPDBNAME
 
-oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/master/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 1 * * *" -p DAILY_BACKUPS=14 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/1.1.2/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 1 * * *" -p DAILY_BACKUPS=14 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 14 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
