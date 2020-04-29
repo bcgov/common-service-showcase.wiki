@@ -11,7 +11,7 @@ An application called GETOK was built to automate the process for developers to 
 ### Self Hosting of Component:
 A hosted API will take care of things like maintenance and operational support, but if you have specific requirements, then you may need to self host the component rather than calling an api that has implemented it. 
 Publishing a component specifically so that teams can self host it can be done in a few ways, such as, providing how-to instructions on a github repo, posting a dockerhub image on the website, or uploading a package to websites like npm where teams can download and include the package or library in their code.
-If you have a self hosted component it may also be helpful to add a (metadata record) entry to the BC Data Catalogue. Here is one that the Common Service Showcase Team has produced for Document Generation [https://catalogue.data.gov.bc.ca/dataset/common-document-generation-service-api|https://catalogue.data.gov.bc.ca/dataset/common-document-generation-service-api] 
+If you have a self hosted component it may also be helpful to add a (metadata record) entry to the BC Data Catalogue. Here is one that the Common Service Showcase Team has produced for Document Generation [https://catalogue.data.gov.bc.ca/dataset/common-document-generation-service-api](https://catalogue.data.gov.bc.ca/dataset/common-document-generation-service-api) 
 
 ## What are Common Services
 
