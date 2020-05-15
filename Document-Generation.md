@@ -1,7 +1,7 @@
 ## Components
 - Common Document Generation Service (API)
 
-### DockerHub Images [see BCGOVIMAGES on DockerHub](https://hub.docker.com/search?q=bcgovimages&source=community)
+### DockerHub Images [see BCGOVIMAGES](https://hub.docker.com/search?q=bcgovimages&source=community)
 - [doc-gen-api](https://github.com/bcgov/common-services-team-library/blob/master/images/doc-gen-api/app/README.md) (image on DockerHub for Document Generation that implements the below NPM Packages)
 - [Alpine Node Libre Office](https://hub.docker.com/r/bcgovimages/alpine-node-libreoffice) (image on DockerHub for PDF generation, used by the doc gen api)
 
