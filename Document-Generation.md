@@ -2,7 +2,7 @@
 - Common Document Generation Service (API)
 
 ### DockerHub Images
-- Doc Gen API (image on DockerHub for Document Generation that implements the below NPM Packages)
+- [doc-gen-api](https://github.com/bcgov/common-services-team-library/blob/master/images/doc-gen-api/app/README.md) (image on DockerHub for Document Generation that implements the below NPM Packages)
 - Alpine Node Libre Office (image on DockerHub for PDF generation)
 
 ### NPM Packages
