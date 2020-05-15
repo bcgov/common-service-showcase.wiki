@@ -1,4 +1,4 @@
-# Common Forms Toolkit
+# Common Forms Toolkit - COMFORT
 This application is for the following Use Case 
 | **Business needs** | **Business DOES NOT need** |  
 | --- | --- |
@@ -9,6 +9,7 @@ This application is for the following Use Case
 | a dashboard to report out on the data collected||   
  
 Github: [repo](https://github.com/bcgov/common-forms-toolkit)  
+Confluence [page]()  
 
 Example Apps built with the framework:
 ## COVID-19 Response
