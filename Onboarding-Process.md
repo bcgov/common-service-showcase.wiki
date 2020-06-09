@@ -13,7 +13,7 @@ Try out the Showcase Applications which implement the Common Services and previe
 
 ## Onboarding
 
-In order to onboard to the Common Services, visit [Get Token (GETOK)](https://getok-master-k8vopl-dev.pathfinder.gov.bc.ca) to get started.
+In order to onboard to the Common Services, visit [Get Token (GETOK)](https://getok.pathfinder.gov.bc.ca/getok/about) to get started.
 
 The following onboarding process has been tested and we are looking for feedback to make it even better.
 
