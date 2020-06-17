@@ -1,3 +1,6 @@
+# Purpose of Page
+This page is to help people choose between various forms solutions
+
 # Common Forms Toolkit - COMFORT
 This application is for the following Use Case 
 | **Business needs** | **Business DOES NOT need** |  
