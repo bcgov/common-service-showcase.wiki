@@ -1,4 +1,3 @@
-# COMFORT Administrator's Guide
+## COMFORT Admin Guide
 
-## subheading
-
+Coming Soon
