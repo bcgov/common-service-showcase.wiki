@@ -14,10 +14,14 @@ This application is for the following Use Case
 Github: [repo](https://github.com/bcgov/common-forms-toolkit)  
 Confluence [page]()  
 
-Example Apps built with the framework:
-## COVID-19 Response
-v1: [Silviculture Operator Screening](https://silviculture-ipc-dev.pathfinder.gov.bc.ca/app/#/home)  
-v2: [Industrial Camps](https://common-forms-toolkit-dev.pathfinder.gov.bc.ca/app) for what is currently in development see https://silvicultureoperatorscreening.gov.bc.ca/pr-2/#/admin/dashboard  
+## Example Apps built with the framework:
+
+In response to the recent Covid-19 outbreak, the following workplace safety forms were built:  
+v1: [Forestry Sector Operator Screening](https://silviculture-ipc-dev.pathfinder.gov.bc.ca/app/#/home)  
+v2: [Industrial Camp Operator Screening](https://comfort-dev.pathfinder.gov.bc.ca/app/minesoperatorscreening/)  
+A report on this form's usage can be seen [here](https://metabase-vmvfjv-prod.pathfinder.gov.bc.ca/public/dashboard/2c6c1fe8-06c5-429c-a001-4472786a47d3)  
+
+**If you are interested in using COMFORT for your form , please see this list of [things we need from you](Comfort-Checklist).**
 
 # Form Flow AI
 This app is built with Form.IO and Camunda to enable Form Builder and workflow capability  
@@ -40,4 +44,6 @@ Product not started yet. It will be the end result of making the Form Flow AI ap
 | self service configuration and where to send the for data to | |  
 | an api to fetch the data for system integration activities | |  
 
-**Github**: [repo](https://github.com/bcgov/common-hosted-form-service)  
+**Github**: [repo](https://github.com/bcgov/common-hosted-form-service)
+
+**If you think CHEFS might be the right tool for your next forms project, please contact the Common Services Team to find out more.**

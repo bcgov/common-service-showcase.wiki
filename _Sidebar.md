@@ -26,6 +26,8 @@
 - [Document Management](Document-Management)
   - [Object Storage](Object-Storage)
 - [Forms](Forms)
+  - [COMFORT Requirements checklist](COMFORT-Checklist)
+  - [COMFORT Administrator's Guide](COMFORT-Administrators-Guide)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
 - [Get-Token Architecture](Get-Token-Architecture)
