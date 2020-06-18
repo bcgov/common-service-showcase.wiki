@@ -26,7 +26,7 @@
 - [Document Management](Document-Management)
   - [Object Storage](Object-Storage)
 - [Forms](Forms)
-  - [COMFORT Requirements](COMFORT-Checklist)
+  - [COMFORT Onboarding](COMFORT-Onboarding-Checklist)
   - [COMFORT Admin Guide](COMFORT-Administrators-Guide)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
