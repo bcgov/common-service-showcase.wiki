@@ -17,13 +17,19 @@ Confluence [page]()
 ## Example Apps built with the framework:
 
 In response to the recent Covid-19 outbreak, the following workplace safety forms were built:  
-v1: [Silviculture Operator Screening](https://silviculture-ipc-dev.pathfinder.gov.bc.ca/app/#/home)  
-v2: [Mines Operator Screening](https://comfort-dev.pathfinder.gov.bc.ca/app/minesoperatorscreening/)   
+### v1 - Hosts only one form:  
+  [Silviculture Operator Screening](https://silviculture-ipc-dev.pathfinder.gov.bc.ca/app/#/home)  
+
+#### Dashboard Usage in v1
+Statistics for this app are on the [Usage Dashboard](https://metabase-wxpbtr-prod.pathfinder.gov.bc.ca/public/dashboard/975f023c-6d5a-4c01-a1b6-7437332f02bb)
+
+### v2 - Hosts multiple forms:    
+  [Mines Operator Screening](https://comfort-dev.pathfinder.gov.bc.ca/app/minesoperatorscreening/)   
   [Agriculture Seafood Operator Screening](https://comfort-dev.pathfinder.gov.bc.ca/app/agriseafoodopscreening/)    
   [Forestry Sector Operator Screening](https://comfort-dev.pathfinder.gov.bc.ca/app/forestrysectoropscreening/)   
 
-## Dashboard Usage in the Common Forms Toolkit
-A report on this form's usage can be seen [here](https://metabase-vmvfjv-prod.pathfinder.gov.bc.ca/public/dashboard/2c6c1fe8-06c5-429c-a001-4472786a47d3)  
+#### Dashboard Usage in v2
+Statistics for this app are on the [Usage Dashboard](https://metabase-vmvfjv-prod.pathfinder.gov.bc.ca/public/dashboard/4c8b1143-03e2-4a97-8dae-c6880961e329)  
 
 **If you are interested in using COMFORT for your form , please see this list of [things we need from you](Comfort-Checklist).**
 
