@@ -1,4 +1,4 @@
-## Some Things to consider before we can build your Web-Form:
+## Some things to consider before we build your form:
 
 ### The Form questions
 1. What are the form fields you need?  

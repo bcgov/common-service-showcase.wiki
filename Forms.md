@@ -29,7 +29,7 @@ In response to the recent Covid-19 outbreak, the following workplace safety form
 
 > Statistics for v2 are on the [Usage Dashboard](https://metabase-vmvfjv-prod.pathfinder.gov.bc.ca/public/dashboard/4c8b1143-03e2-4a97-8dae-c6880961e329)  
 
-**If you are interested in using COMFORT for your form , please see this list of [things we need from you](Comfort-Onborading-Checklist).**
+**If you are interested in using COMFORT for your form , please see this list of [things we need from you](Comfort-Onboarding-Checklist).**
 
 # Form Flow AI
 This app is built with Form.IO and Camunda to enable Form Builder and workflow capability  
