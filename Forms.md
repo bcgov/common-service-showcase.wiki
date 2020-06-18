@@ -1,5 +1,5 @@
 # Purpose of Page
-This page is to help people choose between various forms solutions
+This page is to help people choose between various forms solutions. 
 
 # Common Forms Toolkit - COMFORT
 This application is for the following Use Case 
@@ -54,4 +54,8 @@ Product not started yet. It will be the end result of making the Form Flow AI ap
 
 **Github**: [repo](https://github.com/bcgov/common-hosted-form-service)
 
-**If you think CHEFS might be the right tool for your next forms project, please contact the Common Services Team to find out more.**
+**If you think CHEFS might be the right tool for your next forms project, please contact the Common Services Team to find out more.**  
+
+# Forms on the gov.bc.ca website  
+GCPE hosts a service using Orbeon Forms for implementing forms within the gov.bc.ca website.
+This is a good solution for those that are asking for information in the context of their online gov.bc.ca website.  The reason that the Common Forms Toolkit, and the Common Hosted Forms Service are being built is to help software development teams who want to embed forms into their existing applications, or just need something that provides the full web application experience.
