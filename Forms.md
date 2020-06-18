@@ -18,7 +18,7 @@ Confluence [page]()
 
 In response to the recent Covid-19 outbreak, the following workplace safety forms were built:  
 v1: [Forestry Sector Operator Screening](https://silviculture-ipc-dev.pathfinder.gov.bc.ca/app/#/home)  
-v2: [Industrial Camp Operator Screening](https://comfort-dev.pathfinder.gov.bc.ca/app/minesoperatorscreening/)  
+v2: [Mines Operator Screening](https://comfort-dev.pathfinder.gov.bc.ca/app/minesoperatorscreening/)  
 A report on this form's usage can be seen [here](https://metabase-vmvfjv-prod.pathfinder.gov.bc.ca/public/dashboard/2c6c1fe8-06c5-429c-a001-4472786a47d3)  
 
 **If you are interested in using COMFORT for your form , please see this list of [things we need from you](Comfort-Checklist).**
