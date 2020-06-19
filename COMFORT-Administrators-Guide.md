@@ -7,7 +7,7 @@ following 4 roles:
 (listed from those allowing the least access to the most):
 
 | Role  | Description |
-| ------------- | ------------- |
+| ---------------- | ------------- |
 | **Form Viewer** | read-only access to all submissions as well as its Status, Assignee and Notes  |
 | **Form Reviewer** | read all submissions, update Status, assign users and attach  Notes to any submission  |
 | **Form Editor** | currently identical to the ‘Form Reviewer’ role but will include access to some editing features planned for a future COMFORT  version.  |
