@@ -23,6 +23,8 @@ On this page the person should click the ‘Request Access’ button. This will 
 
 - The role can be updated at any time. If the user no longer requires access their role can be set to ‘No Access’.
 
+**We recommend granting at least one other Admin user  the top-level 'Form Administrator' role who can manage the team when you are unavailable to do so.**
+
 ***
 
 ## <a name="submissions"></a>Submissions
