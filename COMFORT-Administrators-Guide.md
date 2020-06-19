@@ -74,7 +74,7 @@ With some database know-how, and use of the Metabase query builder interface, on
 This hidden page is located at your url: ‘…admin/settings’ and lists some of the
 configuration values used by your application.
 
-### These include:
+These include:
 
 - The email notification templates used by the system and the email addresses sending/receiving these emails.  
   Email notifications are sent using the [CHES API](https://github.com/bcgov/common-hosted-email-service)
