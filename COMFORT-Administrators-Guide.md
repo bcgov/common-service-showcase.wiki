@@ -12,7 +12,7 @@ following 4 roles:
 
 - Form Editor: currently identical to the ‘Form Reviewer’ role but will include access to some editing features planned for a future COMFORT  version.
 
-- Form Administrator: the top-level role; has all of the permissions listed above, as well as access to the Team page.
+- Form Administrator: the top-level role; has all of the permissions listed above, as well as access to the 'Team' page.
 
 To create a new Admin user, take the following steps:
 
@@ -52,7 +52,7 @@ User’s granted the ‘Form Reviewer’ role, or another role higher in the sca
 
   When a submission is assigned to a Person, that person will receive an email
   notification.  
-  Note: the assignee must also be granted one of the admin roles to view the submission. Read the [Teams](#teams) section for instructions on how to do this.
+  Note: the assignee must also be granted one of the Admin roles to view the submission. Read the [Teams](#teams) section for instructions on how to do this.
 
 - Add notes associated with this submission. Notes are visible to all Admin users.
 
@@ -79,4 +79,4 @@ These include:
 - The email notification templates used by the system and the email addresses sending/receiving these emails.  
   Email notifications are sent using the [CHES API](https://github.com/bcgov/common-hosted-email-service)
 
-- The Metabase dashboard source URL’s and admin roles with permission to access them.
+- The Metabase dashboard source URL’s and Admin roles with permission to access them.
