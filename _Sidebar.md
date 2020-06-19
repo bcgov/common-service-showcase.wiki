@@ -27,7 +27,7 @@
   - [Object Storage](Object-Storage)
 - [Forms](Forms)
   - [COMFORT Onboarding](COMFORT-Onboarding-Checklist)
-  - [COMFORT Admin Guide](COMFORT-Administrators-Guide)
+  - [COMFORT Admin Guide](COMFORT-Administrator's-Guide)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
 - [Get-Token Architecture](Get-Token-Architecture)
