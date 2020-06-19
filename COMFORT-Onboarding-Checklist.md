@@ -1,6 +1,7 @@
-## Some things to consider before we build your form:
+## Some things to consider before you use COMFORT for your form:
 
 ### The Form questions
+
 1. What are the form fields you need?  
     For each question you want in the form, we will typically want:
     - A label (for example, the question being asked)
@@ -8,7 +9,11 @@
     - Validation rules (formatting requirements, is input optional)
     - Any conditional logic (is this field dependant on another field)
 
-    Using mobile-friendly mark-up and a modern interface component framework we can design your form using any combination of fields and controls. (think date pickers, interactive maps, drop-downs, checkboxes, etc..)
+    the COMFORT toolkit has been successfuly used for various 'attestation'-type forms. These forms typically collect a series of contact details and yes/no answers to a list of questions. We can quickly accommodate additional instances of this form type with minimal custom coding required.
+
+    If your business area needs a completely different form structure we will need to allocate the resources to build that.
+
+    Using mobile-friendly mark-up and a modern interface component framework you can design your form using a combination of fields and controls. (think date pickers, interactive maps, drop-downs, checkboxes, etc..)
 
 2. Do you need any form fields populated with data from External BC Govt. API’s? For example,  
     an [Address Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder)  
