@@ -23,7 +23,7 @@ On this page the person should click the ‘Request Access’ button. This will 
 
 - The role can be updated at any time. If the user no longer requires access their role can be set to ‘No Access’.
 
-<br />
+***
 
 ## <a name="submissions"></a>Submissions
 
@@ -35,7 +35,7 @@ The PDF download is generated using the [CDOGS API](https://github.com/bcgov/com
 
 Clicking the ‘View’ link will open the individual submission on the ‘Review’ page.
 
-<br />
+***
 
 ## <a name="review"></a>Review Page
 
@@ -55,7 +55,8 @@ User’s granted the ‘Form Reviewer’ role, or another role higher in the sca
 
 - **Add Notes** associated with this submission. Notes are visible to all Admin users.
 
-<br />
+***
+
 
 ## <a name="dashbaords"></a>Dashboards
 
@@ -66,7 +67,7 @@ Note: Anyone that has been told the source URL will also be able to see the defa
 
 With some database know-how, and use of the Metabase query builder interface, one can create more dashboards and show other data points.
 
-<br />
+***
 
 ## <a name="settings"></a>Settings
 
