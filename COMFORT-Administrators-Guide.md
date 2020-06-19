@@ -6,15 +6,14 @@ Each Admin user's access to features of the Admin panel can be fine-tuned using 
 following 4 roles:  
 (listed from those allowing the least access to the most):
 
-- Form Viewer: read-only access to all submissions as well as its Status, Assignee and Notes
+| Role  | Description |
+| ------------- | ------------- |
+| **Form Viewer** | read-only access to all submissions as well as its Status, Assignee and Notes  |
+| **Form Reviewer** | read all submissions, update Status, assign users and attach  Notes to any submission  |
+| **Form Editor** | currently identical to the ‘Form Reviewer’ role but will include access to some editing features planned for a future COMFORT  version.  |
+| **Form Administrator** | the top-level role; has all of the permissions listed above, as well as access to the 'Team' page.  |
 
-- Form Reviewer: read all submissions, update Status, assign users and attach  Notes to any submission
-
-- Form Editor: currently identical to the ‘Form Reviewer’ role but will include access to some editing features planned for a future COMFORT  version.
-
-- Form Administrator: the top-level role; has all of the permissions listed above, as well as access to the 'Team' page.
-
-To create a new Admin user, take the following steps:
+#### To create a new Admin user, take the following steps:
 
 - Ask this person to go to the Admin panel for your form. For example:  
 <span class="inline">'https://<span></span>comfort.pathfinder.gov.bc.ca/app/**your form name**/admin'</span>  
@@ -46,7 +45,7 @@ All Admin users will have ‘read-only’ access to the ‘Status’ pane, showi
 
 User’s granted the ‘Form Reviewer’ role, or another role higher in the scale, will be able to perform the following functions:
 
-- Update the Status  
+- **Update the Status**  
   Each form submission can go through various ‘Status’ changes that may reflect its state in a workflow or operational process. We can also define the permitted sequence of status changes.  
   Typically this would be: Submitted \> Assigned \> Completed  
 
@@ -54,7 +53,7 @@ User’s granted the ‘Form Reviewer’ role, or another role higher in the sca
   notification.  
   Note: the assignee must also be granted one of the Admin roles to view the submission. Read the [Teams](#teams) section for instructions on how to do this.
 
-- Add notes associated with this submission. Notes are visible to all Admin users.
+- **Add Notes** associated with this submission. Notes are visible to all Admin users.
 
 <br />
 
@@ -74,7 +73,7 @@ With some database know-how, and use of the Metabase query builder interface, on
 This hidden page is located at your url: ‘…admin/settings’ and lists some of the
 configuration values used by your application.
 
-These include:
+### These include:
 
 - The email notification templates used by the system and the email addresses sending/receiving these emails.  
   Email notifications are sent using the [CHES API](https://github.com/bcgov/common-hosted-email-service)
