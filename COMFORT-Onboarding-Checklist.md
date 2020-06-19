@@ -37,7 +37,7 @@
 
 8. Confirmation Email sender: what email address should the user’s confirmation notification show as being sent from?
 
-9. A Form Administrator: at least one person from the business should request ‘Admin’ access. Once approved they can manage access for the rest of their team. We also have some Instructions for using the [Admin panel](COMFORT-Administrators-Guide).
+9. A Form Administrator: at least one person from the business should request ‘Admin’ access. Once approved they can manage access for the rest of their team. We also have some Instructions for using the [Admin panel](COMFORT-Administrator's-Guide).
 
 10. Dashboard Editor: Email address of somebody who will have permissions to ‘curate’ a usage dashboard powered by [Metabase](Metabase). We already have a template you can use like [this one](https://metabase-vmvfjv-prod.pathfinder.gov.bc.ca/public/dashboard/4c8b1143-03e2-4a97-8dae-c6880961e329).
 
