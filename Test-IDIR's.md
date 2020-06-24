@@ -6,7 +6,7 @@ For the Natural Resources Ministry that is:
 the NRS Business Service Desk   
 http://nrsservicedesk.gov.bc.ca/ 
 
-To open the request take the following steps on that website:
+To request the testing IDIR's take the following steps on that website:
 - The first page, choose the type of service you are requesting, you choose 'IT iStore Services'
 - then click on 'iStore Service Requests:  Network Access; Email/Outlook Services; IDIR Changes; Computer Needs (Hardware / Software)' 
 - in the request form, 
