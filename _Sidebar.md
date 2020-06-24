@@ -1,6 +1,6 @@
 #### Table of Contents
 
-- [Home]()
+- [Home](Home)
 - [Acronyms and Terms](Acronyms-and-Terms)
 - [Authentication Strategies](Authentication-Strategies)
   - [JWT Overview](JWT-Overview)
