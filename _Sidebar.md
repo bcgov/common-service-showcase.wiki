@@ -6,6 +6,7 @@
   - [JWT Overview](JWT-Overview)
   - [Keycloak Setup](Keycloak-Setup)
   - [Keycloak Realm Usage](Keycloak-Realm-Usage)
+  - [Testing with IDIR's](testing-idir)
   - [OAuth2 Overview](OAuth2-Overview)
   - [OAuth2 WebADE Developer Guide](OAuth2-WebADE-Developer-Guide)
   - [WebADE Access](WebADE-Access)
