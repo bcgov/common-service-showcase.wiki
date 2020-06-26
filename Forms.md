@@ -1,6 +1,11 @@
 # Purpose
 
-This page is to help people choose between the various form solutions available.
+This page is to help people choose between the various form solutions available. Some options include:
+
+- [Common Forms Toolkit](#common-forms-toolkit---comfort)
+- [Forms Flow AI](#forms-flow-ai)
+- [Common Hosted Forms Service](#common-hosted-forms-service---chefs)
+- [Orbeon Forms](#orbeon-forms)
 
 ## Common Forms Toolkit - COMFORT
 
