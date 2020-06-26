@@ -28,7 +28,7 @@ In a software context, common services consist of one or more existing business 
 
 ## How do I get access to the Common Services
 
-> Read more about the [Onboarding Process](onboarding-process)
+> Read more about the [Onboarding Process](Onboarding-Process)
 
 ## Common Service Examples
 
