@@ -7,7 +7,7 @@ Document generation consists of a composition of multiple components working tog
 - [@bcgov/carbone-copy-api](https://www.npmjs.com/package/@bcgov/carbone-copy-api)
   - Implements file caching support for Carbone
 - [@bcgov/carbone-render](https://www.npmjs.com/package/@bcgov/carbone-render)
-  - Enables document geneneration with pdf generation support
+  - Enables document generation with pdf generation support
 - [@bcgov/file-cache](https://www.npmjs.com/package/@bcgov/file-cache) (NPM Package to improve the performance of file uploads)
   - Improves file upload performance
 
