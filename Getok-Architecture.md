@@ -1,4 +1,4 @@
-# Initial Get-Token Architecture
+# Initial Getok Architecture
 
 In order to allow users to access certain government API endpoints, it acquires credential acquisition from WebADE which is currently a lengthy process. The goal of this application is to facilitate and reduce the complexity of this process in order to make the government API endpoints more accessible.
 
@@ -15,8 +15,8 @@ Since we are aiming to improve the process of acquiring WebADE credentials, we n
 Our team has elected to use the following technologies to implement the Get-Token componenets:
 
 * Vue.js, Vuetify, node.js
-* Database persistence TBD
-* Testing may be done with Jest framework
+* Database persistence (HA Postgres via Patroni)
+* Testing via Jest framework
 
 ### Frontend
 

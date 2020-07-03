@@ -29,7 +29,7 @@
 - [Forms](Forms)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
-- [Get-Token Architecture](Get-Token-Architecture)
+- [Getok Architecture](Getok-Architecture)
 - [Message Queue Evaluation](Message-Queue-Evaluation)
 - [Network Security Policy](Network-Security-Policy)
 - [Password Generation](Password-Generation)
