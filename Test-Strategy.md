@@ -809,7 +809,7 @@ Not all of these strategies will be deployed equally or with the same width of i
 Rated from 0-10 on each category, the different activities are rated as
 follows:
 
-> See the [worksheet](files/DetailedTestStrategies.xlsx) for calculating the relative importance of each of the testing activities.
+> See the [worksheet](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/files/DetailedTestStrategies.xlsx?raw=true) for calculating the relative importance of each of the testing activities.
 
 ![Test Category Rating](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/images/rating.png?raw=true)
 
@@ -1778,7 +1778,7 @@ It is also conceivable that portions of the regressions test run in Dev and on t
 
 This section provides an overview of the test approach that will be undertaken for Performance Testing.
 
-The [risk analysis](files/Common ComponentsPerformanceRisks.xlsx) show the identified risk for Common Components and based on that offers a suggested approach for performance testing.
+The [risk analysis](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/files/PPRPerformanceRisks.xlsx?raw=true) show the identified risk for Common Components and based on that offers a suggested approach for performance testing.
 
 ### <a name='Definition-1'></a>Definition
 
