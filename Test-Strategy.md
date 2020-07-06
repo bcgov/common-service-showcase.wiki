@@ -524,7 +524,7 @@ Here are the risk/priority attributes that we take into consideration when ratin
 | Complex                          | Aspects that are complex, have many business rules, calculations, need to be precise etc.                                                                                              | Rate if contains calculations, more than 3 decisions, validations or data updates | Rate if contains calculations, more than 1 decisions, validations or data updates | Rate if contains no calculations, decisions, validations or data updates |
 | is dependent or has dependencies | Aspects that require other components or functionalities to be present in order to function. Or aspects that other functionality is dependent on.                                      | Rate if there are multiple dependencies that are needed to operate                | Rate if there is one dependency that is needed to operate                         | Rate if there are no dependencies                                        |
 
-The following [spreadsheet utility](files/testcasepriority.xlsx) is used to obtain guidance for our test case rating. This has been created for consistency sake and its value will be evaluated after a few Sprints.
+The following [spreadsheet utility](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/files/testcasepriority.xlsx?raw=true) is used to obtain guidance for our test case rating. This has been created for consistency sake and its value will be evaluated after a few Sprints.
 
 The rating that the spreadsheet will come up with is the standard *test case priority* setting in.
 
