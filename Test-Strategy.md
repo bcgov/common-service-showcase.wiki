@@ -811,7 +811,7 @@ follows:
 
 > See the [worksheet](files/DetailedTestStrategies.xlsx) for calculating the relative importance of each of the testing activities.
 
-![alt text](images/rating.png "Test Category Rating")
+![Test Category Rating](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/images/rating.png?raw=true)
 
 ### <a name='UnitTestStrategy'></a>Unit Test Strategy
 
@@ -928,7 +928,7 @@ The corollaries of this rule include:
 - **Name unit tests clearly and consistently**
   - Avoid non-descriptive unit tests names such as Purchase() or OutOfStock(). Maintenance is hard if it is unclear what we need to maintain.
 
-![alt text](images/unittest.png "Where do unit tests sit?")
+![Where do Unit Tests sit?](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/images/unittest.png?raw=true)
 
 #### <a name='TestDesign'></a>Test Design
 
@@ -2131,7 +2131,7 @@ Test automation execution can and will also be manually triggered by:
     -   Run specialized automated tests that are not part of the Smoke test or regression test suite
     -   Run any test suite or subset when the need is there
 
-![alt text](images/testautomation.png "Integrating Test Automation in sprint")
+![Integrating Test Automation in sprint](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/images/testautomation.png?raw=true)
 
 ### <a name='DataRequirements-1'></a>Data Requirements
 
@@ -2608,4 +2608,4 @@ An output of the two above mentioned events is an updated Agile practice status
 
 For evaluating the testing activities and suggest potential improvements, we will use the following checklist to collect feedback for every sprint retrospective:
 
-![alt text](images/review.png "Review Worksheet")
+![Review Worksheet](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/images/review.png?raw=true)
