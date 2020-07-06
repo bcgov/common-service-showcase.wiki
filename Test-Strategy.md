@@ -288,9 +288,7 @@ In the following chapters we describe a set of processes to guide our approach. 
 
 ### <a name='TestingPyramid'></a>Testing Pyramid
 
-![Machine generated alternative text: User Acceptance Testing Automated
-Testing Exploratory Testing Manual Testing Unit/lntegration Testing
-](images/pyramid.png)
+![Testing Pyramid](https://github.com/bcgov/ppr/blob/master/docs/test-strategy/images/pyramid.png?raw=true)
 
 The pyramid gives an indication of the relative importance of the different test activities and the dependencies. We\'ll discuss this pyramid from the bottom upwards.
 
