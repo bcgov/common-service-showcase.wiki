@@ -124,13 +124,14 @@ Modules are re-usable definitions of content that can be used across multiple pa
 
 They are defined in a manner similar to pages, but extend Module.
 
-'''groovy
+```groovy
+
 class FormModule extends Module {
     static content = {
         button { $("input", type: "button") }
     }
 }
-'''
+```
 
 Pages can “include” modules using the following syntax…
 
