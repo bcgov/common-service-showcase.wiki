@@ -135,6 +135,7 @@ class FormModule extends Module {
 Pages can “include” modules using the following syntax…
 
 ```groovy
+
 class ModulePage extends BaseAppPage {
     static content = {
         form { module FormModule }
