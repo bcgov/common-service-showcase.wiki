@@ -32,7 +32,7 @@ To just set the date, do the following:
           basestartDate << "2020-07-15" // Note how we cannot use .value("2020-07-15")
           basestartDate.jquery.attr("readonly","readonly") //Nasty Hack to make the dates working
 ```
-Again the data field does not react to click directly, so you have to define it as follows:
+Again the date field does not react to click directly, so you have to define it as follows:
 ```groovy
       basestartDate { $("input", "data-test":"text-form-startDate",dataState) }
       startDate { basestartDate.parentsUntil("div", class:"v-input__slot") }
