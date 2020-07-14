@@ -38,6 +38,11 @@ Again the date field does not react to click directly, so you have to define it 
       startDate { basestartDate.parentsUntil("div", class:"v-input__slot") }
 ```
 Traverse up the DOM to find the right parent that will process the click.
+* Set a simple editable dropdown listbox entry:
+Requires the string to be piped in instead of just being able to set the value:
+`motelProvince << "BC"`
+This field is just a simple input box: `motelProvince { $('input', "data-test":"select-form-motelProvince",dataState) }`
+Again events on this field are not arriving on this field and piping in the characters was the stable way of doing instead of setting the .value().
 * Last but not least is the common timing issue as experienced with a lot of component libraries and js frameworks. Often the DOM has not been fully loaded yet (or was changed due to user action) and the script times out. This does require additional `sleep` statements and `waitFor` to make sure that the page is ready for test. In angular we can query the framework, but in Vuetify we'll have to identify similar functionality, this will make the tests more robust.
 
 Once you recognize the above issues, you can hid a lot of the complexity in your page definition and you scripts still look very standard. My estimate is that Vuetify based applications cause at least 2 to 3 times the amount of work and debugging to write proper tests against.
