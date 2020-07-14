@@ -45,25 +45,26 @@ class ReviewUserSpec extends BaseSpec {
 As you can see the normal English user story and acceptance criteria have been 1 to 1 incorporated in the test script.
 Note the specific formatting of the statements.
 
-As the script is above, it will actually run. But no actual test activities will take place.
+The script will actually run. But no actual test activities will take place yet.
 
 ## Specs elements
 `package specs` Refers to the location we are keeping our specs: mandatory
 
 `import pages.HomePage` You need to import any page that you require to touch
+
 `import spock.lang.*` Mandatory import for you Spock directives (@)
 
 `@Title("Viewer Access")` Short Title for you test, this will show up in your test report
+
 ```
 @Narrative("""
 Example: As an viewer user
 I want use the comfort admin application
 So that I can see the submissions
 """)
-```
-Longer description will also show in your report.
+``` Longer description will also show in your report.
 
-`@Issue("<jira Ticket url>")` The Ticket url will show as a link in your report.
+`@Issue("<jira Ticket url>")` The Ticket url will show as a link in your report. Can be place in front of any `def` as well, for more granular reference.
 
 `@Stepwise` Executes the tests (def) sequentially as defined, the framework needs to be told explicitly
 
@@ -86,7 +87,7 @@ Definition of your test, the above will be reported as an individual test result
     "ID-1" || "NAME1"
   }
 ```
-The `where:` clause allow for the definition for data driven testing. The same test will iterate through the rows and execute with the contents of each row.
+The `where:` clause allows for the definition for data driven testing. The same test will iterate through the rows and execute with the contents of each row.
 
 ## Adding the test code
 Once you have created the template for your user story and its tests (acceptance criteria), you can bring the page content and definition together with the activities, resulting in a fully operation test script.
