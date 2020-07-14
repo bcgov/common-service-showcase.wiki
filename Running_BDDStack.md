@@ -48,6 +48,7 @@ Additionally, if you ran the tests on BrowserStack (remote...), you can obtain t
 ## Key Locations
 
 **Tests:** src/test/groovy/specs
+
 **Page Definitions:** src/test/groovy/pages
 
 **Configuration Files:**  
