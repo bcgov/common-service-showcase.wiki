@@ -62,7 +62,8 @@ Example: As an viewer user
 I want use the comfort admin application
 So that I can see the submissions
 """)
-``` Longer description will also show in your report.
+``` 
+Longer description will also show in your report.
 
 `@Issue("<jira Ticket url>")` The Ticket url will show as a link in your report. Can be place in front of any `def` as well, for more granular reference.
 
