@@ -23,6 +23,7 @@ So that I can see the submissions
 class ReviewUserSpec extends BaseSpec {
 
   def "As a viewer user, I want to to log in into the Comfort admin application."() {
+    when: "I login as Viewer"
     then: 'I see the menu page."'
   }
 
