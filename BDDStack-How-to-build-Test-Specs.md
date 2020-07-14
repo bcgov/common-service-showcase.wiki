@@ -35,4 +35,5 @@ I want
 So that
 ```
 
-An example of such a user story would be: – As a retail customer, I want to return an electronically purchase merchandise within 14 days, so that the refund will be processed
+An example of such a user story would be: 
+As a mine manager, I want to report our COVID readiness, so that we can be inspected on compliance.
