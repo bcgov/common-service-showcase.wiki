@@ -63,7 +63,7 @@ So that I can see the submissions
 ```
 Longer description will also show in your report.
 
-`@Issue("<jira Ticket url>")` The Tickit url will show as a link in your report.
+`@Issue("<jira Ticket url>")` The Ticket url will show as a link in your report.
 
 `@Stepwise` Executes the tests (def) sequentially as defined, the framework needs to be told explicitly
 
