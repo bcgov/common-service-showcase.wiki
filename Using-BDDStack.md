@@ -5,3 +5,4 @@
 * [How to build a Test: Specifications](BDDStack-How-to-build-Test-Specs)
 * [Vuetify Challenges](BDDStack-Vuetify-Challenges)
 * [BDDStack Presentation for hand-over](https://github.com/rstens/test-documentation/raw/master/BDDStack.pptx)
+* [BDDStack Hand over session (video)](https://web.microsoftstream.com/video/9f6d374e-4ad2-4d87-9a19-f3ce76848342)
