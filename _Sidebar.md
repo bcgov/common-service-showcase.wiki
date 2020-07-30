@@ -36,6 +36,7 @@
 - [Product Roadmap](Product-Roadmap)
   - [Passed Milestones](Passed-Milestones)
 - [PVC Migration](PVC-Migration)
+- [Resource Allocation Tuning](Resource-Allocation-Tuning)
 - [Testing](Testing)
   - [Functional Testing Checklist](FT-Checklist)
   - [Test Strategy](Test-Strategy)
