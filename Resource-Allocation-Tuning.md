@@ -49,12 +49,12 @@ Below are some notes on some commonly used applications and their utilization pa
 ### Utilities
 
 - **Caddy**: Go application - extremely lightweight
-  - Observation: 15-50mb, 0.001-0.003 cores
-  - Recommendation: Memory Request: 32mb, Memory Limit: 256gb, CPU Request: 50 millicores, CPU Limit: 500 cores.
+  - Observation: 4-50mb, 0.001-0.003 cores
+  - Recommendation: Memory Request: 8mb, Memory Limit: 256mb, CPU Request: 50 millicores, CPU Limit: 500 millicores.
 
 - **Jenkins**: Java application - spike behavior when working on jobs. Raise limits based on expected workload.
   - Observation: 300-900mb steady, 0.004-0.008 cores
-  - Recommendation: Memory Request: 512mb, Memory Limit: 2gb, CPU Request: 100 millicores, CPU Limit: 2 cores.
+  - Recommendation: Memory Request: 512mb, Memory Limit: 2048mb, CPU Request: 100 millicores, CPU Limit: 2 cores.
 
 - **Metabase**: Java application - relatively steady utilization outside of pod startup.
   - Observation: 640-750mb, 0.005-0.009 cores
