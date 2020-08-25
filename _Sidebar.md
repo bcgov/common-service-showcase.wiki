@@ -32,6 +32,7 @@
 - [Getok Architecture](Getok-Architecture)
 - [Message Queue Evaluation](Message-Queue-Evaluation)
 - [Network Security Policy](Network-Security-Policy)
+- [Observability](Observability)
 - [Password Generation](Password-Generation)
 - [Product Roadmap](Product-Roadmap)
   - [Passed Milestones](Passed-Milestones)
