@@ -36,4 +36,12 @@ Once a maintenace team is on the incident case, they will want to figure out the
 
 In order to achieve this, we need to first ensure that metrics, logging and tracing data are collected and aggregated correctly. There are numerous tools that could achieve this. A few notable tools are the [Elastic/ELK Stack](https://www.elastic.co/what-is/elk-stack), [Prometheus](https://prometheus.io/), [OpenTelemetry](https://opentelemetry.io/), [UptimeRobot](https://uptimerobot.com/), [Jaeger](https://www.jaegertracing.io/), [Splunk](https://www.splunk.com/) and [Zipkin](https://zipkin.io/).
 
-While each tool has its specific strengths in each of the aspects of observability, it will ultimately come down to what kinds of questions your team needs to have answered in order to provide SLA level assurances for a system. For example, if you have a relatively atomic ecosystem, tracing may be less of a concern, and focus should be spent on gathering metrics and logging. On the other hand, if your ecosystem has many small moving and interconnected parts, your team would want to prioritize tracing and logging instead.
+While each tool has its specific strengths in each of the aspects of observability, it will ultimately come down to what kinds of questions your team needs to have answered in order to provide SLA level assurances for a system. For example, if you have a relatively atomic ecosystem, tracing may be less of a concern, and focus should be spent on gathering metrics and logging. On the other hand, if your ecosystem has many small moving and interconnected parts, your team would want to prioritize tracing and logging instead. We quickly classify each of the aformentioned tools into which of the three observability concepts it appears to focus on:
+
+* Elastic/Elk Stack - metrics, logging
+* Prometheus - metrics, logging
+* OpenTelemetry - metrics, tracing
+* UptimeRobot - metrics (superficial)
+* Jaeger - tracing
+* Splunk - metrics, (logging?)
+* Zipkin - tracing
