@@ -43,5 +43,6 @@
   - [Functional Testing Checklist](FT-Checklist)
   - [Test Strategy](Test-Strategy)
   - [Using BDDStack](Using-BDDStack)
+  - [Testing APIs](Testing-APIs)
 - [URL and Route Management](URL-Route-Management)
 - [Useful Commands](Useful-Commands)
