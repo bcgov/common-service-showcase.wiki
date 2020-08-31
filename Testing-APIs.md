@@ -62,7 +62,7 @@ The cron job will require a config map with a value named `COLLECTION` specifyin
 export NAMESPACE=<YOURNAMESPACE>
 export COLLECTIONURL=<COLLECTIONURL>
 
-oc create -n $NAMESPACE configmap newman-config --from-literal=$COLLECTIONURL
+oc create -n $NAMESPACE configmap newman-config --from-literal=COLLECTION=$COLLECTIONURL
 ```
 
 ##### Secrets
@@ -78,13 +78,12 @@ oc create -n $NAMESPACE secret generic newman-environment-secret --from-file=ENV
 
 ##### Cron Job
 
-Once you have your configmaps and secrets set up, you can run the following to deploy a cronjob to your project namespace. The raw OpenShift cronjob template can be inspected [here](assets/newman.yaml). The export `SCHEDULE` is a schedule in unix cron job syntax. The example below targets daily execution at 1 AM local machine time.
+Once you have your configmaps and secrets set up, you can run the following to deploy a cronjob to your project namespace. The raw OpenShift cronjob template can be inspected [here](assets/newman.yaml). The `SCHEDULE` parameter is a schedule in unix cron job syntax. The example below targets daily execution at 1 AM local machine time.
 
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
-export SCHEDULE="0 1 * * *"
 
-oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/1.1.2/openshift/templates/backup/backup-cronjob.yaml" -p SCHEDULE=$SCHEDULE -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/newman.yaml" -p SCHEDULE="0 1 * * *" -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 If deployed correctly, you will begin seeing pods running at 1 AM (or whatever you scheduled) in the project's pod list.
@@ -106,7 +105,7 @@ Make sure to clean up your temporary pod when you are done with the following:
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
 
-oc delete -n $NAMESPACE pod newman-manual-run
+oc delete -n $NAMESPACE job newman-manual-run
 ```
 
 ##### Cleanup
