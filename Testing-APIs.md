@@ -1,4 +1,4 @@
-# Testing APIs
+# API Testing
 
 We can test our APIs with a useful tool called [Postman](https://www.postman.com/). Postman allows you to organize your API requests in a 'Collection' that can be run either through the Postman interface or using a command line tool called [Newman](https://learning.postman.com/docs/running-collections/using-newman-cli/command-line-integration-with-newman/).
 
@@ -52,111 +52,69 @@ See official [docker page](https://hub.docker.com/r/postman/newman/) for more de
 
 #### Openshift Scheduled Tasks
 
-The following steps will set up a cron job that runs the Newman test on OpenShift.
+The following steps will set up a cronjob that runs the Newman test on OpenShift.
 
-- Define a variable for the OpenShift namespace where we want to run the Postman tests from:
-  ```
-  export NAMESPACE=<YOURNAMESPACE>
-  ```
-  `oc project $NAMESPACE` (switch oc CLI to theat context)
+##### Config Maps
 
-- Create an OpenShift configmap that contains the URL to the Postman collection file we want to run:
-  ```
-  oc create -n $NAMESPACE configmap newman-config --from-literal=COLLECTION=<URL to your Postman collection file>
-  ```
+The cron job will require a config map with a value named `COLLECTION` specifying what collection URL the container should run on. Replace the export variables with the appropriate values. For example, `COLLECTIONURL` could be <https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/postman_collection.json>.
 
-  for example (with ethe CHES API):
-  ```
-  oc create -n $NAMESPACE configmap newman-config --from-literal=COLLECTION=https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/postman_collection.json
-  ```
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+export COLLECTIONURL=<COLLECTIONURL>
 
-- Create an OpenShift secret that references your Environment template [exported]((https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#exporting-environments) from Postman. An example template file can be seen [here](https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/example.postman_environment.json).
-
-  ```
-  oc create -n $NAMESPACE secret generic newman-environment-secret --from-file=ENVIRONMENT=<file name of your template file>
-  ```
-
-- Create the cron job controller that will deploy our newman container on a schedule:
-  One way is to use the following OpenShift template.
-  - Save the YAML code below to a file called 'cronjob.yaml'
-  - convert the yaml to json with this command:
-  ```
-  oc process -f cronjob.yaml
-  ```
-  - run the following command to create the cronJob resource:
-  ``
-  `oc create -f cronjob.json
-  ```
-
-  cronjob.yaml
-
-  ```yaml  
-  ---
-  kind: "Template"
-  apiVersion: "v1"
-  metadata:
-    name: "newman-cronjob-template"
-    annotations:
-      description: "Scheduled Task to perform a Newman Test"
-      tags: "cronjob,Newman,Postman"
-  objects:
-    - kind: CronJob
-      apiVersion: batch/v1beta1
-      metadata:
-        name: newman
-      spec:
-        schedule: "0 * */1 * *"  
-        successfulJobsHistoryLimit: 1
-        failedJobsHistoryLimit: 1
-        ConcurrencyPolicy: Forbid
-        jobTemplate:
-          spec:
-            template:
-              metadata:
-                labels:
-                  parent: "cronjob-newman"
-              spec:
-                containers:
-                - name: newman
-                  image: postman/newman
-
-                  # add the URL to the collection file as an environemnt variable
-                  envFrom:
-                    - configMapRef:
-                        name: newman-config
-
-                  # A path in the container where the secrets should appear
-                  volumeMounts:
-                  - name: volume-mount
-                    mountPath: "/etc/newman"
-                    readOnly: true
-
-                  # run newman command.
-                  # COLLECTION is an envirnmentvariable that contains the URL to the collection file
-                  # ENVIRONMENT is the filename in the MountPath that corresponds to the ENVIRONMENT key in the 'newman-environment' secret
-                  command: ["newman", "run", "$(COLLECTION)", "--environment", "ENVIRONMENT"]
-
-                restartPolicy: Never
-
-                # The 'newman-environment' secret needs to be specified here
-                volumes:
-                  - name: volume-mount
-                    secret:
-                      secretName: newman-environment-secret
-                      defaultMode: 420
-  ```
-
-You should now have a 'newman' pod that runs on your defined schedule.
-If your Postman tests all pass the pod run will successfully and show as 'Completed'.
-If the test fails, the pod will show with an 'error' status.
-
-Using the schedule in the code above `0 * */1 * *` the cronjob will create a new pod at 1am daily.
-You can manually run the cronjob controller with the following code:
+oc create -n $NAMESPACE configmap newman-config --from-literal=$COLLECTIONURL
 ```
+
+##### Secrets
+
+The cron job will also require a secret which represents your Postman environment variables which are [exported](https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#exporting-environments) from Postman. An example template file can be seen [here](https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/example.postman_environment.json). Download the appropriate template and replace the values as necessary. For example, the export `ENVFILE` could be `./postman_environment.json`
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+export ENVFILE=<ENVFILE>
+
+oc create -n $NAMESPACE secret generic newman-environment-secret --from-file=ENVIRONMENT=$ENVFILE
+```
+
+##### Cron Job
+
+Once you have your configmaps and secrets set up, you can run the following to deploy a cronjob to your project namespace. The raw OpenShift cronjob template can be inspected [here](assets/newman.yaml). The export `SCHEDULE` is a schedule in unix cron job syntax. The example below targets daily execution at 1 AM local machine time.
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+export SCHEDULE="0 1 * * *"
+
+oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/1.1.2/openshift/templates/backup/backup-cronjob.yaml" -p SCHEDULE=$SCHEDULE -o yaml | oc -n $NAMESPACE apply -f -
+```
+
+If deployed correctly, you will begin seeing pods running at 1 AM (or whatever you scheduled) in the project's pod list.
+
+##### Manual Run
+
+Using the schedule `"0 1 * * *"`, the cronjob will run with a new pod at 1 AM daily. However, you can also manually run the cronjob controller with the following:
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+
 oc create -n $NAMESPACE job --from=cronjob/newman newman-manual-run
 ```
 
-all jobs in a cron job can be deleted with:
+If your Postman tests all pass the pod run will successfully and show as 'Completed'. If the test fails, the pod will show with an 'error' status.
+
+Make sure to clean up your temporary pod when you are done with the following:
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+
+oc delete -n $NAMESPACE pod newman-manual-run
 ```
-oc delete cronjob/newman
+
+##### Cleanup
+
+All jobs in a cron job can be deleted with:
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+
+oc delete -n $NAMESPACE cronjob/newman
 ```
