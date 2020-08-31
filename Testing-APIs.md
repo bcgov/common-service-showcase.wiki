@@ -8,39 +8,49 @@ A collection of API requests can make use of variables (for example GET `http://
 
 ## Functional Tests
 
-We can run Postman tests to ensure our API's in production (eg: CHES, CDOGS, etc) are functioning.
-This can be done in the following ways:
+One of the main benefits of Postman/Newman collection running is the ability for us to ensure functional integrity at the API level. By being able to periodically run these tests, we can ensure that the service remain functional.
 
-### Postman Application
+### Designing Tests
+
+All of our common services will include a postman collection located at `/app/tests/postman/` in their respective repositories (eg: <https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/postman_collection.json>). This collection is utilized by our scheduled cron job to ensure that our services remain functional.
+
+These collections should be kept up to date with any potential API features and changes. Should new API changes necessitate new variables, remember to update the `newman-environment-secret` contents in the appropriate OpenShift projects in addition to the example environment file.
+
+### Running Tests
+
+Postman/Newman tests can be run on our OpenShift instances (such as CHES, CDOGS, etc) in a variety of ways. The main methods are to 1) Run directly in Postman application 2) Run via Newman Docker container or 3) Run on OpenShift via cronjob definition.
+
+#### Postman Application
 
 The Postman app includes a tool called 'Runner' that runs your collection (using environment variables already in postman) with one click. you can also set up a 'Monitor' to schedule runs, view results and get alerts. It takes seconds to set up. This is a good option for developers already familiar with Postman and want to inspect the API calls that are defined.
 
 For more info on using Postman collections, see: <https://learning.postman.com/docs/running-collections/intro-to-collection-runs/>
 
-### Local Docker Container
+#### Local Docker Container
 
-- Option 1: run a Newman docker container
+The Newman `run` command references a Postman Collection ([exported](https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#exporting-collections) as a JSON file) out of Postman and located either in your local file system or by URL.
 
-    The Newman `run` command references the Postman Collection ([exported](https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#exporting-collections) as a JSON file) out of Postman and located either in your local file system or by URL.
+Postman provides an alpine-based container which allows you to run Postman collections via Docker command line. An example of how it can be invoked is as follows:
 
-  - example 1: run Newman using a remote collection file:
-    ```
-    docker run -t postman/newman:alpine run https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/postman_collection.json
-    ```
+*Note: If running on windows, you must either use CMD or Powershell; Mingw64 does not work correctly due to path interpolation issues.*
 
-    Note: to run the CHES API you will need to provide the Keycloak 'service_client_id' and 'service_client_secret' variables to the collection. These can be defined in the Postman environment template. see [here](https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/example.postman_environment.json) for a an example environment file.
+``` sh
+docker run --rm -it postman/newman:alpine run https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/postman_collection.json
+```
 
-    To provide an accompanying set of environment variables, you reference your exported environment with the -environment flag. This file can also be located on your file system or accessed by URL.
+Running the above, you will get a mixture of successful and failed tests. This is because in order to run the CHES API, you will need to provide the Keycloak `service_client_id` and `service_client_secret` variables to the collection. These can be defined in the Postman environment template. See [here](https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/example.postman_environment.json) for a an example environment file.
 
-  - example 2: run Newman using a remote collection file (conataining some CHES API requests) and a local environment file:
-    ```
-    docker run -v C:\my-tests:/etc/newman -t postman/newman:alpine run https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/postman_collection.json --environment="my_environment.json"
-    ```
-    (The first part of this command mounts a host directory containing your environment file to the required directory on the image)
+To provide an accompanying set of environment variables, reference your exported environment with the `--environment` flag. This file can also be located on your file system or accessed by URL.
 
-    See official [docker page](https://hub.docker.com/r/postman/newman/) for more details.
+To run the same collection in full including the authenticated requests, we pass in the environment variable file `my_environment.json` as a volume mounted into the container at `/etc/newman`.
 
-### Openshift Scheduled Tasks
+``` sh
+docker run --rm -v C:\mount:/etc/newman -it postman/newman:alpine run https://raw.githubusercontent.com/bcgov/common-hosted-email-service/master/app/tests/postman/postman_collection.json --environment="my_environment.json"
+```
+
+See official [docker page](https://hub.docker.com/r/postman/newman/) for more details.
+
+#### Openshift Scheduled Tasks
 
 The following steps will set up a cron job that runs the Newman test on OpenShift.
 
@@ -66,7 +76,7 @@ The following steps will set up a cron job that runs the Newman test on OpenShif
   oc create -n $NAMESPACE secret generic newman-environment-secret --from-file=ENVIRONMENT=<file name of your template file>
   ```
 
-- Create the cro job controller that will deploy our newman container on a schedule:
+- Create the cron job controller that will deploy our newman container on a schedule:
   One way is to use the following OpenShift template.
   - Save the YAML code below to a file called 'cronjob.yaml'
   - convert the yaml to json with this command:
