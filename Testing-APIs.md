@@ -1,16 +1,23 @@
-We can test our APIs with a useful tool called [Postman](https://www.postman.com/).
-Postman allows you to organize your API requests in a 'Collection' that can be run either through the Postman interface or using a command line tool called [Newman](https://learning.postman.com/docs/running-collections/using-newman-cli/command-line-integration-with-newman/).
+# Testing APIs
 
-The [Common Services Postman Collection](https://bcgov.github.io/common-service-showcase/assets/files/common_services_postman_collection.json) contains many of the API requests used by the common services developed by our team.
+We can test our APIs with a useful tool called [Postman](https://www.postman.com/). Postman allows you to organize your API requests in a 'Collection' that can be run either through the Postman interface or using a command line tool called [Newman](https://learning.postman.com/docs/running-collections/using-newman-cli/command-line-integration-with-newman/).
 
-A collection of API requests can make use of variables (for example GET http://my-endpoint/users/{{uiser_id}}). Variables can be defined in the collection itself, and a Postman [Environment](https://learning.postman.com/docs/sending-requests/managing-environments/). Environment variables allow you to test your APIs in different environments (for example, dev, test, prod) and can be [exported](https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#exporting-environments) for use by the Newman runner.
+The [Common Services Postman Collection](https://bcgov.github.io/common-service-showcase/assets/files/common_services_postman_collection.json) contains many of the available common service API requests developed by our team.
 
-## Funtional Tests
+A collection of API requests can make use of variables (for example GET `http://my-endpoint/users/{{user_id}}`). Variables can be defined in the collection itself, and a Postman [Environment](https://learning.postman.com/docs/sending-requests/managing-environments/). Environment variables allow you to test your APIs in different environments (for example, dev, test, prod) and can be [exported](https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#exporting-environments) for use by the Newman runner.
+
+## Functional Tests
 
 We can run Postman tests to ensure our API's in production (eg: CHES, CDOGS, etc) are functioning.
 This can be done in the following ways:
 
-### Manually, from a developer's workstation:
+### Postman Application
+
+The Postman app includes a tool called 'Runner' that runs your collection (using environment variables already in postman) with one click. you can also set up a 'Monitor' to schedule runs, view results and get alerts. It takes seconds to set up. This is a good option for developers already familiar with Postman and want to inspect the API calls that are defined.
+
+For more info on using Postman collections, see: <https://learning.postman.com/docs/running-collections/intro-to-collection-runs/>
+
+### Local Docker Container
 
 - Option 1: run a Newman docker container
 
@@ -33,12 +40,7 @@ This can be done in the following ways:
 
     See official [docker page](https://hub.docker.com/r/postman/newman/) for more details.
 
-- Option 2: Use the features of the Postman desktop application
-  The Postman app includes a tool called 'Runner' that runs your collection (using environment variables already in postman) with one click. you can also set up a 'Monitor' to schedule runs, view results and get alerts. It takes seconds to set up. This is a good option for developers already familiar with Postman. The process runs on Postman's servers but you can specify which region it runs from (eg Canada).
-
-  For more info on using Postman, see: https://learning.postman.com/docs/running-collections/intro-to-collection-runs/
-
-### Running scheduled Postman tests with a container on OpenShift
+### Openshift Scheduled Tasks
 
 The following steps will set up a cron job that runs the Newman test on OpenShift.
 
