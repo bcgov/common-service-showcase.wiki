@@ -22,6 +22,7 @@
 - [Database](Database)
   - [Database Backup](Database-Backup)
   - [High Availability](High-Availability)
+  - [Patroni Troubleshooting](Patroni-Troubleshooting)
 - [Developer Relations](Developer-Relations)
 - [Document Generation](Document-Generation)
 - [Document Management](Document-Management)
