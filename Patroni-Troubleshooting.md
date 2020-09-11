@@ -84,10 +84,39 @@ As mentioned in the [Root Cause](https://gist.github.com/jujaga/7b43c9c31d72a71d
 
 ### Recovery Steps
 
-TBD
+_Note: This section is still under construction!_
+
+For this specific incident, we learned the following symptoms:
+
+- Health checks (liveness/readiness probes) caused patroni-0 to endlessly crash-loop
+- The StatefulSet being in `OrderedReady` mode meant higher numbered pods would not be able to refresh while patroni-0 was defective
+- We were able to discover (based off of Kibana logs from the platform) that patroni-1 had our most recent "source of truth".
+
+As such, our effective goal was to get patroni-1 online again and have it act as the leader/master. Once that was done, we could leverage that node to reinitialize and reset the other degraded nodes to restore the cluster.
+
+#### Raw Notes
+
+```sh
+Step 1: Connect debug pod to patroni-master-0
+Step 2: On debug pod, run patronictl pause
+Step 3: Set StatefulSet replica=0
+Step 4: Remove Liveness/Readiness probes from StatefulSet
+Step 5: Set StatefulSet replica=2
+At this point, no postgres should be running as patroni is paused
+Otherwise, manually run pg_ctl -D /home/postgres/pgdata/pgroot/data stop
+Step 6: On patroni 1, restart postgres 1 via patronictl restart master patroni-master-1
+Step 7: patroni failover to 1 - verify it is flagged as leader
+Step 7.5: connect to db to verify data integrity on patroni 1
+Step 8: patroni resume
+Step 9: patronictl reinit patroni-master-0
+Step 10: Set StatefulSet replica=3
+Step 11: Verify all 3 pods are on same timeline
+Step 12: Set StatefulSet replica=0, and restore Liveness/Readiness probes from StatefulSet
+Step 13: Set StatefulSet replica=3
+```
 
 ### Prevention
 
 One of the key lessons with this incident is that while Patroni High Availability is actually quite resilient the way it is designed, it can easily also mask degredation symptoms within the cluster. If these signals are not caught and dealt with early enough, you can end up in a total cluster failure situation. Going forwards, we can avoid this situation by being more vigilant with periodically checking that our Patroni clusters are healthy manually.
 
-Down the road, it is more beneficial to have some form of monitoring and alerting system in place to inform the team when a pod in the cluster has become defective. One potential avenue for furthere exploration is to leverage the Patroni REST API and periodically probe that for statuses.
+Down the road, it is more beneficial to have some form of monitoring and alerting system in place to inform the team when a pod in the cluster has become defective. One potential avenue for furthere exploration is to leverage the Patroni REST API and periodically probe that for statuses. Another avenue of consideration is to change the StatefulSet to be `Parallel` instead of `OrderedReady`. While this would prevent this specific incident from happening, there is a potential for a different class of issues (multiple leaders, deadlocks, etc) which could occur. More research will need to be done in order to evaluate the risk of both StatefulSet approaches.
