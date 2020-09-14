@@ -80,40 +80,47 @@ While total cluster failure is an exceedingly rare situation in a container envi
 
 ### Analysis
 
-As mentioned in the [Root Cause](https://gist.github.com/jujaga/7b43c9c31d72a71d3103f36cc750088e#root-cause) of the incident report, we had a defective patroni-0 pod already for some extended amount of time. While this alone did not take down the cluster, it did leave it vulnerable. Since our StatefulSet had `.spec.podManagementPolicy` configured to `OrderedReady`, our StatefulSet would only deploy pods in sequential ascending order. When patroni-2 went down due to expected maintenance, it was unable to come back up because patroni-0 was still crash-looping. This left the cluster with only patroni-1 being the functional leader and no available replicas. When patroni-1 crashed, it was also unable to recover because patroni-0 was crash-looping (it never passed any health checks).
+As mentioned in the [Root Cause](https://gist.github.com/jujaga/7b43c9c31d72a71d3103f36cc750088e#root-cause) of the incident report, we had a defective patroni-master-0 pod already for some extended amount of time. While this alone did not take down the cluster, it did leave it vulnerable. Since our StatefulSet had `.spec.podManagementPolicy` configured to `OrderedReady`, our StatefulSet would only deploy pods in sequential ascending order. When patroni-master-2 went down due to expected maintenance, it was unable to come back up because patroni-master-0 was still crash-looping. This left the cluster with only patroni-master-1 being the functional leader and no available replicas. When patroni-master-1 crashed, it was also unable to recover because patroni-master-0 was crash-looping (it never passed any health checks).
 
-### Recovery Steps
-
-_Note: This section is still under construction!_
+### Recovery Plan
 
 For this specific incident, we learned the following symptoms:
 
-- Health checks (liveness/readiness probes) caused patroni-0 to endlessly crash-loop
-- The StatefulSet being in `OrderedReady` mode meant higher numbered pods would not be able to refresh while patroni-0 was defective
-- We were able to discover (based off of Kibana logs from the platform) that patroni-1 had our most recent "source of truth".
+- Health checks (liveness/readiness probes) caused patroni-master-0 to endlessly crash-loop
+- The StatefulSet being in `OrderedReady` mode meant higher numbered pods would not be able to refresh while patroni-master-0 was defective
+- We were able to discover (based off of Kibana logs from the platform) that patroni-master-1 had our most recent "source of truth".
 
-As such, our effective goal was to get patroni-1 online again and have it act as the leader/master. Once that was done, we could leverage that node to reinitialize and reset the other degraded nodes to restore the cluster.
+As such, our effective goal was to get patroni-master-1 online again and have it act as the leader/master. Once that was done, we could leverage that node to reinitialize and reset the other degraded nodes to restore the cluster.
 
-#### Raw Notes
+#### Recovery Steps
 
-```sh
-Step 1: Connect debug pod to patroni-master-0
-Step 2: On debug pod, run patronictl pause
-Step 3: Set StatefulSet replica=0
-Step 4: Remove Liveness/Readiness probes from StatefulSet
-Step 5: Set StatefulSet replica=2
-At this point, no postgres should be running as patroni is paused
-Otherwise, manually run pg_ctl -D /home/postgres/pgdata/pgroot/data stop
-Step 6: On patroni 1, restart postgres 1 via patronictl restart master patroni-master-1
-Step 7: patroni failover to 1 - verify it is flagged as leader
-Step 7.5: connect to db to verify data integrity on patroni 1
-Step 8: patroni resume
-Step 9: patronictl reinit patroni-master-0
-Step 10: Set StatefulSet replica=3
-Step 11: Verify all 3 pods are on same timeline
-Step 12: Set StatefulSet replica=0, and restore Liveness/Readiness probes from StatefulSet
-Step 13: Set StatefulSet replica=3
-```
+The following are the general steps we performed in order to resolve the incident. The notes in *italics* provide the context and rationale for why each step is done.
+
+1. Connect a debug pod as patroni-master-0, and run `patronictl pause` on it.
+    - *Since none of the cluster members are functional, and we want to prevent patroni from automatically selecting a leader, we need to pause it.*
+2. Modify the StatefulSet replica count to 0, and remove the liveness/readiness probes from the StatefulSet.
+    - *We need to temporarily remove the health checks to prevent the pods from crash looping. The entire cluster must be shut down first to ensure the health check definitions disappear.*
+3. Modify the StatefulSet replica count to 2.
+    - *We want patroni-master-1 pod back up, and a replica count of 2 will achieve this.*
+    - At this time, we can expect no Postgres DB instances should be running because Patroni is paused.
+    - In the event this is not the case, you can manually run `pg_ctl -D /home/postgres/pgdata/pgroot/data stop` to kill the database instance(s).
+4. Restart the Postgres DB manually on patroni-master-1 with `patronictl restart master patroni-master-1`
+    - *We want to make sure ONLY patroni-master-1 database is running.*
+5. Force Patroni to failover to patroni-master-1 if it is not already flagged as the leader.
+    - *This is where we tell the cluster to make patroni-master-1 to be the master manully*
+    - At this point, you will likely want to verify the data integrity of patroni-master-1 before proceeding. One of the ways you can do this is with `oc port-forward` and using a local machine DB tool of your choosing to inspect.
+6. Restore Patroni cluster management with `patroni resume`.
+    - *With patroni-master-1 as the elected leader, we can let Patroni manage things again*
+7. Hard reset the defective patroni-master-0 with `patronictl reinit patroni-master-0`.
+    - *We can now safely tell the defective node to reset to the timeline that patroni-master-1 is on and rebuild*
+8. Modify the StatefulSet replica count to 3 to bring up patroni-master-2, and verify all 3 pods are on the same timeline.
+    - *Since patroni-master-2 is just out of date, it should catch back up to patroni-master-1 automatically after it reboots.*
+    - Run `patronictl list` to check the status of the cluster. You want to ensure that all nodes are online and on the same timeline.
+9. Modify the StatefulSet replica count to 0, and restore the liveness/readiness probes in the StatefulSet.
+    - *In order to restore the health checks, we need to shut down the entire cluster again*
+10. Modify the StatefulSet replica count to 3, and verify cluster health.
+    - *Once the health check definitions are back, restart the cluster in full and verify that it is working as intended*
+    - By the end of this step, you should have a fully operational Patroni database again with hopefully no data loss during the outage.
 
 ### Prevention
 
