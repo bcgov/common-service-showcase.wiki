@@ -53,9 +53,9 @@ $ patronictl list
 +---------+------------------+----------------+--------+---------+----+-----------+
 | Cluster |      Member      |      Host      |  Role  |  State  | TL | Lag in MB |
 +---------+------------------+----------------+--------+---------+----+-----------+
-|  master | patroni-master-0 | 172.51.185.229 | Leader | running |  7 |         0 |
-|  master | patroni-master-1 | 172.51.136.38  |        | running |  7 |         0 |
-|  master | patroni-master-2 | 172.51.163.170 |        | running |  7 |         0 |
+|  master | patroni-master-0 | 192.168.0.1    | Leader | running |  7 |         0 |
+|  master | patroni-master-1 | 192.168.0.2    |        | running |  7 |         0 |
+|  master | patroni-master-2 | 192.168.0.3    |        | running |  7 |         0 |
 +---------+------------------+----------------+--------+---------+----+-----------+
 ```
 
