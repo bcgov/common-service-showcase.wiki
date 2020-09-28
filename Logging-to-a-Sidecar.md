@@ -41,33 +41,45 @@ To add this configuration to an OpenShift configMap we can run these commands fr
 
 ```bash
 # define our environment variables for the commands
+                                      # CDOGS dev namespace
+export APP_NAME=cdogs  
+export REPO_NAME=common-document-generation-service               # name of app, eg: cdogs or ches
+export JOB_NAME=master
+export NAMESPACE=idcqvl-dev
+export LOGGING_HOST_NAME=fluentd-dev.pathfinder.gov.bc.ca         # hostname for fluentd service in HALPAS namespace
+```
+
+```bash
+# create the config map using the sidecar config template /openshift/sidecar.config.yaml
+oc process -n $NAMESPACE -f sidecar.config.yaml \
+  -p NAMESPACE=$NAMESPACE \
+  -p APP_NAME=$APP_NAME \
+  -p REPO_NAME=$REPO_NAME \
+  -p JOB_NAME=$JOB_NAME \
+  -p LOGGING_HOST_NAME=$LOGGING_HOST_NAME \
+  -o yaml | oc -n $NAMESPACE apply -f -
+```
+
+### Deploy the CDOGS app and a Logging Sidecar
+
+
+```bash
+# define our environment variables for the commands
 export APP_NAME=cdogs
 export REPO_NAME=common-document-generation-service
 export JOB_NAME=master
 export NAMESPACE=idcqvl-dev                                       # CDOGS dev namespace
 export HOST_ROUTE=cdogs-master-idcqvl-dev.pathfinder.gov.bc.ca    # route given to the CDOGS node application
-# variables specifically for our sidecar deployment
-export LOGGING_HOST_NAME=fluentd-dev.pathfinder.gov.bc.ca  # hostname for a Fluentd container further down the pipeline
 ```
 
-```bash
-# create the config map from the 'sidecar-conf' directory
-# each file in that directory is used to populate a key in the ConfigMap,
-# where the name of the key is the file name, and the value of the key is the content of the file.
-oc create -n $NAMESPACE configmap fluent-bit-config-2 --from-file=sidecar-conf/ \
-  -p APP_NAME=$APP_NAME
-```
-
-### Deploy the CDOGS app and a Logging Sidecar
 
 ``` bash
-oc process -n $NAMESPACE -f app-and-sidecar.dc.yaml \
+oc process -n $NAMESPACE -f app.dc.yaml \
   -p REPO_NAME=$REPO_NAME \
   -p JOB_NAME=$JOB_NAME \
   -p NAMESPACE=$NAMESPACE \
   -p APP_NAME=$APP_NAME \
   -p HOST_ROUTE=$HOST_ROUTE \
-  -p LOGGING_HOST_NAME=$LOGGING_HOST_NAME \
   -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
