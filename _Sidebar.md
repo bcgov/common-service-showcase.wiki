@@ -34,6 +34,7 @@
 - [Message Queue Evaluation](Message-Queue-Evaluation)
 - [Network Security Policy](Network-Security-Policy)
 - [Observability](Observability)
+  - [Logging to a Sidecar](Logging-to-a-Sidecar)
 - [Password Generation](Password-Generation)
 - [Product Roadmap](Product-Roadmap)
   - [Passed Milestones](Passed-Milestones)
