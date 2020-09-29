@@ -1,6 +1,6 @@
 # Dashboards
 
-Dashboards can provide many forms of insight, including usage, metrics, and business intelligence. There are a few technology stacks that can be leveraged to approach this.
+Dashboards can provide many forms of insight, including usage, metrics, and business intelligence. There are a few technology stacks that can be leveraged to approach this. The ones we have used are mentioned below:
 
 ## Elastic Stack
 
