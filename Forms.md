@@ -56,7 +56,7 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 
 ## Common Hosted Forms Service - CHEFS
 
-**Features completed:**  
+**Features completed v0.0.1:**  
 * View list of forms you have some access on  
 * Create a new form  
 * Form builder (simple view)  
@@ -68,15 +68,15 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * Share button for a form to get the direct link, and generate a QR Code  
 * Role based access control to manage a form with 5 roles (owner, team manager, editor, form reviewer, submitter)   
 
-**Features still in development:**  
+**Features needed for first candidate release v0.1.0:**  
 * Edit form and save new version  
 * View submission page styled without the app navigation header
 * export submissions for a form within date range  
 * Styling fixes for accessibility
-* Privacy Risk Assessment 
-* Disclaimer and Statement of Responsibility for Users 
+* Privacy Risk Assessment (draft)
 
-**Features planned for MVP:**  
+**Features planned for MVP v1.0.0:**  
+* Disclaimer and Statement of Responsibility for Users 
 * email notifications for a submission to the form reviewer
 * email notifications for a submission to the submitter
 * generate pdf of submission  
