@@ -74,6 +74,7 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * export submissions for a form within date range  
 * Styling fixes for accessibility
 * Privacy Risk Assessment (draft)
+* Download form schema in the form designer view  
 
 **Features planned for MVP v1.0.0:**  
 * Disclaimer and Statement of Responsibility for Users 
@@ -87,7 +88,6 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * ability to refresh your browser without losing your form design progress
 * ability to save partially completed form submissions  
 * Publish and unpublish a form
-
 
 **Features planned for post MVP:**  
 * state management for each form submission record  
