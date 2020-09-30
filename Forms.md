@@ -70,11 +70,12 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 
 **Features still in development:**  
 * Edit form  
-* generate pdf of submission  
+* View submission page styled without the app navigation header
 * export submissions for a form within date range  
 * Privacy Risk Assessment  
 
 **Features planned for MVP:**  
+* generate pdf of submission  
 * marking forms as deleted  
 * User orientation materials  
 * Home page / landing page content  
