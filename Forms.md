@@ -73,18 +73,23 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * View submission page styled without the app navigation header
 * export submissions for a form within date range  
 * Styling fixes for accessibility
-* Privacy Risk Assessment  
+* Privacy Risk Assessment 
+* Disclaimer and Statement of Responsibility for Users 
 
 **Features planned for MVP:**  
+* email notifications for a submission to the form reviewer
+* email notifications for a submission to the submitter
 * generate pdf of submission  
 * marking forms as deleted  
 * User orientation materials  
 * Home page / landing page content  
 * Form Visibility for select list of Users  
-* Disclaimer and Statement of Responsibility for Users
+
 
 **Features planned for post MVP:**  
+* 
 * state management for each form submission record  
+* email notification for state changes
 * authentication with BC Services Card, BCeID
 * 
 
