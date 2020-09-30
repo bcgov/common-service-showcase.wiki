@@ -72,6 +72,7 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * Edit form  
 * View submission page styled without the app navigation header
 * export submissions for a form within date range  
+* Styling fixes for accessibility
 * Privacy Risk Assessment  
 
 **Features planned for MVP:**  
