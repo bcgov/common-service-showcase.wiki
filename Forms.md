@@ -66,7 +66,7 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * Authentication for IDIR users  
 * Form visibility for all IDIR  
 * Share button for a form to get the direct link, and generate a QR Code  
-* Role based access control to manage a form with 5 roles (owner, team manager, editor, viewer, submitter   
+* Role based access control to manage a form with 5 roles (owner, team manager, editor, form reviewer, submitter)   
 
 **Features still in development:**  
 * Edit form  
@@ -83,7 +83,9 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * marking forms as deleted  
 * User orientation materials  
 * Home page / landing page content  
-* Form Visibility for select list of Users  
+* Form Visibility for select list of Users
+* ability to refresh your browser without losing your form design progress
+* ability to save partially completed form submissions 
 
 
 **Features planned for post MVP:**  
@@ -91,7 +93,7 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * state management for each form submission record  
 * email notification for state changes
 * authentication with BC Services Card, BCeID
-* 
+* Offline data capture
 
 
 - [Github](https://github.com/bcgov/common-hosted-form-service)
