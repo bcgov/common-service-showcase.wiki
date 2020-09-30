@@ -69,7 +69,7 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * Role based access control to manage a form with 5 roles (owner, team manager, editor, form reviewer, submitter)   
 
 **Features still in development:**  
-* Edit form  
+* Edit form and save new version  
 * View submission page styled without the app navigation header
 * export submissions for a form within date range  
 * Styling fixes for accessibility
@@ -85,11 +85,11 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * Home page / landing page content  
 * Form Visibility for select list of Users
 * ability to refresh your browser without losing your form design progress
-* ability to save partially completed form submissions 
+* ability to save partially completed form submissions  
+* Publish and unpublish a form
 
 
 **Features planned for post MVP:**  
-* 
 * state management for each form submission record  
 * email notification for state changes
 * authentication with BC Services Card, BCeID
