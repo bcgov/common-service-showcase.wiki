@@ -75,6 +75,7 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 * Styling fixes for accessibility
 * Privacy Risk Assessment (draft)
 * Download form schema in the form designer view  
+* Back, Refresh or Close warning before leaving the page (designer or submission)  
 
 **Features planned for MVP v1.0.0:**  
 * Disclaimer and Statement of Responsibility for Users 
