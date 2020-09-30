@@ -71,13 +71,13 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 **Features needed for first candidate release v0.1.0:**  
 * Edit form and save new version  
 * View submission page styled without the app navigation header
-* export submissions for a form within date range  
 * Styling fixes for accessibility
 * Privacy Risk Assessment (draft)
 * Download form schema in the form designer view  
 * Back, Refresh or Close warning before leaving the page (designer or submission)  
 
 **Features planned for MVP v1.0.0:**  
+* export submissions for a form within date range  
 * Disclaimer and Statement of Responsibility for Users 
 * email notifications for a submission to the form reviewer
 * email notifications for a submission to the submitter
