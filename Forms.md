@@ -56,18 +56,36 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 
 ## Common Hosted Forms Service - CHEFS
 
-Product not started yet. It will be the end result of making the Form Flow AI app into something that can become a _**common service**_ for everyone.  
+**Features completed:**  
+* View list of forms you have some access on  
+* Create a new form  
+* Form builder (simple view)  
+* Form builder (advanced view)  
+* Save Form Design  
+* View a form and Submit a form to the database  
+* Authentication for IDIR users  
+* Form visibility for all IDIR  
+* Share button for a form to get the direct link, and generate a QR Code  
+* Role based access control to manage a form with 5 roles (owner, team manager, editor, viewer, submitter   
 
-**Target use case**:
+**Features still in development:**  
+* Edit form  
+* generate pdf of submission  
+* export submissions for a form within date range  
+* Privacy Risk Assessment  
 
-| **Business needs** | **Business DOES NOT need** |
-| --- | --- |
-| to make frequent changes to forms | functions to manage state of forms after they are submitted |
-| to make and publish new forms frequently | an admin page to view submission |
-| self service form builder | a dashboard to report out on the data collected |
-| self service publishing of a form to collect some data | |
-| self service configuration and where to send the for data to | |
-| an api to fetch the data for system integration activities | |
+**Features planned for MVP:**  
+* marking forms as deleted  
+* User orientation materials  
+* Home page / landing page content  
+* Form Visibility for select list of Users  
+* Disclaimer and Statement of Responsibility for Users
+
+**Features planned for post MVP:**  
+* state management for each form submission record  
+* authentication with BC Services Card, BCeID
+* 
+
 
 - [Github](https://github.com/bcgov/common-hosted-form-service)
 
