@@ -102,7 +102,4 @@ This app is built with [Form.io](https://www.form.io/) and [Camunda](https://cam
 
 If you think CHEFS might be the right tool for your next forms project, please contact the Common Services Team to find out more.
 
-## Orbeon Forms
 
-GCPE hosts a service using Orbeon Forms for implementing forms within the gov.bc.ca website.
-This is a good solution for those that are asking for information in the context of their online gov.bc.ca website.  The reason that the Common Forms Toolkit, and the Common Hosted Forms Service are being built is to help software development teams who want to embed forms into their existing applications, or just need something that provides the full web application experience.
