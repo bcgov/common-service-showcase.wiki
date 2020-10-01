@@ -41,17 +41,16 @@ To add this configuration to an OpenShift configMap we can run these commands fr
 
 ```bash
 # define our environment variables for the commands
-                                      # CDOGS dev namespace
-export APP_NAME=cdogs  
-export REPO_NAME=common-document-generation-service               # name of app, eg: cdogs or ches
-export JOB_NAME=master
-export NAMESPACE=idcqvl-dev
-export LOGGING_HOST_NAME=fluentd-dev.pathfinder.gov.bc.ca         # hostname for fluentd service in HALPAS namespace
+export APP_NAME=<app name>                                        # eg: cdogs
+export REPO_NAME=<your repo name>                                 # URI of the github repo. eg: common-document-generation-service
+export JOB_NAME=<job name>                                        # eg: master
+export NAMESPACE=<namespce>                                       # eg: idcqvl-dev
+export LOGGING_HOST_NAME=<hostname for fluentd service>           # eg: fluentd-dev.pathfinder.gov.bc.ca
 ```
 
 ```bash
-# create the config map using the sidecar config template /openshift/sidecar.config.yaml
-oc process -n $NAMESPACE -f sidecar.config.yaml \
+# create the config map using the sidecar configMap template /openshift/fluent-bit.cm.yaml
+oc process -n $NAMESPACE -f fluent-bit.cm.yaml \
   -p NAMESPACE=$NAMESPACE \
   -p APP_NAME=$APP_NAME \
   -p REPO_NAME=$REPO_NAME \
@@ -64,12 +63,12 @@ oc process -n $NAMESPACE -f sidecar.config.yaml \
 
 
 ```bash
-# define our environment variables for the commands
-export APP_NAME=cdogs
-export REPO_NAME=common-document-generation-service
-export JOB_NAME=master
-export NAMESPACE=idcqvl-dev                                       # CDOGS dev namespace
-export HOST_ROUTE=cdogs-master-idcqvl-dev.pathfinder.gov.bc.ca    # route given to the CDOGS node application
+# define additional environment variables for deployment
+export APP_NAME=<app name>                                        # eg: cdogs
+export REPO_NAME=<your repo name>                                 # URI of the github repo. eg: common-document-generation-service
+export JOB_NAME=<job name>                                        # eg: master
+export NAMESPACE=<namespce>                                       # eg: idcqvl-dev
+export HOST_ROUTE=<route given to the CDOGS node application>     # eg: cdogs-master-idcqvl-dev.pathfinder.gov.bc.ca
 ```
 
 
