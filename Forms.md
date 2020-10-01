@@ -52,8 +52,7 @@ This page is to help people choose between the various form solutions available.
 * Offline data capture
 
 
-- [Github](https://github.com/bcgov/common-hosted-form-service)
-
+> [Github](https://github.com/bcgov/common-hosted-form-service)
 If you think CHEFS might be the right tool for your next forms project, please contact the Common Services Team to find out more.
 
 
