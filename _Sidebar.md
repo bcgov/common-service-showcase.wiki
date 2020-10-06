@@ -35,6 +35,7 @@
 - [Network Security Policy](Network-Security-Policy)
 - [Observability](Observability)
   - [Logging to a Sidecar](Logging-to-a-Sidecar)
+  - [Checking Logs](Checking-Logs)
 - [Password Generation](Password-Generation)
 - [Product Roadmap](Product-Roadmap)
   - [Passed Milestones](Passed-Milestones)
