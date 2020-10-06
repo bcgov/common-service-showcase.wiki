@@ -29,6 +29,7 @@
   - [Object Storage](Object-Storage)
 - [Forms](Forms)
   - [Orbeon Forms](https://github.com/bcgov/nr-get-token/wiki/Orbeon-Forms)
+  - [Forms Flow AI](https://github.com/bcgov/nr-get-token/wiki/Forms-Flow-AI)
 - [Getting Started](Getting-Started)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
 - [Getok Architecture](Getok-Architecture)
