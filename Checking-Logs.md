@@ -19,6 +19,5 @@ The first place to get more info about the error could be to open the platform-l
 
 for this example this was the [url](https://kibana.pathfinder.gov.bc.ca/app/kibana#/discover?_g=(refreshInterval:(display:Off,pause:!f,value:0),time:(from:'2020-10-05T07:59:00.000Z',mode:absolute,to:'2020-10-06T07:59:00.000Z'))&_a=(columns:!(kubernetes.container_name,message),filters:!(('$state':(store:appState),meta:(alias:!n,disabled:!f,index:'project.9f0fbe-prod.22ee22c6-c2a4-11e9-8500-005056832285.*',key:message,negate:!t,type:phrase,value:'*kube*'),query:(match:(message:(query:'*kube*',type:phrase)))),('$state':(store:appState),meta:(alias:!n,disabled:!f,index:'project.9f0fbe-prod.22ee22c6-c2a4-11e9-8500-005056832285.*',key:kubernetes.container_name,negate:!f,type:phrase,value:app),query:(match:(kubernetes.container_name:(query:app,type:phrase))))),index:'project.9f0fbe-prod.22ee22c6-c2a4-11e9-8500-005056832285.*',interval:auto,query:(query_string:(analyze_wildcard:!t,query:'kubernetes.pod_name:%22ches-app-master-67-x2tsp%22%20AND%20kubernetes.namespace_name:%229f0fbe-prod%22')),sort:!('@timestamp',asc))) of the search. 
 
-: 
-![Log Search Screenshot](images/monitoring/discover_kibana.png)
+![Log Search Screenshot](images/monitoring/discover_kibana.PNG)
 
