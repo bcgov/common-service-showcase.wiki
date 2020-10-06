@@ -28,7 +28,7 @@
 - [Document Management](Document-Management)
   - [Object Storage](Object-Storage)
 - [Forms Services and Components](Forms)
-  - [Common Hosted Form Service](Forms)
+  - [Common Hosted Form Service](Forms#common-hosted-forms-service---chefs)
   - [Orbeon Forms](https://github.com/bcgov/nr-get-token/wiki/Orbeon-Forms)
   - [Forms Flow AI](https://github.com/bcgov/nr-get-token/wiki/Forms-Flow-AI)
   - [Common Forms Toolkit](https://github.com/bcgov/nr-get-token/wiki/Common-Forms-Toolkit)
