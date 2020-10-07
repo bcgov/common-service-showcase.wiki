@@ -24,7 +24,9 @@ The CWM Service provides functionality that can be configured to support the req
 
 ## Additional Resources  
 
-[CWM showcase application](https://portal.nrs.gov.bc.ca/cwmc-lib/v1.7.0/sdk/examples/showcase/)
+[BC Webmaps Options](https://bcgov.github.io/bcwebmaps-options/)  
+[CWM Developer's Guide](https://portal.nrs.gov.bc.ca/cwmc-lib/v1.7.0/sdk/docs/developer-guide.html)  
+[CWM showcase application](https://portal.nrs.gov.bc.ca/cwmc-lib/v1.7.0/sdk/examples/showcase/)  
 
 Documentation
 
@@ -35,7 +37,5 @@ Documentation
 | [Map Image](https://apistore.nrs.gov.bc.ca/store/apis/info?provider=admin&version=v1&name=cwm-mis-api) | [Map Image Service](https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-mis-api) |
 | [Spatial Overlay](https://apistore.nrs.gov.bc.ca/store/apis/info?provider=admin&version=v1&name=cwm-sos-api) | [Spatial Overlay Service](https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-sos-api) |
 
-The CWM Developer's Guide can be found here:       
-https://portal.nrs.gov.bc.ca/cwmc-lib/v1.7.0/sdk/docs/developer-guide.html
 
 
