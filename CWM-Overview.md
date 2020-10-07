@@ -36,16 +36,16 @@ Documentation for the Common Web Mapping API's and code samples can be found in 
 * Map Image Service: [cwm-mis-api](https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-mis-api)  
 * Spatial Overlay Service: [cwm-sos-api](https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-sos-api)  
 
-## Developer
-The Common Web Mapping (CWM) Service is a small, client-side map viewer designed to be embedded in line-of-business applications. CWM Service provides access to a variety of data sources including current transactional data from the NRS operational database as well as point-in-time data from the BC Geographic Warehouse (BCGW).
- # The CWM Systems includes four APIs; documentation for these API's may be found at:
- ## [Documentation for the CWMS API|https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwms-api]
- ## [Documentation for the CWM Feature Class API|https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-fcs-api]
- ## [Documentation for the CWM Map Image Generator API|https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-mis-api]
- ## [Documentation for the Spatial Overlay Service API|https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-sos-api]
- #  The On-line Developers Guide for CWM v1.8 is available [here|https://portal.nrs.gov.bc.ca/cwmc-lib/v1.8.0/sdk/docs/developer-guide.html].
- # The CWM showcase application is available [here|https://portal.nrs.gov.bc.ca/cwmc-lib/v1.8.0/sdk/examples/showcase/].
- # The CWM Software Development Kit (SDK) is available [here|https://portal.nrs.gov.bc.ca/cwmc-lib/v1.8.0/sdk/].
+## Developer Guide 
+The Common Web Mapping (CWM) Service is a small, client-side map viewer designed to be embedded in line-of-business applications. CWM Service provides access to a variety of data sources including current transactional data from the NRS operational database as well as point-in-time data from the BC Geographic Warehouse (BCGW).  
+* The CWM Systems includes four APIs; documentation for these API's may be found at:  
+> [Documentation for the CWMS API](https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwms-api)  
+> [Documentation for the CWM Feature Class API](https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-fcs-api)  
+> [Documentation for the CWM Map Image Generator API](https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-mis-api)  
+> [Documentation for the Spatial Overlay Service API](https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-sos-api)   
+* [Developers Guide for CWM v1.8](https://portal.nrs.gov.bc.ca/cwmc-lib/v1.8.0/sdk/docs/developer-guide.html)    
+* [CWM showcase application](https://portal.nrs.gov.bc.ca/cwmc-lib/v1.8.0/sdk/examples/showcase/)   
+* [CWM Software Development Kit SDK](https://portal.nrs.gov.bc.ca/cwmc-lib/v1.8.0/sdk/)  
 
 ## Additional Resources  
 
