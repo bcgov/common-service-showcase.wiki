@@ -22,6 +22,21 @@ The CWM Service provides functionality that can be configured to support the req
  * Save geometry to the database
  * Print maps
 
+## Common Web Mapping Service (CWM) Application Programming Interface (API) Definitions
+
+The Open API (Swagger) definition for the CWM API's can be found in the API Store.  
+* Common Web Mapping: https://apistore.nrs.gov.bc.ca/store/apis/info?provider=admin&version=v1&name=cwm-cwms-api  
+* Feature Class Service: https://apistore.nrs.gov.bc.ca/store/apis/info?provider=admin&version=v1&name=cwm-fcs-api (broken)  
+* Map Image Service: https://apistore.nrs.gov.bc.ca/store/apis/info?provider=admin&version=v1&name=cwm-mis-api  
+* Spatial Overlay Service: https://apistore.nrs.gov.bc.ca/store/apis/info?provider=admin&version=v1&name=cwm-sos-api  
+ 
+Documentation for the Common Web Mapping API's and code samples can be found in Confluence.  
+* Common Web Mapping Service: [cwms-api|https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwms-api] 
+* Feature Class Service: [cwm-fcs-api|https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-fcs-api] 
+* Map Image Service: [cwm-mis-api|https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-mis-api] 
+* Spatial Overlay Service: [cwm-sos-api|https://apps.nrs.gov.bc.ca/int/confluence/display/DO/cwm-sos-api]
+
+
 ## Additional Resources  
 
 [BC Webmaps Options](https://bcgov.github.io/bcwebmaps-options/)  
