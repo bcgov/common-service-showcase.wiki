@@ -42,6 +42,7 @@
 - [PVC Migration](PVC-Migration)
 - [Resource Allocation Tuning](Resource-Allocation-Tuning)
 - [Service Stability](Service-Stability)
+- [Operations Manual](Operations-Manual)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
   - [Functional Testing Checklist](FT-Checklist)
