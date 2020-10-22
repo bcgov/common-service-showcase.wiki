@@ -35,6 +35,8 @@ objects:
                     - "$(COLLECTION)"
                     - "--environment"
                     - "ENVIRONMENT"
+                    - "--delay-request"
+                    - "5000"
                   envFrom:
                     - configMapRef:
                         name: newman-config
