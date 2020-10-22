@@ -2,37 +2,34 @@
 apiVersion: v1
 kind: Template
 labels:
-  template: "networksecurity-template"
+  template: networksecuritypolicy-template
 objects:
-  - kind: NetworkSecurityPolicy
-    apiVersion: secops.pathfinder.gov.bc.ca/v1alpha1
+  - apiVersion: security.devops.gov.bc.ca/v1alpha1
+    kind: NetworkSecurityPolicy
     metadata:
-      name: "any-pods-to-egress-${NAMESPACE}"
+      name: egress-internet
     spec:
-      description: |
-        Allow the builds to access the internet.
+      description: Allow ${NAMESPACE} namespace to talk to the internet.
       source:
         - - "$namespace=${NAMESPACE}"
       destination:
         - - ext:network=any
-  - kind: NetworkSecurityPolicy
-    apiVersion: secops.pathfinder.gov.bc.ca/v1alpha1
+  - apiVersion: security.devops.gov.bc.ca/v1alpha1
+    kind: NetworkSecurityPolicy
     metadata:
-      name: "any-pods-to-any-pods-${NAMESPACE}"
+      name: intra-namespace-comms
     spec:
-      description: |
-        Allow the namespace to talk to itself
+      description: Allow ${NAMESPACE} namespace to talk to itself
       source:
         - - "$namespace=${NAMESPACE}"
       destination:
         - - "$namespace=${NAMESPACE}"
-  - kind: NetworkSecurityPolicy
-    apiVersion: secops.pathfinder.gov.bc.ca/v1alpha1
+  - apiVersion: security.devops.gov.bc.ca/v1alpha1
+    kind: NetworkSecurityPolicy
     metadata:
-      name: "any-pods-to-k8s-api-${NAMESPACE}"
+      name: int-cluster-k8s-api-comms
     spec:
-      description: |
-        Allow pods to talk to the internal api so deployments work.
+      description: Allow ${NAMESPACE} pods to talk to the k8s api
       source:
         - - "$namespace=${NAMESPACE}"
       destination:
