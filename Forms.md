@@ -50,6 +50,7 @@ This page is to help people choose between the various form solutions available.
 * email notification for state changes
 * authentication with BC Services Card, BCeID
 * Offline data capture
+* anonymous form submission by the public
 
 
 > [Github](https://github.com/bcgov/common-hosted-form-service)
