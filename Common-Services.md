@@ -45,3 +45,4 @@ There are thousands of libraries in use today that are used to build modern web 
 | --- | --- | --- | --- |
 |  NR Showcase DevOps Tools | [repo](https://github.com/bcgov/nr-showcase-devops-tools) | [sample sonarqube demo app](https://github.com/bcgov/nr-showcase-devops-tools-demo-sq) | [GitHub Docs](https://github.com/bcgov/nr-showcase-devops-tools/blob/master/tools/README.md) |
 |  Metabase QuickStart | [repo](https://github.com/bcgov/nr-metabase-showcase) | | [QuickStart doc](https://github.com/bcgov/nr-metabase-showcase/blob/master/docs/metabase.md) |
+| Vue Scaffold | [repo](https://github.com/bcgov/vue-scaffold) | | [Quickstart doc](https://github.com/bcgov/vue-scaffold/blob/master/app/README.md) |  
