@@ -93,6 +93,26 @@ oc delete -n $NAMESPACE cronjob backup
 
 After the old cronjob is cleared, re-run the steps in the previous section.
 
+#### Manual Run
+
+Using the schedule `"0 1 * * *"`, the cronjob will run with a new pod at 1 AM daily. However, you can also manually run the cronjob controller with the following:
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+
+oc create -n $NAMESPACE job --from=cronjob/backup backup-manual-run
+```
+
+If the backup runs successfully, it will show as 'Completed', and you can inspect the logs.
+
+Make sure to clean up your temporary pod when you are done with the following:
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+
+oc delete -n $NAMESPACE job backup-manual-run
+```
+
 ## Recovery
 
 TBD
