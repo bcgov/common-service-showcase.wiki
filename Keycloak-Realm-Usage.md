@@ -18,9 +18,9 @@ This realm is used to control authentication and authorization for applications 
 
 | name  | domain                                |
 |-------|---------------------------------------|
-| Dev   | https://sso-dev.pathfinder.gov.bc.ca  |
-| Test  | https://sso-test.pathfinder.gov.bc.ca |
-| Prod  | https://sso.pathfinder.gov.bc.ca      |
+| Dev   | https://dev.oidc.gov.bc.ca  |
+| Test  | https://test.oidc.gov.bc.ca |
+| Prod  | https://oidc.gov.bc.ca      |
 
 ## Keycloak Realms
 

@@ -68,7 +68,7 @@ export APP_NAME=<app name>                                        # eg: cdogs
 export REPO_NAME=<your repo name>                                 # URI of the github repo. eg: common-document-generation-service
 export JOB_NAME=<job name>                                        # eg: master
 export NAMESPACE=<namespce>                                       # eg: idcqvl-dev
-export HOST_ROUTE=<route given to the CDOGS node application>     # eg: cdogs-master-idcqvl-dev.pathfinder.gov.bc.ca
+export HOST_ROUTE=<route given to the CDOGS node application>     # eg: cdogs-dev.pathfinder.gov.bc.ca
 ```
 
 

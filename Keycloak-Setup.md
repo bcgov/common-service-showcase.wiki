@@ -31,9 +31,9 @@ In order to manage the Keycloak realm(s), you will need to visit one of the foll
 
 | Stage | URL Pattern |
 | --- | --- |
-| DEV | <https://sso-dev.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console> |
-| TEST | <https://sso-test.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console> |
-| PROD | <https://sso.pathfinder.gov.bc.ca/auth/admin/YOURREALM/console> |
+| DEV | <https://dev.oidc.gov.bc.ca/auth/admin/YOURREALM/console> |
+| TEST | <https://test.oidc.gov.bc.ca/auth/admin/YOURREALM/console> |
+| PROD | <https://oidc.gov.bc.ca/auth/admin/YOURREALM/console> |
 
 ### Roles
 

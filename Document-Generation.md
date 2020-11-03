@@ -25,7 +25,7 @@ See [DockerHub BCGovImages](https://hub.docker.com/search?q=bcgovimages&type=ima
 
 ## Hosted Services
 
-- [Common Document Generation Service (v2 API)](https://cdogs-master-idcqvl-dev.pathfinder.gov.bc.ca/api/v2/docs)
+- [Common Document Generation Service (v2 API)](https://cdogs-dev.pathfinder.gov.bc.ca/api/v2/docs)
 
 ### Hosted Architecture Diagram
 

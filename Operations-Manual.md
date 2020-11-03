@@ -35,4 +35,4 @@ We offer our Document Generation code in re-usable common components:
 
 Our Hosted Document Generation service is not currently deployed using the Docker Image above, but installs some of the NPM packages.
 
-- [Common Document Generation Service (v2 API)](https://cdogs-master-idcqvl-dev.pathfinder.gov.bc.ca/api/v2/docs)
+- [Common Document Generation Service (v2 API)](https://cdogs-dev.pathfinder.gov.bc.ca/api/v2/docs)
