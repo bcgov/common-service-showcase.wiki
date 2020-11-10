@@ -91,3 +91,5 @@ Do note that as this is running in asynchronous stream replication mode, it cann
 ##### Total Cluster Failure
 
 In the highly unlikely event that all slave and master nodes go offline at the same time, recovery may be difficult without manual intervention. This is because at this point, whenever one of the nodes comes back online, it may not know if it was a slave or a master, and whether the information it has is up to date. It is very likely the cluster will enter a deadlock state at this point and must be further investigated.
+
+There may also be incidents such as [this](https://gist.github.com/jujaga/7b43c9c31d72a71d3103f36cc750088e) which can cause full cluster failure. In events like this, refer to [Patroni Troubleshooting](Patroni-Troubleshooting) for general tips and suggestions on how to diagnose and resolve Patroni cluster related issues.

@@ -5,9 +5,9 @@ The current GETOK database model is relatively simple. It is designed to general
 * Answer security auditing questions (who did what promotion event actions and when)
 * Model the relation between users and acronyms (who owns acronym and is allowed to deploy promotions)
 
-GETOK database is implemented with [[High Availability]]
+GETOK database is implemented with [[High Availability]] and has a [[Database Backup]] strategy.
 
-The following is an entity relational diagram of the getok database model as of August 12, 2019.
+The following is an entity relational diagram of the getok database model.
 
 ![GETOK ER Diagram](images/getok-erdiagram.png)  
 **Figure 1 - An ER Diagram of the GETOK Database**  
@@ -53,6 +53,13 @@ This list will be in the format:
     ```
 
 4. Normally you will want to connect to the pod numbered 0. In order to expose the pod's database port locally, you need to create a temporary port-forward to that pod. This can be achieved by doing `oc port-forward -n NAMESPACE patroni-master-0 15432:5432`. The default Postgres port is `5432`, and the previous command forwards that port to `15432` on your local machine.
+Alternatively, you can achieve steps 3 and 4 in one command by unix chaining:
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+oc -n $NAMESPACE port-forward $(oc -n $NAMESPACE get pods -o name --selector role=master,cluster-name=master) 15432:5432
+```
+
 5. 
      1. Once you have a successful port-forward, you may use your database application of choice to connect to the database at the forwarded port.   
      1. If you have [Postgres installed](https://postgresapp.com/documentation/cli-tools.html), you can open a new terminal window and start psql and connect to the database "getok" using command line:  `psql -h localhost -p 15432 -d getok -U postgres`   

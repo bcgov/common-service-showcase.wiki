@@ -4,7 +4,7 @@ In order to set up a high quality GitHub repository, ensure that the following g
 
 ## Create
 
-- You will require a GitHub User in the BCGov repo who can create new repos.  
+- You will require a GitHub User in the BCGov organization who can create new repos.  
 - You will need to create a generic collaborator account (i.e. `bcgov-nr-csst`). It will be used to manage the repository, as well as act as a handle for CI/CD reporting.
   - Your CI/CD chain will require an access token to that generic account. On that account, go into Settings, then Developer settings and look for Personal access tokens. You will need to Generate a new token named `nr-csst-jenkins` with the following permissions (and their respective children permissions):
     - [x] repo
