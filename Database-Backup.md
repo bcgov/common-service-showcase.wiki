@@ -15,11 +15,15 @@ The main goal is to be able to generate full database snapshot dumps at a regula
 
 ### Storage Provision
 
+Depending on which cluster environment you are working on (OCP3 Pathfinder or OCP4 Silver), provisioning backup storage will be different.
+
+#### OCP3 Backup Provisioning
+
 One of the ways we can achieve this is by leveraging off-site NFS Storage. In our case, we leverage the BC Gov NFS Storage provisioned service. For full details on how this is provisioned, visit the supporting repository [BCDevOps/provision-nfs-apb](https://github.com/BCDevOps/provision-nfs-apb). For caveats on using NFS storage, check [here](https://github.com/BCDevOps/backup-container#backup-storage-volume).
 
 For each namespace environment that requires NFS Storage, you will need to request a Provisioned Service which will create an NFS Space for us to leverage. This must be done out of band of the backup deployment job because NFS storage is provisioned asynchronously (it takes a few minutes for the request to complete).
 
-#### Requesting NFS Storage
+##### Requesting NFS Storage
 
 1. Log into the [OpenShift Console](https://console.pathfinder.gov.bc.ca:8443/console/catalog). Under Service Catalog, look for the `BC Gov NFS Storage` entry in the catalog. It should look like the following:
 
@@ -32,6 +36,20 @@ This will open up a wizard. On the configuration step as seen below, you will wa
 **Figure 2 - User Entry wizard for NFS Storage**
 
 Once this request has been submitted, it will take a few minutes before the storage is allocated and ready for use.
+
+#### OCP4 Backup Provisioning
+
+On OCP4, backup storage provisioning is much more streamlined. The storage class we will normally be using for backup is called `netapp-file-backup`. More background details can be found [here](https://developer.gov.bc.ca/OCP4-Backup-and-Restore).
+
+If your target namespace does not have a backup PVC yet, run the following to stand one up:
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/templates/backup.pvc.yaml -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
+```
+
+You should expect to see a new PVC with the following pattern in your namespace: `backup-YOURNAMESPACE`.
 
 ### Backup Management
 
@@ -50,7 +68,7 @@ export GIT_REF=2.2.1
 oc process -n $NAMESPACE -f https://raw.githubusercontent.com/BCDevOps/backup-container/$GIT_REF/openshift/templates/backup/backup-build.json -p GIT_REF=$GIT_REF -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
-This will create a new build and imagestream named `backup` which should be ready in a few minutes.
+This will create a new build and imagestream named `backup-postgres` which should be ready in a few minutes.
 
 #### Deploy
 
@@ -62,16 +80,17 @@ export NAMESPACE=YOURNAMESPACE
 oc get -n $NAMESPACE pvc
 ```
 
-You will be looking for a PVC with StorageClass of `nfs-backup`, and a name following the pattern `bk-YOURNAMESPACE-SOMETHING`.
+On OCP3. you will be looking for a PVC with StorageClass of `nfs-backup` with a name following the pattern `bk-YOURNAMESPACE-SOMETHING`. On OCP4. you will be looking for a PVC with StorageClass of `netapp-file-backup` with a name following the pattern `backup-YOURNAMESPACE`.
 
-Run the following, updating the export variables as necessary:
+Run the following, updating the export variables as necessary (OCP4 variant):
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
-export PVC=YOURPVCOBJECTNAME
+export GIT_REF=2.2.1
+export PVC=backup-$NAMESPACE
 export DBNAME=YOURAPPDBNAME
 
-oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/2.2.1/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 1 * * *" -p DAILY_BACKUPS=14 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/$GIT_REF/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 1 * * *" -p DAILY_BACKUPS=14 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 14 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
