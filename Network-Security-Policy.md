@@ -10,7 +10,7 @@ Before the transition to ZTS, the Pathfinder OpenShift Platform used to effectiv
 2. All pods are allowed to connect to any other pod sharing the same namespace as itself.
 3. All pods are allowed to interact with the k8s API.
 
-The above three "default" policies provided most namespaces and pods reasonable security within the cluster, as well as be permissive enough to allow most common forms of network traffic. However, it is by no means completely secure and should only be used as a temporary measure until you are able to apply your own custom Network Security Policies. If you need this oc template, you can download the above three policies [here](assets/nsp.yaml).
+The above three "default" policies provided most namespaces and pods reasonable security within the cluster, as well as be permissive enough to allow most common forms of network traffic. However, it is by no means completely secure and should only be used as a temporary measure until you are able to apply your own custom Network Security Policies. If you need this oc template, you can download the above three policies [here](assets/templates/default.nsp.yaml).
 
 ## Applying Zero Trust Security
 
