@@ -41,7 +41,7 @@ Once this request has been submitted, it will take a few minutes before the stor
 
 On OCP4, backup storage provisioning is much more streamlined. The storage class we will normally be using for backup is called `netapp-file-backup`. More background details can be found [here](https://developer.gov.bc.ca/OCP4-Backup-and-Restore).
 
-If your target namespace does not have a backup PVC yet, run the following to stand one up:
+If your target namespace does not have a backup PVC yet, run the following [template](assets/templates/backup.pvc.yaml):
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
@@ -59,6 +59,8 @@ _Note: At the time of writing, we are currently using version 2.2.1 of the backu
 
 #### Build
 
+If you haven't already done so, make sure you have set up dockerhub auth credentials in your namespace for the builder. More details can be found [here](https://github.com/BCDevOps/OpenShift4-Migration/issues/51).
+
 In order to run backup-container, this image needs to be built. We can do this by running the following (replacing `YOURNAMESPACE` with the appropriate variables):
 
 ``` sh
@@ -69,6 +71,17 @@ oc process -n $NAMESPACE -f https://raw.githubusercontent.com/BCDevOps/backup-co
 ```
 
 This will create a new build and imagestream named `backup-postgres` which should be ready in a few minutes.
+
+#### Network Security Policies
+
+On OCP4, you will need to ensure that your backup-postgres container is allowed to connect with the Patroni database. To do that, run the following [template](assets/templates/backup.nsp.yaml):
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+export INSTANCE=YOURAPPDBINSTANCE
+
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/templates/backup.nsp.yaml -p INSTANCE=$INSTANCE -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
+```
 
 #### Deploy
 
