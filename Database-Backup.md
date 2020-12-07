@@ -55,7 +55,7 @@ You should expect to see a new PVC with the following pattern in your namespace:
 
 For managing the backup operations, we leverage [BCDevOps/backup-container](https://github.com/BCDevOps/backup-container). The backup-container generates database dumps as well as database dump cycling based on a specified retention schedule. It supports two modes of operation: a legacy mode where there is a long-standing deployment which sleeps between job executions, and a CronJob mode which is managed by OpenShift. After evaluating both approaches, we have elected to use the CronJob mode as it is less resource intensive on the OCP platform, needing to have a pod instantiated only when the backup task needs to run.
 
-_Note: At the time of writing, we are currently using version 2.2.1 of the backup-container._
+_Note: At the time of writing, we are currently using version 2.3.0 of the backup-container._
 
 #### Build
 
@@ -65,7 +65,7 @@ In order to run backup-container, this image needs to be built. We can do this b
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
-export GIT_REF=2.2.1
+export GIT_REF=2.3.0
 
 oc process -n $NAMESPACE -f https://raw.githubusercontent.com/BCDevOps/backup-container/$GIT_REF/openshift/templates/backup/backup-build.json -p GIT_REF=$GIT_REF -o yaml | oc -n $NAMESPACE apply -f -
 ```
@@ -99,7 +99,7 @@ Run the following, updating the export variables as necessary (OCP4 variant):
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
-export GIT_REF=2.2.1
+export GIT_REF=2.3.0
 export PVC=backup-$NAMESPACE
 export DBNAME=YOURAPPDBNAME
 
