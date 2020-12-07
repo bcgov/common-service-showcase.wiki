@@ -115,15 +115,41 @@ With this schedule, we will be retaining at minimum the state of the database 90
 
 #### Updating the CronJob
 
-In the event the CronJob parameters need to be updated, you will not be able to just oc apply and edit the existing CronJob object due to an int32 parsing error. As a workaround, you will need to delete, and then recreate the CronJob manifest object. To delete the CronJob object, you can run the following:
+In the event the CronJob parameters need to be updated, you will not be able to just oc apply and edit the existing CronJob object due to an int32 parsing error. Instead, you will need to know which part of the cronjob manifest you are intending on patching over. For example, if you want to pause/suspend an existing cronjob, you could run the following:
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+
+oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"suspend":true}}'
+```
+
+If you want to resume a paused cronjob, you could run the following:
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+
+oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"suspend":false}}'
+```
+
+If you want to change the cronjob's schedule, you could run the following:
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+
+oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"schedule":"0 1 * * *"}}'
+```
+
+#### Deleting the CronJob
+
+Since there is an int32 parsing error when running `oc apply` on an existing cronjob, you will unfortunately need to delete the existing cronjob first, before redeploying it. After the old cronjob is cleared, re-run the steps in the previous section.
+
+To delete the CronJob object, you can run the following:
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
 
 oc delete -n $NAMESPACE cronjob backup-postgres
 ```
-
-After the old cronjob is cleared, re-run the steps in the previous section.
 
 #### Manual Run
 
