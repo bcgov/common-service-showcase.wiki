@@ -222,6 +222,7 @@ export DBNAME=<YOURDBNAME>
 export DBPORT=<YOURDBPORT>
 export DBSUPERUSER=<YOURDBSUPERUSER>
 export DBUSER=<YOURDBUSER>
+export PGPASSWORD=<YOURSUPERUSERPW>
 
 psql -h $DBHOST -p $DBPORT -U $DBSUPERUSER -ac "DROP DATABASE $DBNAME;"
 psql -h $DBHOST -p $DBPORT -U $DBSUPERUSER -ac "CREATE DATABASE $DBNAME;"
@@ -248,6 +249,7 @@ export DBNAME=<YOURDBNAME>
 export DBPORT=<YOURDBPORT>
 export DBSUPERUSER=<YOURDBSUPERUSER>
 export DBUSER=<YOURDBUSER>
+export PGPASSWORD=<YOURSUPERUSERPW>
 
 gunzip -c $(ls -t | head -n1) | psql -v ON_ERROR_STOP=1 -x -h $DBHOST -p $DBPORT -U $DBSUPERUSER -d $DBNAME
 ```
@@ -255,7 +257,7 @@ gunzip -c $(ls -t | head -n1) | psql -v ON_ERROR_STOP=1 -x -h $DBHOST -p $DBPORT
 You can check to see if the database tables have been restored correctly with the following command:
 
 ``` sh
-psql -h $DBHOST -p $DBPORT -U $DBUSER -d $DBNAME -c "\d"
+PGPASSWORD='' psql -h $DBHOST -p $DBPORT -U $DBUSER -d $DBNAME -c "\d"
 ```
 
 If you temporarily set your client application replica count to 0, you should revert it back to the original count. Your application should now be functional assuming the database restore was successful.
