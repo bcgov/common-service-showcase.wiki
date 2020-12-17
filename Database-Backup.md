@@ -11,8 +11,8 @@ Production level databases need some form of automated backup strategy in order 
     - [OCP3 Backup Provisioning](#ocp3-backup-provisioning)
     - [OCP4 Backup Provisioning](#ocp4-backup-provisioning)
   - [Backup Management](#backup-management)
-    - [Build](#build)
     - [Network Security Policies](#network-security-policies)
+    - [Build](#build)
     - [Deploy](#deploy)
     - [Updating the CronJob](#updating-the-cronjob)
     - [Deleting the CronJob](#deleting-the-cronjob)
@@ -78,6 +78,17 @@ For managing the backup operations, we leverage [BCDevOps/backup-container](http
 
 _Note: At the time of writing, we are currently using version 2.3.0 of the backup-container._
 
+#### Network Security Policies
+
+On OCP4, you will need to ensure that the builder for the backup-postgres image can reach the internet, and that your backup-postgres container is allowed to connect with the Patroni database. To do that, run the following [template](assets/templates/backup.nsp.yaml):
+
+``` sh
+export NAMESPACE=YOURNAMESPACE
+export INSTANCE=YOURAPPDBINSTANCE
+
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/templates/backup.nsp.yaml -p INSTANCE=$INSTANCE -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
+```
+
 #### Build
 
 If you haven't already done so, make sure you have set up dockerhub auth credentials in your namespace for the builder. More details can be found [here](https://github.com/BCDevOps/OpenShift4-Migration/issues/51).
@@ -92,17 +103,6 @@ oc process -n $NAMESPACE -f https://raw.githubusercontent.com/BCDevOps/backup-co
 ```
 
 This will create a new build and imagestream named `backup-postgres` which should be ready in a few minutes.
-
-#### Network Security Policies
-
-On OCP4, you will need to ensure that your backup-postgres container is allowed to connect with the Patroni database. To do that, run the following [template](assets/templates/backup.nsp.yaml):
-
-``` sh
-export NAMESPACE=YOURNAMESPACE
-export INSTANCE=YOURAPPDBINSTANCE
-
-oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/templates/backup.nsp.yaml -p INSTANCE=$INSTANCE -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
-```
 
 #### Deploy
 
