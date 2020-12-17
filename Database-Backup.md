@@ -240,11 +240,12 @@ Assuming you have a working connection to your target database, run the followin
 
 ``` sh
 export DBHOST=<YOURDBHOST>
-export DBNAME=<YOURDBNAME>
 export DBPORT=<YOURDBPORT>
-export DBSUPERUSER=<YOURDBSUPERUSER>
-export DBUSER=<YOURDBUSER>
-export PGPASSWORD=<YOURSUPERUSERPW>
+
+export DBNAME=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.app-db-name}' | base64 -d)
+export DBSUPERUSER=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.superuser-username}' | base64 -d)
+export DBUSER=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.app-db-username}' | base64 -d)
+export PGPASSWORD=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.superuser-password}' | base64 -d)
 
 psql -h $DBHOST -p $DBPORT -U $DBSUPERUSER -ac "DROP DATABASE $DBNAME;"
 psql -h $DBHOST -p $DBPORT -U $DBSUPERUSER -ac "CREATE DATABASE $DBNAME;"
@@ -269,11 +270,12 @@ _Note 3: `DBPORT` can be any unused port on your system. However, using `15432` 
 
 ``` sh
 export DBHOST=<YOURDBHOST>
-export DBNAME=<YOURDBNAME>
 export DBPORT=<YOURDBPORT>
-export DBSUPERUSER=<YOURDBSUPERUSER>
-export DBUSER=<YOURDBUSER>
-export PGPASSWORD=<YOURSUPERUSERPW>
+
+export DBNAME=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.app-db-name}' | base64 -d)
+export DBSUPERUSER=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.superuser-username}' | base64 -d)
+export DBUSER=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.app-db-username}' | base64 -d)
+export PGPASSWORD=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.superuser-password}' | base64 -d)
 
 gunzip -c $(ls -t | head -n1) | psql -v ON_ERROR_STOP=1 -x -h $DBHOST -p $DBPORT -U $DBSUPERUSER -d $DBNAME
 ```
@@ -281,7 +283,7 @@ gunzip -c $(ls -t | head -n1) | psql -v ON_ERROR_STOP=1 -x -h $DBHOST -p $DBPORT
 You can check to see if the database tables have been restored correctly with the following command:
 
 ``` sh
-PGPASSWORD='' psql -h $DBHOST -p $DBPORT -U $DBUSER -d $DBNAME -c "\d"
+PGPASSWORD=$(oc -n $NAMESPACE get secret patroni-master-secret -o jsonpath='{.data.app-db-password}' | base64 -d) psql -h $DBHOST -p $DBPORT -U $DBUSER -d $DBNAME -c "\d"
 ```
 
 If you temporarily set your client application replica count to 0, you should revert it back to the original count. Your application should now be functional assuming the database restore was successful.
