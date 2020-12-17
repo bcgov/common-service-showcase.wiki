@@ -7,14 +7,25 @@ objects:
   - apiVersion: security.devops.gov.bc.ca/v1alpha1
     kind: NetworkSecurityPolicy
     metadata:
+      name: sa-builder-egress-internet
+    spec:
+      description: Allow service account builders to talk to the internet.
+      source:
+        - - "$namespace=${NAMESPACE}"
+          - "@app:k8s:serviceaccountname=builder"
+      destination:
+        - - ext:network=any
+  - apiVersion: security.devops.gov.bc.ca/v1alpha1
+    kind: NetworkSecurityPolicy
+    metadata:
       name: "backup-postgres-${NAME}-${INSTANCE}-cluster-comms"
     spec:
       description: |
         Allow backup pods to open connections to patroni cluster pods
       source:
         - - "$namespace=${NAMESPACE}"
-          - "cronjob=backup-postgres-job"
-          - "template=backup-postgres"
+          - "cronjob=backup-postgres"
+          - "template=backup-postgres-job"
       destination:
         - - "$namespace=${NAMESPACE}"
           - "cluster-name=${INSTANCE}"
