@@ -28,8 +28,13 @@ objects:
     data:
       Caddyfile: |
         *:2015 {
+            rewrite {
+                r /${APP_NAME}(.*)
+                to /app{1}
+            }
+
             redir 301 {
-                https://${APP_NAME}.apps.silver.devops.gov.bc.ca/app
+                https://${APP_NAME}.apps.silver.devops.gov.bc.ca{rewrite_uri}
             }
 
             log / stdout "{combined}"
