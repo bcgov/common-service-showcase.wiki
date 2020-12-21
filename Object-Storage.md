@@ -2,6 +2,9 @@
 
 > Object Storage includes any service that stores a file as an object.    
 
+To request NRS object storage see these instructions:
+https://apps.nrs.gov.bc.ca/int/confluence/display/OPTIMIZE/How+to+Request+Object+Storage
+
 ### Projects  
 Multiple projects and options exist.  
 
