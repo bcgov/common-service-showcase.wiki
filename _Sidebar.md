@@ -25,8 +25,6 @@
   - [Patroni Troubleshooting](Patroni-Troubleshooting)
 - [Developer Relations](Developer-Relations)
 - [Document Generation](Document-Generation)
-- [Document Management](Document-Management)
-  - [Object Storage](Object-Storage)
 - [Forms Services and Components](Forms)
   - [Common Hosted Form Service](Forms#common-hosted-forms-service---chefs)
   - [Orbeon Forms](https://github.com/bcgov/nr-get-token/wiki/Orbeon-Forms)
@@ -39,6 +37,7 @@
 - [[Mapping]]
   - [CWM Overview](CWM-Overview)
 - [Network Security Policy](Network-Security-Policy)
+- [Object Storage](Object-Storage)
 - [Observability](Observability)
   - [Logging to a Sidecar](Logging-to-a-Sidecar)
   - [Checking Logs](Checking-Logs)
