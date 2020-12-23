@@ -13,11 +13,11 @@ Try out the Showcase Applications which implement the Common Services and previe
 
 ## Onboarding
 
-In order to onboard to the Common Services, visit [Get Token (GETOK)](https://getok.pathfinder.gov.bc.ca/getok/about) to get started.
+In order to onboard to the Common Services, visit [Get Token (GETOK)](https://getok.nrs.gov.bc.ca/app) to get started.
 
 The following onboarding process has been tested and we are looking for feedback to make it even better.
 
-1. A developer on your team must create an account by using their IDIR credentials to Login to [GETOK](https://getok.pathfinder.gov.bc.ca/getok/about)  
+1. A developer on your team must create an account by using their IDIR credentials to Login to [GETOK](https://getok.nrs.gov.bc.ca/app)
     a. Click the _Register New App_ button to send the GETOK an email with your application acronym (short name) and your IDIR account name.  
     b. The GETOK support team will receive your request and confirm that approval to use the NRS Common Services. 
       * The email you receive will be sent using this [Outlook email template](assets/register-reply-email-template.oft).

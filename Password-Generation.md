@@ -31,6 +31,6 @@ Any password-generation policy could be swapped out and be used with this encryp
 ## Calls to API
 The GETOK front-end is the only consumer of the GETOK API at this time. The public key used to encrypt the password is passed from the client owning the private key (the GETOK front-end in this case) in the same call the application configuration values are POSTed.
 
-See the [API docs](https://getok-master-k8vopl-prod.pathfinder.gov.bc.ca/api/v1/docs#operation/appConfigFormPost) for details.
+See the [API docs](https://getok.nrs.gov.bc.ca/app/api/v1/docs#operation/appConfigFormPost) for details.
 
 If another client (API, pipeline process, etc) were to be given access to the GETOK API and required to be able to create service clients, it would just have to implement it's own key pair generation and pass the public key in it's call as well.
