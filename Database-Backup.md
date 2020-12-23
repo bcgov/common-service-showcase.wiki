@@ -179,7 +179,7 @@ Using the schedule `"0 1 * * *"`, the cronjob will run with a new pod at 1 AM da
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
 
-oc create -n $NAMESPACE job --from=cronjob/backup-postgres backup-postgres-manual-run
+oc create -n $NAMESPACE job --from=cronjob/backup-postgres "backup-postgres-manual-$(date +%s)"
 ```
 
 If the backup runs successfully, it will show as 'Completed', and you can inspect the logs.
@@ -189,7 +189,8 @@ Make sure to clean up your temporary pod when you are done with the following:
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
 
-oc delete -n $NAMESPACE job backup-postgres-manual-run
+# Note: When there are no jobs to delete, you will get an error for oc delete.
+oc get job -n $NAMESPACE -o name | grep -F -e '-manual-' | xargs oc delete -n $NAMESPACE
 ```
 
 ## Recovery
