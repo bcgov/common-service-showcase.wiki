@@ -18,17 +18,17 @@ This realm is used to control authentication and authorization for applications 
 
 | name  | domain                                |
 |-------|---------------------------------------|
-| Dev   | https://dev.oidc.gov.bc.ca  |
-| Test  | https://test.oidc.gov.bc.ca |
-| Prod  | https://oidc.gov.bc.ca      |
+| Dev   | <https://dev.oidc.gov.bc.ca>  |
+| Test  | <https://test.oidc.gov.bc.ca> |
+| Prod  | <https://oidc.gov.bc.ca>      |
 
 ## Keycloak Realms
 
 | name     | display name                | acronym  | Console URL (prod)                                                             |
 |----------|-----------------------------|----------|--------------------------------------------------------------------------------|
-| jbd6rnxw | Yes Authorize My Service    | YAMS     | https://sso.pathfinder.gov.bc.ca/auth/admin/jbd6rnxw/console |
-| 98r0z7rz | nr-showcase                 | SHOWCASE | https://sso.pathfinder.gov.bc.ca/auth/admin/98r0z7rz/console |
-| vehizw2t | Natural Resources Get Token | GETOK    | https://sso.pathfinder.gov.bc.ca/auth/admin/vehizw2t/console |
+| jbd6rnxw | Yes Authorize My Service    | YAMS     | <https://oidc.gov.bc.ca/auth/admin/jbd6rnxw/console> |
+| 98r0z7rz | nr-showcase                 | SHOWCASE | <https://oidc.gov.bc.ca/auth/admin/98r0z7rz/console> |
+| vehizw2t | Natural Resources Get Token | GETOK    | <https://oidc.gov.bc.ca/auth/admin/vehizw2t/console> |
 
 ## Applications
 
