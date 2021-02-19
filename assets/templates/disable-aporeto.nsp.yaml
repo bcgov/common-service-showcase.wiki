@@ -1,0 +1,22 @@
+---
+apiVersion: v1
+kind: Template
+labels:
+  template: disable-aporeto-template
+objects:
+  - apiVersion: security.devops.gov.bc.ca/v1alpha1
+    kind: NetworkSecurityPolicy
+    metadata:
+      name: disable-aporeto
+    spec:
+      description: Allow all pods to communicate anywhere
+      source:
+        - - "$namespace=${NAMESPACE}"
+      destination:
+        - - "$namespace=*"
+        - - ext:network=any
+        - - int:network=internal-cluster-api-endpoint
+parameters:
+  - name: NAMESPACE
+    description: OpenShift namespace containing our image to deploy (ex. idcqvl-dev)
+    required: true
