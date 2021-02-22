@@ -23,6 +23,7 @@ objects:
         matchLabels:
           cluster-name: "${INSTANCE}"
           statefulset: "${NAME}-${INSTANCE}"
+          role: replica
 parameters:
   - name: NAME
     description: The name of the application for labelling all artifacts.
