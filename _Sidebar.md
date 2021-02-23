@@ -40,6 +40,7 @@
 - [Object Storage](Object-Storage)
 - [Observability](Observability)
   - [Logging to a Sidecar](Logging-to-a-Sidecar)
+  - [Aggregate logs with Fluentd](Aggregate-logs-with-Fluentd)
   - [Checking Logs](Checking-Logs)
 - [Password Generation](Password-Generation)
 - [Product Roadmap](Product-Roadmap)
