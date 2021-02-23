@@ -45,7 +45,7 @@ export APP_NAME=<app name>                                        # eg: cdogs
 export REPO_NAME=<your repo name>                                 # URI of the github repo. eg: common-document-generation-service
 export JOB_NAME=<job name>                                        # eg: master
 export NAMESPACE=<namespce>                                       # eg: idcqvl-dev
-export LOGGING_HOST_NAME=<hostname for fluentd service>           # eg: fluentd-dev.pathfinder.gov.bc.ca
+export LOGGING_HOST_NAME=<hostname for fluentd service>           # eg: fluentd-csst.apps.silver.devops.gov.bc.ca
 ```
 
 ```bash
@@ -68,7 +68,7 @@ export APP_NAME=<app name>                                        # eg: cdogs
 export REPO_NAME=<your repo name>                                 # URI of the github repo. eg: common-document-generation-service
 export JOB_NAME=<job name>                                        # eg: master
 export NAMESPACE=<namespce>                                       # eg: idcqvl-dev
-export HOST_ROUTE=<route given to the CDOGS node application>     # eg: cdogs-dev.pathfinder.gov.bc.ca
+export HOST_ROUTE=<route given to the CDOGS node application>     # eg: cdogs-dev.apps.silver.devops.gov.bc.ca
 ```
 
 
