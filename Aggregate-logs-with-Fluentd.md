@@ -22,7 +22,7 @@ oc process -n $NAMESPACE -f fluentd.bc.yaml -p INSTANCE=$INSTANCE -o yaml | oc a
 oc start-build -n $NAMESPACE $APP_NAME-$INSTANCE
 ```
 
-## Fleuntd Config Map
+## Fluentd Config Map
 
 This configuration of the Fluentd container receives logs from a fluent-bit sidecar that runs on someof our other applications, and outputs error notifications to the Showcase Team's Discord channel.
 
