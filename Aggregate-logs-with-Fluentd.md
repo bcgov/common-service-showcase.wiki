@@ -11,6 +11,7 @@ OpenShift Templates:
 ## Build the Fluentd image
 
 ``` bash
+# set some environment variables in your CLI session
 export APP_NAME=fluentd
 export INSTANCE=master
 export NAMESPACE=example123-dev
@@ -38,7 +39,7 @@ oc create -n $NAMESPACE configmap $APP_NAME-$INSTANCE-config --from-file=fluent.
 Create the deployment in OpenShift by referencing the Deployment Config template in a local file
 
 ``` bash
-# set an environemnt variable in your CLI session for the http route to the Fluentd service
+# set an environment variable in your CLI session for the http route to the Fluentd service
 export HOST_ROUTE=fluentd-csst.apps.silver.devops.gov.bc.ca
 
 oc process -n $NAMESPACE -f fluentd.dc.yaml -p INSTANCE=$INSTANCE -p NAMESPACE=$NAMESPACE -p APP_NAME=$APP_NAME -p HOST_ROUTE=$HOST_ROUTE -o yaml | oc apply -n $NAMESPACE -f -
