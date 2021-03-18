@@ -124,7 +124,7 @@ export GIT_REF=2.3.1
 export PVC=backup-$NAMESPACE
 export DBNAME=YOURAPPDBNAME
 
-oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/$GIT_REF/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 1 * * *" -p DAILY_BACKUPS=14 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/$GIT_REF/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 8 * * *" -p DAILY_BACKUPS=14 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 14 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
@@ -157,7 +157,13 @@ If you want to change the cronjob's schedule, you could run the following:
 ``` sh
 export NAMESPACE=YOURNAMESPACE
 
-oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"schedule":"0 1 * * *"}}'
+oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"schedule":"0 8 * * *"}}'
+```
+
+If you wanted to change backup cronjobs across all of the namespaces you manage, you could run the following:
+
+``` sh
+oc projects -q | xargs -t -n1 oc patch cronjob backup-postgres -p '{"spec":{"schedule":"0 8 * * *"}}' -n
 ```
 
 #### Deleting the CronJob
@@ -174,7 +180,7 @@ oc delete -n $NAMESPACE cronjob backup-postgres
 
 #### Manual Run
 
-Using the schedule `"0 1 * * *"`, the cronjob will run with a new pod at 1 AM daily. However, manual runs can also be done if you're looking to get an immediate snapshot of the state of the database (potentially for auditing or restore/migration operations). You can manually run the cronjob controller with the following:
+Using the schedule `"0 8 * * *"`, the cronjob will run with a new pod at 1 AM daily. However, manual runs can also be done if you're looking to get an immediate snapshot of the state of the database (potentially for auditing or restore/migration operations). You can manually run the cronjob controller with the following:
 
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
