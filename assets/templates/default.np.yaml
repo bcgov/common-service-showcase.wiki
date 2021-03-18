@@ -4,16 +4,17 @@ kind: Template
 labels:
   template: networkpolicy-template
 objects:
-  - apiVersion: networking.k8s.io/v1
-    kind: NetworkPolicy
-    metadata:
-      name: deny-by-default
-    spec:
-      # The default posture for a security first namespace is to
-      # deny all traffic. If not added this rule will be added
-      # by Platform Services during environment cut-over.
-      ingress: []
-      podSelector: {}
+  # No longer needed - applied by platform services
+  # - apiVersion: networking.k8s.io/v1
+  #   kind: NetworkPolicy
+  #   metadata:
+  #     name: deny-by-default
+  #   spec:
+  #     # The default posture for a security first namespace is to
+  #     # deny all traffic. If not added this rule will be added
+  #     # by Platform Services during environment cut-over.
+  #     ingress: []
+  #     podSelector: {}
   - apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
