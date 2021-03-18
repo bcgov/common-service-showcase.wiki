@@ -1,0 +1,15 @@
+# Redis Troubleshooting
+
+Redis is a performant in-memory data store. While it is relatively easy to use in standalone mode, cluster mode introduces a handful of challenges that one must keep a close eye on during normal operations. As with anything else, High Availability is a complex topic, and there are many ways that a cluster can degrade or fail, eventually leading to an outage. This article will outline general tips and suggestions for common Redis maintenance related tasks, as well as considerations and steps on how to recover from more serious issues. For more background information on Redis deployments and examples, check out the following gist [here](https://gist.github.com/jujaga/7048148a7c960d6a910ff29f33565407).
+
+## Useful Maintenance Commands
+
+Most of the time, you will be interacting with Redis directly through their CLI application `redis-cli`. If your Redis instance requires authentication, you will need to add in `-a YOURPWHERE` as an argument. However, our templates have the environment variable `REDISCLI_AUTH` defined, which allows you to skip needing to pass in a password explicitly via command line arguments. If you are in standalone mode, that command alone will be sufficient to drop into interactive terminal. However, if you are in cluster mode, you must add in the `-c` argument to tell redis-cli that you want to automatically forward commands within the cluster.
+
+You can also run one-liner redis commands in-line with the following format:
+
+```sh
+redis-cli -c <REDIS COMMAND HERE>
+```
+
+The CLI will interpret your command, and then execute the command as a one-off execution, returning the results to stdout. If you do not need interactive mode, this is the recommended way to interact with and manipulate your Redis instance.

@@ -23,6 +23,7 @@
   - [Database Backup](Database-Backup)
   - [High Availability](High-Availability)
   - [Patroni Troubleshooting](Patroni-Troubleshooting)
+  - [Redis Troubleshooting](Redis-Troubleshooting)
 - [Developer Relations](Developer-Relations)
 - [Document Generation](Document-Generation)
 - [Forms Services and Components](Forms)
