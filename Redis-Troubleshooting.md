@@ -31,3 +31,5 @@ There are plenty more commands that may be used depending on how you leverage yo
 These commands are more targeted towards the maintenance of a Redis instance:
 
 - [`TBD`]
+
+Check the following [cheat sheet](https://lzone.de/cheat-sheet/Redis) targetted more for sysadmin tasks.
