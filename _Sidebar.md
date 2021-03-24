@@ -10,6 +10,7 @@
   - [OAuth2 WebADE Developer Guide](OAuth2-WebADE-Developer-Guide)
   - [Testing with IDIRs](Test-IDIRs)
   - [WebADE Access](WebADE-Access)
+  - [GETOK User Access](Getok-User-Access)
 - [Coding Style Guide](Coding-Style-Guide)
 - [Common Services](Common-Services)
   - [Onboarding Process](Onboarding-Process)
