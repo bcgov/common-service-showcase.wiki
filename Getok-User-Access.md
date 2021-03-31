@@ -1,11 +1,12 @@
 
 
-## Registering new Clients in GETOK
+## Registering new Service Clients in GETOK
 
 The GETOK app allows teams to request a service client in (dev, test and prod) YAMS realm (jbd6rnxw).
-A request to set up a new Service Client is recieved in the Common Services Showcase team shared email inbox.
+A request to set up a new Service Client is received in the Common Services Showcase team shared email inbox.
 
 - add or find requested `<acronym>_SERVICE_CLIENT` listed in 'Clients' in YAMS realm (jbd6rnxw)
+(more instructions coming soon)
 
 ## Giving Users Access to Manage their service Client using GETOK
 
