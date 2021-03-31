@@ -10,7 +10,7 @@ A request to set up a new Service Client is received in the Common Services Show
 
 ## Giving Users Access to Manage their service Client using GETOK
 
-Users need to be given 'admin' acess to manage their app's client credentials using GETOK.
+Users need to be given 'admin' access to manage their app's client credentials using GETOK.
 The GETOK Keycloak realm is: vehizw2t
 We use the 'Prod' instance (https://oidc.gov.bc.ca/auth/admin/vehizw2t/console/#/realms/vehizw2t)
 
