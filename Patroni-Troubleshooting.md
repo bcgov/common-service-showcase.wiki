@@ -100,25 +100,34 @@ The following are the general steps we performed in order to resolve the inciden
     - *Since none of the cluster members are functional, and we want to prevent patroni from automatically selecting a leader, we need to pause it.*
 2. Modify the StatefulSet replica count to 0, and remove the liveness/readiness probes from the StatefulSet.
     - *We need to temporarily remove the health checks to prevent the pods from crash looping. The entire cluster must be shut down first to ensure the health check definitions disappear.*
-3. Modify the StatefulSet replica count to 2.
-    - *We want patroni-master-1 pod back up, and a replica count of 2 will achieve this.*
+3. Modify the StatefulSet replica count to 3.
+    - *We want all patroni pods to be up, and a replica count of 3 will achieve this.*
     - At this time, we can expect no Postgres DB instances should be running because Patroni is paused.
     - In the event this is not the case, you can manually run `pg_ctl -D /home/postgres/pgdata/pgroot/data stop` to kill the database instance(s).
-4. Restart the Postgres DB manually on patroni-master-1 with `patronictl restart master patroni-master-1`
+4. Identify which of the patroni instances was the most recent master.
+    - *This step will take a bit of guesswork, but we need to know which was the right master in order to recover correctly without losing data*
+    - One way to determine this is to manually start up Postgres out of band with `pg_ctl -D /home/postgres/pgdata/pgroot/data start`.
+    - If the node is able to start up without showing any errors, it is possible that node was formerly the master node. If it crashes or exhibits any other errors, it's likely that node is a corrupted replica.
+    - If there are still Kibana logs, you could search in there to try and determine which was the master before the cluster failed as an alternative.
+5. Restart the Postgres DB manually on patroni-master-1 with `patronictl restart master patroni-master-1`
     - *We want to make sure ONLY patroni-master-1 database is running.*
-5. Force Patroni to failover to patroni-master-1 if it is not already flagged as the leader.
+    - While the `pg_ctl` command can spin up the database, we need Patroni to be the one spinning it up so that it can be managed correctly.
+    - Make sure that if you did spin up Postgres manually, you tell it to stop before running the `patronictl restart` command.
+6. Force Patroni to failover to patroni-master-1 if it is not already flagged as the leader.
     - *This is where we tell the cluster to make patroni-master-1 to be the master manully*
     - At this point, you will likely want to verify the data integrity of patroni-master-1 before proceeding. One of the ways you can do this is with `oc port-forward` and using a local machine DB tool of your choosing to inspect.
-6. Restore Patroni cluster management with `patroni resume`.
+7. Restore Patroni cluster management with `patroni resume`.
     - *With patroni-master-1 as the elected leader, we can let Patroni manage things again*
-7. Hard reset the defective patroni-master-0 with `patronictl reinit patroni-master-0`.
+    - After running this command, some of the other cluster nodes will hopefully realign with the elected leader. Use `patronictl list` frequently to keep tabs on the situation.
+8. Hard reset the defective patroni-master-0 with `patronictl reinit master patroni-master-0`.
     - *We can now safely tell the defective node to reset to the timeline that patroni-master-1 is on and rebuild*
-8. Modify the StatefulSet replica count to 3 to bring up patroni-master-2, and verify all 3 pods are on the same timeline.
-    - *Since patroni-master-2 is just out of date, it should catch back up to patroni-master-1 automatically after it reboots.*
     - Run `patronictl list` to check the status of the cluster. You want to ensure that all nodes are online and on the same timeline.
-9. Modify the StatefulSet replica count to 0, and restore the liveness/readiness probes in the StatefulSet.
+9. Force a failover to patroni-master-0 with `patronictl failover master patroni-master-0`.
+    - *As our StatefulSet spins up in OrderedReady configuration, node 0 will always be the first one to come up.*
+    - By setting the master to node 0, we can ensure that when we shut down Patroni and reboot it later, it will be the rightful master instance.
+10. Modify the StatefulSet replica count to 0, and restore the liveness/readiness probes in the StatefulSet.
     - *In order to restore the health checks, we need to shut down the entire cluster again*
-10. Modify the StatefulSet replica count to 3, and verify cluster health.
+11. Modify the StatefulSet replica count to 3, and verify cluster health.
     - *Once the health check definitions are back, restart the cluster in full and verify that it is working as intended*
     - By the end of this step, you should have a fully operational Patroni database again with hopefully no data loss during the outage.
 
