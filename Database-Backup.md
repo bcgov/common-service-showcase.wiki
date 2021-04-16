@@ -124,10 +124,10 @@ export GIT_REF=2.3.1
 export PVC=backup-$NAMESPACE
 export DBNAME=YOURAPPDBNAME
 
-oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/$GIT_REF/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 8 * * *" -p DAILY_BACKUPS=14 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/$GIT_REF/openshift/templates/backup/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_NAMESPACE=$NAMESPACE -p TAG_NAME=latest -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master-secret -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 8 * * *" -p DAILY_BACKUPS=7 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
-Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 14 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
+Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 7 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
 
 ![Rolling Retention Diagram](images/nfs/retention-diagram.jpg)  
 **Figure 3 - Rolling Retention Schedule Diagram**
