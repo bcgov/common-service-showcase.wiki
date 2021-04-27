@@ -18,27 +18,28 @@ This realm is used to control authentication and authorization for applications 
 
 | name  | domain                                |
 |-------|---------------------------------------|
-| Dev   | <https://dev.oidc.gov.bc.ca>  |
-| Test  | <https://test.oidc.gov.bc.ca> |
-| Prod  | <https://oidc.gov.bc.ca>      |
+| Dev   | <https://dev.oidc.gov.bc.ca>          |
+| Test  | <https://test.oidc.gov.bc.ca>         |
+| Prod  | <https://oidc.gov.bc.ca>              |
 
-## Keycloak Realms
+## Keycloak Realm Usage
 
 | name     | display name                | acronym  | Console URL (prod)                                                             |
 |----------|-----------------------------|----------|--------------------------------------------------------------------------------|
 | jbd6rnxw | Yes Authorize My Service    | YAMS     | <https://oidc.gov.bc.ca/auth/admin/jbd6rnxw/console> |
 | 98r0z7rz | nr-showcase                 | SHOWCASE | <https://oidc.gov.bc.ca/auth/admin/98r0z7rz/console> |
 | vehizw2t | Natural Resources Get Token | GETOK    | <https://oidc.gov.bc.ca/auth/admin/vehizw2t/console> |
+| cp1qly2d | Common Services             | CS       | <https://oidc.gov.bc.ca/auth/admin/cp1qly2d/console> |
 
 ## Applications
 
-| application | full name                          |
-|-------------|------------------------------------|
-| GETOK       | [NR Get Token](https://github.com/bcgov/nr-get-token)                       |
-| MSSC        | [Messaging Service Showcase](https://github.com/bcgov/nr-messaging-service-showcase)         |
-| DGRSC       | [Document Generation Showcase](https://github.com/bcgov/document-generation-showcase)       |
-| CHES        | [Common Hosted Email Service](https://github.com/bcgov/common-hosted-email-service)        |
-| CDOGS       | [Common Document Generation Service](https://github.com/bcgov/common-document-generation-service) |
+| application | full name                                                                                             |
+|-------------|-------------------------------------------------------------------------------------------------------|
+| GETOK       | [NR Get Token](https://github.com/bcgov/nr-get-token)                                                 |
+| DGRSC       | [Document Generation Showcase](https://github.com/bcgov/document-generation-showcase)                 |
+| CHES        | [Common Hosted Email Service](https://github.com/bcgov/common-hosted-email-service)                   |
+| CHESS       | [Common Hosted Email Service Showcase](https://github.com/bcgov/common-hosted-email-service-showcase) |
+| CDOGS       | [Common Document Generation Service](https://github.com/bcgov/common-document-generation-service)     |
 
 ## Client / Realm set-up
 
@@ -49,10 +50,10 @@ This documentation is a work in progress.
 
 ![Keycloak realm communications](images/authentication/realm_comms_2.jpg)  
 
-| application | request         | from                | to                  | keycloak client      | Realm        | role                                                |
+| application | request                       | from                | to                  | keycloak client      | Realm        | role                                                |
 |-------------|-------------------------------|---------------------|---------------------|----------------------|--------------|-----------------------------------------------------|
-| MSSC        | user actions                  | MSSC (frontend)     | MSSC (backend)      | mssc                 | Showcase     |                                                     |
-| MSSC        | CHES API request              | MSSC (backend)      | CHES API            | MSSC_SERVICE_CLIENT  | YAMS         |                                                     |
+| CHESS       | user actions                  | CHESS (frontend)    | CHESS (backend)     | chess                | Showcase     |                                                     |
+| CHESS       | CHES API request              | CHESS (backend)     | CHES API            | CHESS_SERVICE_CLIENT | YAMS         |                                                     |
 | CHES        | authenticate CHES API         | CHES                | CHES                | CHES                 | YAMS         | EMAILER                                             |
 |             |                               |                     |                     |                      |              |                                                     |
 | DGRSC       | user actions                  | DGRSC (frontend)    | DGRSC (frontend)    | dgrsc_frontend       | Showcase     | user                                                |
@@ -63,4 +64,4 @@ This documentation is a work in progress.
 | GETOK       | GETOK API request             | GETOK (frontend)    | GETOK API (backend) | getok                | GETOK        |                                                     |
 | GETOK       | manage service clients        | GETOK API (backend) | Keycloak API        | KEYCLOAK_REALM_ADMIN | YAMS         |                                                     |
 | GETOK       | authenticate GETOK API        | GETOK               | GETOK API (backend) | GETOK_SERVICE_CLIENT | YAMS         |                                                     |
-| GETOK       | manage WebADE service clients | GETOK (frontend)    | WebADE REST API     | GETOK_SERVICE        | n/a (WebADE) | APPLICATION_ADMINISTRATOR (WEBADE_RESR profileRole)
+| GETOK       | manage WebADE service clients | GETOK (frontend)    | WebADE REST API     | GETOK_SERVICE        | n/a (WebADE) | APPLICATION_ADMINISTRATOR (WEBADE_RESR profileRole) |

@@ -18,9 +18,12 @@ OpenID Connect, or OIDC, is an authentication layer on top of the OAuth2 authori
 
 A good strategy for handling authentication is using a combination of OpenID Connect and JWTs as a method of requesting an access token as well as allowing for stateless client authorization to protected API resources ([RFC 7523](https://tools.ietf.org/html/rfc7523)). As such, using an OIDC flow to acquire a JWT access token, and then using the JWT access token for authorized resources is a solid strategy for handling both authentication and authorization. Likewise, using a refresh token to refresh expired JWT access tokens also allows for seamless session refreshing and improves security by minimizing the window of time a JWT access token is valid. The following apps currently use this flow:
 
+* [CHEFS](https://github.com/bcgov/common-hosted-form-service)
+* [CHESS](https://github.com/bcgov/common-hosted-email-service-showcase)
+* [COMFORT](https://github.com/bcgov/common-forms-toolkit)
 * [GETOK](https://github.com/bcgov/nr-get-token)
-* [MSSC](https://github.com/bcgov/nr-messaging-service-showcase)
 * [DGRSC](https://github.com/bcgov/document-generation-showcase)
+* [SCAFFOLD](https://github.com/bcgov/vue-scaffold)
 
 ### Login
 

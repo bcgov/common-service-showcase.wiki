@@ -1,14 +1,17 @@
 # Passed Milestones
 
 ## v0.0.9-beta - Dashboard for Hosting Expenses Reduction project
-> There is a hosted instance of Metabase running that is serving up Dashboards which are being made viewable  within a secure Dashboard Viewer app that is secured by keycloak using IDIR login. Also included in this work is an instruction guide for setting up an running an instance of metabase "BI Analytics Tool Setup"      
-JIRA Release Dashboard: [v0.0.9-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14067#release-report-tab-body)   
 
-## v0.0.8-beta - Email message queueing, delay send, cancel pending, outage recovery and persistance  
+> There is a hosted instance of Metabase running that is serving up Dashboards which are being made viewable  within a secure Dashboard Viewer app that is secured by keycloak using IDIR login. Also included in this work is an instruction guide for setting up an running an instance of metabase "BI Analytics Tool Setup"  
+JIRA Release Dashboard: [v0.0.9-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14067#release-report-tab-body)
+
+## v0.0.8-beta - Email message queueing, delay send, cancel pending, outage recovery and persistance
+
 > This release of CHES implements a robust, persistent, logged, and reliable message queue to ensure email submission integrity.  
-JIRA Release Dashboard: [v0.0.8-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13929#release-report-tab-body)   
+JIRA Release Dashboard: [v0.0.8-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13929#release-report-tab-body)
 
 ## v0.0.7-beta - Common Hosted Email Service (CHES)
+
 > This is an API that replaces the CMSG-Messaging-API acting as "Common Messaging v2".  
 JIRA Release Dashboard: [v0.0.7-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13829#release-report-tab-body)  
 
@@ -20,14 +23,14 @@ JIRA Release Dashboard: [v0.0.7-beta Release Report](https://apps.nrs.gov.bc.ca/
   - submit their IRS URL, RFC URL, Approvers
 - IIT approves the request for Administrator role
 - User with Administrator role can grant a Developer Role
-- Developer role and Application Administrator role can 
+- Developer role and Application Administrator role can
   - validate and submit JSON for creating or updating webade configuration using the GETOK_SERVICE client
 
 ## v0.0.5-beta - GETOK - API BETA
 
 - setup a database (using postgresql and [Sequelizejs](http://docs.sequelizejs.com/manual/) for the ORM)  
 - track events  
-     - who, what, when, change comments  
+  - who, what, when, change comments  
 - store configuration changes  
 - show the changes that will be made  
 - Track state (Draft, Requested, Deployed Int, Deployed to Test, Deployed to Prod)  
@@ -71,4 +74,3 @@ JIRA Release Dashboard: [v0.0.7-beta Release Report](https://apps.nrs.gov.bc.ca/
   - d3.js (data visualization library)
   - Data Visualization of WebADE Configuration
 - Submit JSON for \<app\> with the GETOK_SERVICE password
-
