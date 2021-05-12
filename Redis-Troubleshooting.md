@@ -69,7 +69,7 @@ No authentication required (or you have env variable `REDISCLI_AUTH` defined on 
 export NAMESPACE=<YOURNAMESPACE>
 export INSTANCE=<YOURCLUSTERNAME>
 
-oc get pods -n $NAMESPACE -l statefulset=redis-$INSTANCE -o jsonpath='{range.items[*]}{.status.podIP} 6379 ' | xargs -n2 oc exec -n $NAMESPACE -it redis-$INSTANCE-0 -- redis-cli -c CLUSTER MEET
+oc get pods -n $NAMESPACE -l statefulset=redis-$INSTANCE -o jsonpath='{range.items[*]}{.status.podIP} 6379 {end}' | xargs -n2 oc exec -n $NAMESPACE -it redis-$INSTANCE-0 -- redis-cli -c CLUSTER MEET
 ```
 
 Explicit authentication alternative:
@@ -79,7 +79,7 @@ export NAMESPACE=<YOURNAMESPACE>
 export INSTANCE=<YOURCLUSTERNAME>
 export AUTH=$(oc get secret -n $NAMESPACE redis-$INSTANCE-secret -o jsonpath='{.data.password}' | base64 -d)
 
-oc get pods -n $NAMESPACE -l statefulset=redis-$INSTANCE -o jsonpath='{range.items[*]}{.status.podIP} 6379 ' | xargs -n2 oc exec -n $NAMESPACE -it redis-$INSTANCE-0 -- redis-cli -a $AUTH -c CLUSTER MEET
+oc get pods -n $NAMESPACE -l statefulset=redis-$INSTANCE -o jsonpath='{range.items[*]}{.status.podIP} 6379 {end}' | xargs -n2 oc exec -n $NAMESPACE -it redis-$INSTANCE-0 -- redis-cli -a $AUTH -c CLUSTER MEET
 ```
 
 We have found in practice that the above xargs command resolves many strange concurrency behaviors in applications, and is capable of restoring a Redis cluster from total failure (when none of the nodes can reach each other). Whenever there is strange Redis Cluster behavior, the above xargs command should be tried first as it will likely resolve any operational issues you may be facing.
