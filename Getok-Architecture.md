@@ -4,6 +4,13 @@ In order to allow users to access certain government API endpoints, it acquires 
 
 Since we are aiming to improve the process of acquiring WebADE credentials, we need some way of presenting users with a "wizard" or flow to get them where they need to go to submit a request.
 
+## Architecture
+
+The following diagram represents the current GETOK infrastructure as of May 27, 2021.
+
+![GETOK ER Diagram](images/getok-architecture.png)  
+**Figure 1 - GETOK Architecture Diagram**  
+
 ## Considerations
 
 * Some degree of statefulness/persistence for remembering a user's request state
