@@ -50,6 +50,7 @@
 - [PVC Migration](PVC-Migration)
 - [Resource Allocation Tuning](Resource-Allocation-Tuning)
 - [Service Stability](Service-Stability)
+- [Sysdig](Sysdig)
 - [Operations Manual](Operations-Manual)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
