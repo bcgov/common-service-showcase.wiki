@@ -1,5 +1,3 @@
-# Passed Milestones
-
 ### v1.2.0 - Showcase application for storage, cataloguing and retrieval of attachments, documents, maps, photos and brief videos
 
 ### v1.1.0 - Common Document Generation Service (CDOGS) and a Document Generation Showcase app (DGRSC)
