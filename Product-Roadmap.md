@@ -1,49 +1,27 @@
-# Showcase Team Roadmap
+See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/display/SHOWCASE/Common+Service+Showcase+Team)
 
-see also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/display/SHOWCASE/Common+Service+Showcase+Team)
+## Passed Milestones
 
-## [Passed Milestones](Passed-Milestones)
-
-For a description of previously completed work by the Common Service Showcase Team see the [Passed Milestones](Passed-Milestones) page.
-
-## Work in Progress
-
-### v1.2.0 - Showcase application for storage, cataloguing and retrieval of attachments, documents, maps, photos and brief videos
-
-### v1.1.0 - Common Document Generation Service (CDOGS) and a Document Generation Showcase app (DGRSC)
-
-> Documentation Generation API and Showcase Application can merge data into a template and configure file output metadata.  
-JIRA Release Dashboard: [v1.1.0 Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14198#release-report-tab-body)
-
-### v1.0.0 - CHES has High Availability and Disaster Recovery
-
-> This release initiates the continuous improvement efforts for the Common Hosted Email Service.  
-JIRA Release Dashboard: [v1.0.0 Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/14132#release-report-tab-body)
-
-### v0.1.0-beta - GETOK Workflow for delegation and authorization approvals
-
-> This release of GETOK will bring an automated workflow for requesting and approving access to APIs. This will give IITD the ability to monitor and manage who has access.  
-JIRA Release Dashboard: [v0.1.0-beta Release Report](https://apps.nrs.gov.bc.ca/int/jira/projects/SHOWCASE/versions/13830#release-report-tab-body)
+[Passed Milestones](Passed-Milestones)<br>Descriptions of previously completed work by the Common Service Showcase Team
 
 ## Future Work
 
-### Backlog Items
-
-See [Product Backlog](https://apps.nrs.gov.bc.ca/int/jira/secure/RapidBoard.jspa?rapidView=2025&projectKey=SHOWCASE&view=planning.nodetail&versions=visible&epics=visible)
+[Product Backlog](https://apps.nrs.gov.bc.ca/int/jira/secure/RapidBoard.jspa?rapidView=2025&projectKey=SHOWCASE&view=planning.nodetail&versions=visible&epics=visible)<br>Prioritized list of work 
 
 ## Applications in Scope
+[Product Catalogue](https://bcgov.github.io/common-service-showcase/)<br>Documentation and onboarding information about our common services.
 
 |Acronym|Name|Type|Vision|Status|
 |---|---|---|---|---|
-|[GETOK](https://github.com/bcgov/nr-get-token/)|Get Token|Standard Application|Enable Self Service Access to Common Services for Developers|MVP released to Prod|  
-|[CHESS](https://github.com/bcgov/common-hosted-email-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|MVP released to Prod|  
-|[CHES](https://github.com/bcgov/common-hosted-email-service/)|Common Hosted Email Service|Common Hosted Service|An API for sending email and doing email merge|Beta Released to Prod|  
+|[GETOK](https://github.com/bcgov/nr-get-token/)|Get Token|Standard Application|Enable Self Service Access to Common Services for Developers|MVP released|  
+|[CHESS](https://github.com/bcgov/common-hosted-email-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|MVP|  
+|[CHES](https://github.com/bcgov/common-hosted-email-service/)|Common Hosted Email Service|Common Hosted Service|An API for sending email and doing email merge|Released|  
 |[DOMO-MV](https://github.com/bcgov/nr-document-management-showcase/)|Metabase Dashboard Viewer|Showcase Application|To display capabilities and provide documentation for implementing|Alpha Prototype|  
 |[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Shared Documentation|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Documentation Tested and Ready for use|  
 |[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Current-state implementation process documented|  
-|[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|In Development|  
-|[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|In Development, to be the modernized version of DGEN-API|  
-
+|[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Released|  
+|[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|MVP Released|  
+|[CHEFS](https://github.com/bcgov/common-hosted-form-service/)|Common Hosted Form Service |Common Hosted Service|A DIY form builder application|MVP Released|
 ### Roadmap Opportunities
 
 The follow list has not been expanded upon further than simply identifying them as opportunities where a common service team could add value.
