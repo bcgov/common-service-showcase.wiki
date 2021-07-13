@@ -21,17 +21,11 @@ Our OpenShift [deployment template](https://github.com/bcgov/common-document-gen
 
 ### Output logs from the Node application
 
-The first step is to make sure our application logs are available.
-We can write the CDOGS application logs (that already output to the `stdout` stream) to a file on the CDOGS container `/var/log/app.log`.
-This is done in our deployment configuration by starting the CDOGS node application with this command:
-
-```bash
-npm run start 2>&1 | tee /var/log/app.log
-```
+Our NodeJS apps out logs to a configurable file path (for example app/app.log). This is done using using a logger script. For example see our [CHEFS app logger](https://github.com/bcgov/common-hosted-form-service/blob/master/app/src/components/log.js)
 
 ### Configure our Sidecar
 
-In the same OpenShift template that deploys the CDOGS application, we can deploy a sidecar Fluent-bit container from a docker image.
+In the same OpenShift template that deploys the NodeJS application, we can deploy a sidecar Fluent-bit container from a docker image.
 Note: Each release of Fluent-bit also comes with a debug version (for example: fluent-bit:1.X-debug) that includes some other Linux tools such as busybox, bash, etc. and make testing the installation easier.
 
 Our Fluent-bit container will mount the directory `/var/log` from our node application and read the log file `app.log`
