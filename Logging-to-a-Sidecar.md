@@ -21,7 +21,7 @@ Our OpenShift [deployment template](https://github.com/bcgov/common-document-gen
 
 ### Output logs from the Node application
 
-Our NodeJS apps out logs to a configurable file path (for example app/app.log). This is done using using a logger script. For example see our [CHEFS app logger](https://github.com/bcgov/common-hosted-form-service/blob/master/app/src/components/log.js)
+Our NodeJS apps output logs to a configurable file path (for example app/app.log). This is done using using a logger script. For example see our [CHEFS app logger](https://github.com/bcgov/common-hosted-form-service/blob/master/app/src/components/log.js)
 
 ### Configure our Sidecar
 
@@ -82,8 +82,6 @@ oc process -n $NAMESPACE -f app.dc.yaml \
 
 We are using Fluent-bit's [HTTP output](https://docs.fluentbit.io/manual/pipeline/outputs/http) plugin to communicate with Fluentd.
 We have the option to enable security for this connection. See: [enable TLS on HTTP output](https://docs.fluentbit.io/manual/administration/security#example-enable-tls-on-http-output)
-
-Note: The [Forward](https://docs.fluentbit.io/manual/pipeline/outputs/forward) plugin may be a better choice for sending logs between Fluent-bit and Fluentd peers, but is currently not working accross separate namespaces in our Cluster.
 
 This configuration is currently disabled (commented out) in the deploymentConfig template
 
