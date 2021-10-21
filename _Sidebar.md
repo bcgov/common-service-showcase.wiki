@@ -18,6 +18,8 @@
   - [Onboarding Process](Onboarding-Process)
   - [Common Service Descriptions](Common-Service-Descriptions)
   - [Common Service Guidelines](Common-Service-Guidelines)
+  - [Product Roadmap](Product-Roadmap)
+    - [Passed Milestones](Passed-Milestones)
 - Data Persistence
   - [Database Backup](Database-Backup)
   - [Getok Database](Database)
@@ -47,8 +49,6 @@
     - [Checking Logs](Checking-Logs)
     - [Logging to a Sidecar](Logging-to-a-Sidecar)
   - [Sysdig](Sysdig)
-- [Product Roadmap](Product-Roadmap)
-  - [Passed Milestones](Passed-Milestones)
 - Operations
   - [Network Security Policy](Network-Security-Policy)
   - [PVC Migration](PVC-Migration)
