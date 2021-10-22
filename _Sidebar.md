@@ -56,6 +56,7 @@
   - [Service Stability](Service-Stability)
   - [URL and Route Management](URL-Route-Management)
 - Research
+  - [CHEFS Analytics Investigation (Redash)](Chefs-Analytics-Investigation-Redash)
   - [Common Service Survey Results](Common-Service-Survey-Results)
   - [Common Web Mapping](CWM-Overview)
   - [Message Queue Evaluation](Message-Queue-Evaluation)
