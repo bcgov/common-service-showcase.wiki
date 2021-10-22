@@ -1,5 +1,7 @@
 # Common Web Mapping Service
 
+The latest information about the Common Web Mapping Framework can be found [here](https://bcgov.github.io/bcwebmaps-options/web-mapping-frameworks/cwm.html). The content below is historical in nature and does not necessarily reflect current state.
+
 ## Summary
 
 The Common Web Mapping (CWM) Service is a small, client-side map viewer designed to be embedded within NRM transactional applications. The CWM Service provides access to a variety of data sources including up-to-the-minute spatial data from the NRM operational databases as well as point-in-time spatial data from the BC Geographic Warehouse (BCGW). The CWM Services supports real-time access to external spatial data sources using the Web Mapping Service (WMS) and Web Feature Service (WFS) standards-based protocols.

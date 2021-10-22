@@ -14,7 +14,6 @@ The following are a list of Common Services that the Common Service Showcase Tea
 |CHESS - Common Hosted Email Service Showcase|Keycloak Realm: NR-Showcase|[bcgov/common-hosted-email-service-showcase](https://github.com/bcgov/common-hosted-email-service-showcase)||Application [README.md](https://github.com/bcgov/common-hosted-email-service-showcase/blob/master/app/README.md)|
 |GETOK - NR Get Token|Keycloak Realm: GETOK |[bcgov/nr-get-token](https://github.com/bcgov/nr-get-token)||Application [README.md](https://github.com/bcgov/nr-get-token/blob/master/app/README.md)||
 |DGRSC - Document Generation Service ShowCase|Keycloak Realm: NR-Showcase|[bcgov/document-generation-showcase](https://github.com/bcgov/document-generation-showcase/)|for CDOGS ([link](https://dgrsc.pathfinder.gov.bc.ca/dgrsc/))||
-|CWM - Common Web Mapping||||[CWM Overview](CWM-Overview)|
 
 ## Shared Software Components
 
