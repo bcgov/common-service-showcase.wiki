@@ -127,7 +127,7 @@ With Redash hosted locally we are able to proof-of-concept the following require
 - Connecting to a production CHEFS form using the API Key access in CHEFS
 - Querying and displaying data derived from that JSON API response including the form submissions
 - Restricting queries to specific user groups
-- Making an public ally accessible dashboard
+- Making an publicly accessible dashboard
 - Automating some of this creation process through the Redash API
 
 If this were to be pursued we would want to investigate considerations in the sections below
