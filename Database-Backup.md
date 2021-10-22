@@ -8,8 +8,6 @@ Production level databases need some form of automated backup strategy in order 
 - [Setup](#setup)
 - [Backup](#backup)
   - [Storage Provision](#storage-provision)
-    - [OCP3 Backup Provisioning](#ocp3-backup-provisioning)
-    - [OCP4 Backup Provisioning](#ocp4-backup-provisioning)
   - [Backup Management](#backup-management)
     - [Network Security Policies](#network-security-policies)
     - [Build](#build)
@@ -36,31 +34,7 @@ The main goal is to be able to generate full database snapshot dumps at a regula
 
 ### Storage Provision
 
-Depending on which cluster environment you are working on (OCP3 Pathfinder or OCP4 Silver), provisioning backup storage will be different.
-
-#### OCP3 Backup Provisioning
-
-One of the ways we can achieve this is by leveraging off-site NFS Storage. In our case, we leverage the BC Gov NFS Storage provisioned service. For full details on how this is provisioned, visit the supporting repository [BCDevOps/provision-nfs-apb](https://github.com/BCDevOps/provision-nfs-apb). For caveats on using NFS storage, check [here](https://github.com/BCDevOps/backup-container#backup-storage-volume).
-
-For each namespace environment that requires NFS Storage, you will need to request a Provisioned Service which will create an NFS Space for us to leverage. This must be done out of band of the backup deployment job because NFS storage is provisioned asynchronously (it takes a few minutes for the request to complete).
-
-##### Requesting NFS Storage
-
-1. Log into the [OpenShift Console](https://console.pathfinder.gov.bc.ca:8443/console/catalog). Under Service Catalog, look for the `BC Gov NFS Storage` entry in the catalog. It should look like the following:
-
-![NFS Storage Tile](images/nfs/nfs-step-1.png)  
-**Figure 1 - The Provisioned Service tile for NFS Storage**
-
-This will open up a wizard. On the configuration step as seen below, you will want to select the namespace you want your NFS Storage to be mounted on, and the size of the PVC. At this time, we recommend setting the PVC storage size to 5GB.
-
-![NFS Storage Entry](images/nfs/nfs-step-2.png)  
-**Figure 2 - User Entry wizard for NFS Storage**
-
-Once this request has been submitted, it will take a few minutes before the storage is allocated and ready for use.
-
-#### OCP4 Backup Provisioning
-
-On OCP4, backup storage provisioning is much more streamlined. The storage class we will normally be using for backup is called `netapp-file-backup`. More background details can be found [here](https://developer.gov.bc.ca/OCP4-Backup-and-Restore).
+On OCP4, the storage class we will normally be using for backup is called `netapp-file-backup`. More background details can be found [here](https://developer.gov.bc.ca/OCP4-Backup-and-Restore).
 
 If your target namespace does not have a backup PVC yet, run the following [template](assets/templates/backup.pvc.yaml):
 
@@ -114,9 +88,9 @@ export NAMESPACE=YOURNAMESPACE
 oc get -n $NAMESPACE pvc
 ```
 
-On OCP3. you will be looking for a PVC with StorageClass of `nfs-backup` with a name following the pattern `bk-YOURNAMESPACE-SOMETHING`. On OCP4. you will be looking for a PVC with StorageClass of `netapp-file-backup` with a name following the pattern `backup-YOURNAMESPACE`.
+On OCP4. you will be looking for a PVC with StorageClass of `netapp-file-backup` with a name following the pattern `backup-YOURNAMESPACE`.
 
-Run the following, updating the export variables as necessary (OCP4 variant):
+Run the following, updating the export variables as necessary:
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
@@ -129,7 +103,7 @@ oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-c
 
 Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 7 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
 
-![Rolling Retention Diagram](images/nfs/retention-diagram.jpg)  
+![Rolling Retention Diagram](images/retention-diagram.jpg)
 **Figure 3 - Rolling Retention Schedule Diagram**
 
 With this schedule, we will be retaining at minimum the state of the database 90 days ago, and at most 119 days ago (4 months, or 120 days minus 1). We will also have more frequent resolution for recent database backups coming from the daily and weekly backups.

@@ -9,8 +9,8 @@ GETOK database is implemented with [[High Availability]] and has a [[Database Ba
 
 The following is an entity relational diagram of the getok database model.
 
-![GETOK ER Diagram](images/getok-erdiagram.png)  
-**Figure 1 - An ER Diagram of the GETOK Database**  
+![GETOK ER Diagram](images/getok-erdiagram.png)
+**Figure 1 - An ER Diagram of the GETOK Database**
 
 ## Database Access
 
@@ -33,15 +33,16 @@ An auditor must have a minimally working understanding of Openshift in order to 
 Assuming all prerequisites are satisfied, the auditor will want to perform the following steps in order to establish a connection to the DB.
 
 1. Login to Openshift via command line `oc login https://YOUROPENSHIFTCLUSTER.HERE --token=YOURTOKENHERE`. You can copy the login command by right clicking your username on the Openshift web control panel and selecting `Copy Login Command`.
-2. Ensure you are in the right project namespace after login by running `oc project <NAMESPACE>`. You can get a list of projects you have access to by running `oc projects`.  
-This list will be in the format:   
 
-|NAMESPACE - PROJECT NAME|  
-| --- |  
-| 12345-tools - Application Name (Tools) |  
-| 12345-dev - Application Name (Dev) |  
-| 12345-test - Application Name (Test) |  
-| 12345-prod - Application Name (Prod) |  
+2. Ensure you are in the right project namespace after login by running `oc project <NAMESPACE>`. You can get a list of projects you have access to by running `oc projects`.
+This list will be in the format:
+
+|NAMESPACE - PROJECT NAME|
+| --- |
+| 12345-tools - Application Name (Tools) |
+| 12345-dev - Application Name (Dev) |
+| 12345-test - Application Name (Test) |
+| 12345-prod - Application Name (Prod) |
 
 3. You will need to figure out which running pod you need to connect to. You can get a list of pods with `oc get pods -n NAMESPACE --selector cluster-name=master`. You should be able to see something like the following:
 
@@ -60,10 +61,10 @@ export NAMESPACE=<YOURNAMESPACE>
 oc -n $NAMESPACE port-forward $(oc -n $NAMESPACE get pods -o name --selector role=master,cluster-name=master) 15432:5432
 ```
 
-5. 
-     1. Once you have a successful port-forward, you may use your database application of choice to connect to the database at the forwarded port.   
-     1. If you have [Postgres installed](https://postgresapp.com/documentation/cli-tools.html), you can open a new terminal window and start psql and connect to the database "getok" using command line:  `psql -h localhost -p 15432 -d getok -U postgres`   
-     1. It will prompt you for a password which you will need to acquire from OpenShift Console --> Resources --> Secrets --> Patroni-Master-Secret (Use the project environment corresponding to the namespace you setup your portforwarding to)  Reveal and copy the super user password to paste back in your terminal window.  
+5.
+     1. Once you have a successful port-forward, you may use your database application of choice to connect to the database at the forwarded port.
+     1. If you have [Postgres installed](https://postgresapp.com/documentation/cli-tools.html), you can open a new terminal window and start psql and connect to the database "getok" using command line:  `psql -h localhost -p 15432 -d getok -U postgres`
+     1. It will prompt you for a password which you will need to acquire from OpenShift Console --> Resources --> Secrets --> Patroni-Master-Secret (Use the project environment corresponding to the namespace you setup your portforwarding to)  Reveal and copy the super user password to paste back in your terminal window.
 > At this point you are ready to begin using sql commands.
 
 ## Security Auditing Queries
@@ -96,4 +97,4 @@ on lh."lifecycleId" = l."lifecycleId"
 inner join acronym as a
 on l."acronymId" = a."acronymId"
 where lh."createdAt" between '2019-08-01' and '2019-08-20'
-```  
+```
