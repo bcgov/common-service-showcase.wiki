@@ -34,9 +34,8 @@
   - [Useful Commands](Useful-Commands)
 - [Forms Services and Components](Forms)
   - [Common Hosted Form Service](Forms#common-hosted-forms-service---chefs)
-  - [Common Forms Toolkit](https://github.com/bcgov/nr-get-token/wiki/Common-Forms-Toolkit)
-  - [Orbeon Forms](https://github.com/bcgov/nr-get-token/wiki/Orbeon-Forms)
-  - [Forms Flow AI](https://github.com/bcgov/nr-get-token/wiki/Forms-Flow-AI)
+  - [Common Forms Toolkit](Common-Forms-Toolkit)
+  - [Orbeon Forms](Orbeon-Forms)
 - Getok
   - [Getok Architecture](Getok-Architecture)
   - [Getting Started](Getting-Started)
