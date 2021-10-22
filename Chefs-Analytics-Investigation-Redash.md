@@ -36,7 +36,7 @@ The Redash repo has a docker-compose that will set up the server side architectu
 - Docker
 - Strongly recommend doing this in WSL2 if you are on Windows
 
-The Redash docker setup includes images for Posgres, Redis, and others.
+The Redash docker setup includes images for Postgres, Redis, and others.
 ![Docker Desktop](images/analytics/redash-docker.png)
 
 Follow the steps in this [Developer Guide](https://redash.io/help/open-source/dev-guide/setup) to get Redash started on your local computer. At time of writing the version of Redash used was 10 and fetched from this tag: https://github.com/getredash/redash/tree/release/10.0.x
@@ -127,7 +127,7 @@ With Redash hosted locally we are able to proof-of-concept the following require
 - Connecting to a production CHEFS form using the API Key access in CHEFS
 - Querying and displaying data derived from that JSON API response including the form submissions
 - Restricting queries to specific user groups
-- Making an publicly accessible dashboard
+- Making a publicly accessible dashboard
 - Automating some of this creation process through the Redash API
 
 If this were to be pursued we would want to investigate considerations in the sections below
