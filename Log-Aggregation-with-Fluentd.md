@@ -1,3 +1,5 @@
+## Log Aggregation with Fluentd
+
 We can use Fluentd to aggregate logs from our apps.
 These are the steps to build and deploy Fluentd using OpenShift templates and CLI commands.
 Run these commands with a MINGW64 or Unix command line tool, from inside the directory containing your templates.
@@ -16,7 +18,7 @@ export APP_NAME=fluentd
 export INSTANCE=master
 export NAMESPACE=example123-dev
 
-#Create the Image Stream:
+# Create the Image Stream:
 oc process -n $NAMESPACE -f fluentd.bc.yaml -p INSTANCE=$INSTANCE -o yaml | oc apply -n $NAMESPACE -f -
 
 # start the build:

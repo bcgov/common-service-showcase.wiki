@@ -12,7 +12,7 @@ Note: These steps are to deploy the sidecar.
 Logs from the CDOGS application are written to a file that Fluent-bit can then sort through, filter, and forward to different locations. We currently forward all logs (except readiness probe events) to a separate Log aggregator (Fluentd) that runs in a more centralized, 'Observability' namespace.
 From this location, we can trigger error notifications and use other tools to store/index logs and visualize the data.
 
-You can read about our [Aggregate logs with Fluentd](Aggregate-logs-with-Fluentd).
+You can read about our [Log Aggregation wtih Fluentd](Log-Aggregation-with-Fluentd).
 
 ## Implementing the sidecar on OpenShift
 

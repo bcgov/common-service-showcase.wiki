@@ -45,8 +45,8 @@
     - [Elastic Stack](Elastic-Stack)
     - [Metabase](Metabase)
   - Logging
-    - [Aggregate logs with Fluentd](Aggregate-logs-with-Fluentd)
     - [Checking Logs](Checking-Logs)
+    - [Log Aggregation wtih Fluentd](Log-Aggregation-with-Fluentd)
     - [Logging to a Sidecar](Logging-to-a-Sidecar)
   - [Sysdig](Sysdig)
 - Operations
