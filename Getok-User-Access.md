@@ -1,5 +1,3 @@
-
-
 ## Registering new Service Clients in GETOK
 
 The GETOK app allows teams to request a service client in (dev, test and prod) YAMS realm (jbd6rnxw).
