@@ -111,12 +111,31 @@ Click **Add New** to set up the keycloak OAuth provider.
 
 First go to your chosen Keycloak realm and set a client for Fider to use, the following configuration is what we are using.
 
-... KC Setup
+![Keycloak](images/fider/keycloak.png)
 
 Back in Fider, set the OAuth config as below
 
-... Fider setup
+![OIDC](images/fider/fider-oidc.png)
 
 After this is done you can log in with your IDIR and any admin team members can log in with their IDIRs, then back as the email admin user, set that IDIR as an administrator (Site Setttings > Members).
 
 After this you can disable "Allow Email Authentication" if desired in the Authentication setttings.
+
+### Style
+Fider allows some custom CSS for styling. Keep this as simple as possible as Fider updates could alter the markup structure and make your custom css incompatible.
+
+The following applies the BCGov standard coloring to the header. Set it in the **Advanced** site settings.
+
+```css
+#c-header {
+  background-color: #036;
+}
+
+#c-header .text-title,
+#c-header .c-notification-indicator svg.h-6,
+#c-header .uppercase.text-sm  {
+  color: white;
+}
+```
+
+To set a custom app logo it must be JPG, GIF and PNG images, smaller than 100KB and with an aspect ratio of 1:1 with minimum dimensions of 200x200 pixels. This can be set in **General**.
