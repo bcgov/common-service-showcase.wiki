@@ -56,6 +56,14 @@ Before running the deployment steps, we will add the following metadata labels i
     template: fider-dc-template
 ```
 
+Also add an annotation for the diagram to draw the connection arrow
+`fider-bcgov.dc.yaml`
+```yaml
+  annotations:
+    app.openshift.io/connects-to: >-
+      [{"apiVersion":"apps.openshift.io/v1","kind":"DeploymentConfig","name":"chefs-fider-postgresql"}]
+```
+
 Follow the steps in **Deploy > Database Deployment** to create the Postgres deployment. At the point you rsh into the pod you may need to adjust the `grep -v -e "-postgresql.*-deploy"` depending on your pod naming (or just `oc rsh` to the pod name you can easily lookup, or just go to the terminal on the console for the pod)
 
 Follow the steps in **Deploy > Application Deployment** to deploy the application you built. Use a team email address for this step.
