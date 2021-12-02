@@ -56,7 +56,7 @@ Before running the deployment steps, we will add the following metadata labels i
     template: fider-dc-template
 ```
 
-Also add an annotation for the diagram to draw the connection arrow
+Also add an annotation for the diagram to draw the connection arrow  
 `fider-bcgov.dc.yaml`
 ```yaml
   annotations:
