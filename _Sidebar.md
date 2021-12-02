@@ -58,6 +58,7 @@
   - [CHEFS Analytics Investigation (Redash)](Chefs-Analytics-Investigation-Redash)
   - [Common Service Survey Results](Common-Service-Survey-Results)
   - [Common Web Mapping](CWM-Overview)
+  - [Fider](Fider)
   - [Message Queue Evaluation](Message-Queue-Evaluation)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
