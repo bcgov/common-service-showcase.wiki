@@ -139,3 +139,5 @@ The following applies the BCGov standard coloring to the header. Set it in the *
 ```
 
 To set a custom app logo it must be JPG, GIF and PNG images, smaller than 100KB and with an aspect ratio of 1:1 with minimum dimensions of 200x200 pixels. This can be set in **General**.
+
+Can use [this image](https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/images/fider/icon_sq.png) if desired
