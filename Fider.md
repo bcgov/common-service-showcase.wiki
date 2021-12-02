@@ -104,7 +104,7 @@ spec:
     - Ingress
 ```
 
-After saving the NSP the app should redeploy and connect and start up properly.
+After saving the NSP restart the **application** deployment config pod and it should connect and start up properly.
 
 ## App Setup
 Navigate to the URL the app deployment has created.
