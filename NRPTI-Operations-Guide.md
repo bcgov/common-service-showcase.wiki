@@ -35,5 +35,5 @@ We could consider splitting this up.
 
 ## Pipeline and Development Lifecycle
 
-Jenkins is used to deploy from the MAster branch of the GitHub repo.
+Jenkins is used to deploy from the Master branch of the GitHub repo.
 Pull requests are pulled to the reviewer's local environment for review before merging.
