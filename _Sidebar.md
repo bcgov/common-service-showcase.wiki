@@ -60,6 +60,7 @@
   - [Common Web Mapping](CWM-Overview)
   - [Fider](Fider)
   - [Message Queue Evaluation](Message-Queue-Evaluation)
+  - [NRPTI Operations Guide](NRPTI-Operations-Guide)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
   - [Functional Testing Checklist](FT-Checklist)
