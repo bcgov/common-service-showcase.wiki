@@ -37,3 +37,10 @@ We could consider splitting this up.
 
 Jenkins is used to deploy from the Master branch of the GitHub repo.
 Pull requests are pulled to the reviewer's local environment for review before merging.
+
+## Keycloak Admin
+
+* Keycloak roles grant access to features in the app
+* see: `\angular\projects\admin-nrpti\src\app\services\keycloak.service.ts`
+* Uses realm: `3l5nw6dk`
+
