@@ -44,3 +44,5 @@ Pull requests are pulled to the reviewer's local environment for review before m
 * see: `\angular\projects\admin-nrpti\src\app\services\keycloak.service.ts`
 * Uses realm: `3l5nw6dk`
 
+Users are assigned roles that correspond to their program area.. this restricts functionality within the NRPTI admin website to importing and exporting records relating to them. A super user (with role `nrced-admin`) can see all records for all program areas.
+
