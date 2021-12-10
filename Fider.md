@@ -56,7 +56,7 @@ Before running the deployment steps, we will add the following metadata labels i
     template: fider-dc-template
 ```
 
-Also add an annotation for the diagram to draw the connection arrow  
+Also add an annotation for the diagram to draw the connection arrow
 `fider-bcgov.dc.yaml`
 ```yaml
   annotations:
@@ -71,7 +71,7 @@ Follow the steps in **Deploy > Application Deployment** to deploy the applicatio
 After the deploy the app will fail to start up (instructions were written in old Network Security Policy contexts) because the app will be disallowed from talking to the database.
 
 ### Security Policy
-Using the deployment naming outlined above, the following NSP can be applied to allow communication. Assuming "FEEDBACK_NAME" was "chefs-fider"
+Using the deployment naming outlined above, the following Network Policy can be applied to allow communication. Assuming "FEEDBACK_NAME" was "chefs-fider"
 
 ```yaml
 kind: NetworkPolicy
@@ -104,7 +104,7 @@ spec:
     - Ingress
 ```
 
-After saving the NSP restart the **application** deployment config pod and it should connect and start up properly.
+After saving the Network Policy, restart the **application** deployment config pod and it should connect and start up properly.
 
 ## App Setup
 Navigate to the URL the app deployment has created.
