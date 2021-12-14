@@ -3,6 +3,15 @@
 * Application overview: (https://a100.gov.bc.ca/int/irs/viewApplication.do?name=NRPTI)[https://a100.gov.bc.ca/int/irs/viewApplication.do?name=NRPTI]
 * GIthub Repo: [https://github.com/bcgov/NRPTI](https://github.com/bcgov/NRPTI)
 * [Application Architecture (screenshare recording)](https://bcgov-my.sharepoint.com/personal/naomi_aro_gov_bc_ca/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fnaomi%5Faro%5Fgov%5Fbc%5Fca%2FDocuments%2FRecordings%2FNRPTI%20application%20hand%2Dover%2D20211115%5F140353%2DMeeting%20Recording%2Emp4&parent=%2Fpersonal%2Fnaomi%5Faro%5Fgov%5Fbc%5Fca%2FDocuments%2FRecordings)
+* NRPTI (admin) Website:
+  * Prod: https://nrpti-f00029-prod.apps.silver.devops.gov.bc.ca/
+  * test: https://nrpti-f00029-test.apps.silver.devops.gov.bc.ca/
+  * dev: https://nrpti-f00029-dev.apps.silver.devops.gov.bc.ca/
+* Keycloak realms (mapping business users to Keycloak roles):
+  * prod: https://oidc.gov.bc.ca/auth/admin/3l5nw6dk/console/#/realms/3l5nw6dk/users
+  * test: https://test.oidc.gov.bc.ca/auth/admin/3l5nw6dk/console/#/realms/3l5nw6dk/users
+  * dev: https://dev.oidc.gov.bc.ca/auth/admin/3l5nw6dk/console/#/realms/3l5nw6dk/users
+
 
 **Software used:**
 
