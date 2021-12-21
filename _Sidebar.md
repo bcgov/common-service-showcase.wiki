@@ -61,6 +61,7 @@
   - [Fider](Fider)
   - [Message Queue Evaluation](Message-Queue-Evaluation)
   - [NRPTI Operations Guide](NRPTI-Operations-Guide)
+  - [Nextcloud](Nextcloud)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
   - [Functional Testing Checklist](FT-Checklist)
