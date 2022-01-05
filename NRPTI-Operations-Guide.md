@@ -32,13 +32,16 @@ Our team's efforts will be aimed at 'sustainment' of the application and scoped 
 * data fixes (ie ministry name changes, database updates),
 * tech debt (ie bug fixes, code health, refactoring)
 
+There is a backlog of updates/features/changes that were tracked in the past on [Jira](https://bcmines.atlassian.net/jira/software/c/projects/NRPT/boards/27/backlog?issueLimit=100)
+
 **The NRPTI repo contains code for:**
 
 * The NRPTI api, backend, database
-  * frontend (angular) sites for
+* frontend (angular) sites for
   * NRPTI admin
   * NRCED
-  * LNG (Beta)
+  * LNG
+  * BC Mines
 
 Having the API and admin and public frontend in one repo matches the pattern of CSS team's other NodeJS apps.
 The frontend websites (NRPTI-admin, NRCED and LNG) are separate angular projects but share some common/global code.
