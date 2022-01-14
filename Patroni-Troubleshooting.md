@@ -32,12 +32,13 @@ Commands:
   scaffold     Create a structure for the cluster in DCS
   show-config  Show cluster configuration
   switchover   Switchover to a replica
-  version      Output version of patronictl command or a...
+  version      Output version of patronictl command or a running Patroni...
 ```
 
 The key commands you will want to be familiar with `patronictl` are:
 
 - `failover`
+- `history`
 - `list`
 - `pause`
 - `reinit`
