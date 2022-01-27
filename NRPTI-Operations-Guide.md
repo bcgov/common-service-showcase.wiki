@@ -52,6 +52,10 @@ We could consider splitting this up.
 Jenkins is used to deploy from the Master branch of the GitHub repo.
 Pull requests are pulled to the reviewer's local environment for review before merging.
 
+## database backups
+
+* uses bcgov backup container. see: https://github.com/bcgov/nr-get-token/wiki/Database-Backup#manual-run
+
 ## Keycloak Admin
 
 * Keycloak roles grant access to features in the app
