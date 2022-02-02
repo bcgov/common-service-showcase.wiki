@@ -10,9 +10,17 @@ List all pods you have access to, which node they are on, and group them by name
 oc projects -q | xargs -I {} sh -c 'echo -e "\n{}:" && oc get -n {} pod -o wide 2>/dev/null | grep Running' | awk '{print $1","$7}' | column -t -s ,
 ```
 
+Remove all pull request image stream tags from a namespace
+
+``` sh
+export $NAMESPACE=<NAMESPACE>
+
+oc get imagestreamtag -n $NAMESPACE -o name | grep ':pr-' | sort | sed 's|imagestreamtag.image.openshift.io/||' | xargs oc tag -n $NAMESPACE -d
+```
+
 ## Patroni
 
-Reinitializes Patroni cluster
+Reinitializes Patroni cluster node (interactive)
 
 ``` sh
 patronictl reinit
