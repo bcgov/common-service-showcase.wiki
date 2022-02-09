@@ -49,12 +49,6 @@ We have tentatively decided to use node.js for the following reasons:
 * It also reduces the amount of languages this project requires as that the frontend Vue is also in Javascript
 * Value can be derived from this more readily by other groups because it should be much simpler for others to pick up
 
-## WebADE Specifics
-
-While we are still teasing out the requirements for how Get-Token would be achieved, we do know the following:
-
-* Token creation for the WEBADE-REST API permission is required
-
 ## Notes
 
 There has been some desire for a way to visualize the permission dependency trees of WebADE. As of this time, there is no real way to traverse the tree outside of manually following the chain from the JSON output. This may be able to provide a significant amount of value as that it would allow users to answer the question "what APIs are dependent on which permissions?"
