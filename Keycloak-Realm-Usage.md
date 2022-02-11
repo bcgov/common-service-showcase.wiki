@@ -74,7 +74,7 @@ This test was done to ensure JWT's can be shared between keycloak clients for Lo
 
 Steps for testing:
 
-1 - run COMS locally (in auth mode) using keycloak client 'coms' in 'shared' sso realm onestopauth-dev. 
+1. run COMS locally (in auth mode) using keycloak client 'coms' in 'shared' sso realm onestopauth-dev. 
 Yu can set up a service client in the shared ream yourself (at: https://bcgov.github.io/sso-requests)
 
 Here is a service client configured for our COMS api:
@@ -89,7 +89,7 @@ Here is a service client configured for our COMS api:
   `}`
 `}`
 
-2 - run a Line of Business application (LOB) locally.
+2. run a Line of Business application (LOB) locally.
 A sample app to use could be found here: https://github.com/bcgov/keycloak-example-apps
 
 
@@ -117,14 +117,14 @@ function loadKeycloak(config) {
     config: { ..
 ```
 
-3 - start the LoB app and log in through the browser via SSO
+3. start the LoB app and log in through the browser via SSO
 
-4 - Copy JWT that was returned from Keycloak (from browser network dev inspector)
+4.  Copy JWT that was returned from Keycloak (from browser network dev inspector)
 
-5 - Use this JWT in an Auth header (type Bearer Token) of a POST /object/ request to the COMS api.
+5. Use this JWT in an Auth header (type Bearer Token) of a POST /object/ request to the COMS api.
 The response from request should be 200, attached files uploaded to S3
 
-6 - COMS database created a record in the user table (by parsing the JWT)
+6. COMS database created a record in the user table (by parsing the JWT)
 
 So these steps show that JWT's can be shared between service clients on the shared sso realm.
 Note: the LoB and COMS need to be in the same realm.
