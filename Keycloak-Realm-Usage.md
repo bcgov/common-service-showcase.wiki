@@ -78,34 +78,35 @@ Steps for testing:
 Yu can set up a service client in the shared ream yourself (at: https://bcgov.github.io/sso-requests)
 
 Here is a service client configured for our COMS api:
-`{`
-  `"confidential-port": 0,`
-  `"auth-server-url": "https://dev.oidc.gov.bc.ca/auth",`
-  `"realm": "onestopauth-both",`
-  `"ssl-required": "external",`
-  `"resource": "coms-2839",`
-  `"credentials": {`
-    `"secret": "*****"`
-  `}`
-`}`
+```
+{
+  "confidential-port": 0,
+  "auth-server-url": "https://dev.oidc.gov.bc.ca/auth",
+  "realm": "onestopauth-both",
+  "ssl-required": "external",
+  "resource": "coms-2839",
+  "credentials": {
+    "secret": "*****"
+  }
+}
+```
 
 2. run a Line of Business application (LOB) locally.
 A sample app to use could be found here: https://github.com/bcgov/keycloak-example-apps
 
 
 using keycloak client 'coms' in the same shared realm as the COMS api.
-client congig:
-`{`
-  `"confidential-port": 0,`
-  `"auth-server-url": "https://dev.oidc.gov.bc.ca/auth",`
-  `"realm": "onestopauth-both",`
-  `"ssl-required": "external",`
-  `"resource": "<LoB clientId>",`
-  `"credentials": {`
-    `"secret": "****"`
-  `}`
-`}`
-
+client config:
+```
+{
+  "confidential-port": 0,
+  "auth-server-url": "https://dev.oidc.gov.bc.ca/auth",
+  "realm": "onestopauth-both",
+  "ssl-required": "external",
+  "public-client": true,
+  "resource": "<Lob clientId>"
+}
+```
 note: we can also test using one of our apps (for example the vue-scaffold or CHEFS). In which case we will need two clients in the shared realm. one for the frontend (public) and one that is for the backend (confidential)
 
 We had to modify the way vue-scaffold loads keycloak by addng additional options in the main.js where keycloak is loaded:
