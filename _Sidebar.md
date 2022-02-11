@@ -7,6 +7,7 @@
   - [JWT Overview](JWT-Overview)
   - [Keycloak Setup](Keycloak-Setup)
   - [Keycloak Realm Usage](Keycloak-Realm-Usage)
+  - [Shared Keycloak realms](shared-keyclaok-realms)
   - [Password Generation](Password-Generation)
   - [Testing with IDIRs](Test-IDIRs)
 - Authorization
