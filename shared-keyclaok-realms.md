@@ -1,7 +1,7 @@
 
 ### Testing token validity between clients on the SSO team's new 'Shared' Keycloak realms
 
-This test was done to ensure JWT's can be shared between keycloak clients for LoB applications and our COMS API in the shared sso realm.
+This test was done to ensure JWT's can be shared between keycloak clients for LoB applications and our COMS (document management proof of concept) API in the shared sso realm.
 
 Steps for testing:
 
