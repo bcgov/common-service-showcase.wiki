@@ -61,7 +61,9 @@ Discussion with some team members has resulted in a **preference** for utilizing
       * GitHub Action to log in to an OpenShift cluster and set up a Kubernetes context
     * https://github.com/redhat-actions/oc-installer
       * GitHub Action to install the OpenShift Client 'oc' into an action runner
-    * https://github.com/redhat-actions/s2i-build
+    * https://github.com/redhat-actions/buildah-build
+      * GitHub Action to use 'buildah' to build a container image.
+    * https://github.com/redhat-actions/s2i-build (alternate to buildah, dont use both)
       * Github Action to build an OCI-compatible container image from source code.
       * Only runs on Linux. Can use GitHub's Ubuntu runners, or use https://github.com/docker/setup-buildx-action to setup a Docker daemon
     * https://github.com/redhat-actions/push-to-registry
