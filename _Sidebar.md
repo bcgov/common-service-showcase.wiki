@@ -64,6 +64,7 @@
   - [Minio](Minio)
   - [Nextcloud](Nextcloud)
   - [NRPTI Operations Guide](NRPTI-Operations-Guide)
+  - [Investigation of new Pipeline options](Investigation-of-new-Pipeline-options)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
   - [Functional Testing Checklist](FT-Checklist)
