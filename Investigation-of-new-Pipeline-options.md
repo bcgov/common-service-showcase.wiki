@@ -66,6 +66,9 @@ Discussion with some team members has resulted in a **preference** for utilizing
       * Only runs on Linux. Can use GitHub's Ubuntu runners, or use https://github.com/docker/setup-buildx-action to setup a Docker daemon
     * https://github.com/redhat-actions/push-to-registry
       * GitHub Action to push a container image to an image registry
+  * Was unable to find any bcgov repositories utilizing the new redhat-actions
+    * Repositories I found utilize the depracated redhat-developer/openShift-actions
+
 
 
 GitHub also provides starter workflows (https://github.com/actions/starter-workflows)
