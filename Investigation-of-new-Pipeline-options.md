@@ -75,3 +75,6 @@ Discussion with some team members has resulted in a **preference** for utilizing
 
 GitHub also provides starter workflows (https://github.com/actions/starter-workflows)
   * Can be automatically imported into your repository by going to https://github.com/bcgov/REPONAME/actions/new and selecting one
+
+**TODO:**
+  * Look into Helm Charts (https://helm.sh/)
