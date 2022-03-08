@@ -8,20 +8,23 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 
 [Product Backlog](https://apps.nrs.gov.bc.ca/int/jira/secure/RapidBoard.jspa?rapidView=2025&projectKey=SHOWCASE&view=planning.nodetail&versions=visible&epics=visible)<br>Prioritized list of work 
 
+[CHEFS Product Roadmap](https://github.com/bcgov/common-hosted-form-service/wiki/product-roadmap)<br>CHEFS released features and plans 
+
 ## Applications in Scope
 [Product Catalogue](https://bcgov.github.io/common-service-showcase/)<br>Documentation and onboarding information about our common services.
 
 |Acronym|Name|Type|Vision|Status|
 |---|---|---|---|---|
-|[GETOK](https://github.com/bcgov/nr-get-token/)|Get Token|Standard Application|Enable Self Service Access to Common Services for Developers|MVP released|  
+|[GETOK](https://github.com/bcgov/nr-get-token/)|Get Token|Standard Application|Enable Self Service Access to Common Services for Developers|Released|  
 |[CHESS](https://github.com/bcgov/common-hosted-email-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|MVP|  
 |[CHES](https://github.com/bcgov/common-hosted-email-service/)|Common Hosted Email Service|Common Hosted Service|An API for sending email and doing email merge|Released|  
 |[DOMO-MV](https://github.com/bcgov/nr-document-management-showcase/)|Metabase Dashboard Viewer|Showcase Application|To display capabilities and provide documentation for implementing|Alpha Prototype|  
 |[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Shared Documentation|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Documentation Tested and Ready for use|  
-|[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Current-state implementation process documented|  
+|[COMS](https://github.com/bcgov/nr-common-object-management-service/)|Object Management|Microservice|An API service using object storage to manage S3 objects from any application|MVP in development|  
+|[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Planning| 
 |[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Released|  
-|[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|MVP Released|  
-|[CHEFS](https://github.com/bcgov/common-hosted-form-service/)|Common Hosted Form Service |Common Hosted Service|A DIY form builder application|MVP Released|
+|[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|Released|  
+|[CHEFS](https://github.com/bcgov/common-hosted-form-service/)|Common Hosted Form Service |Common Hosted Service|A DIY form builder application|Released|
 ### Roadmap Opportunities
 
 The follow list has not been expanded upon further than simply identifying them as opportunities where a common service team could add value.
