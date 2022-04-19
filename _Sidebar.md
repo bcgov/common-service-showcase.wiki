@@ -7,7 +7,6 @@
   - [JWT Overview](JWT-Overview)
   - [Keycloak Setup](Keycloak-Setup)
   - [Keycloak Realm Usage](Keycloak-Realm-Usage)
-  - [Shared Keycloak realms](shared-keyclaok-realms)
   - [Password Generation](Password-Generation)
   - [Testing with IDIRs](Test-IDIRs)
 - Authorization
@@ -57,7 +56,7 @@
   - [URL and Route Management](URL-Route-Management)
 - Research
   - [CHEFS Analytics Investigation (Redash)](Chefs-Analytics-Investigation-Redash)
-  - [Sharing JWT's](COMS-Shared-SSO)
+  - [Using COMS in shared SSO realm](Using-COMS-in-Shared-SSO-realm)
   - [Common Service Survey Results](Common-Service-Survey-Results)
   - [Common Web Mapping](CWM-Overview)
   - [Fider](Fider)

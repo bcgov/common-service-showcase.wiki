@@ -1,3 +1,5 @@
+# Testing token validity between clients on the 'Shared' SSO Realms
+
 To use COMS in OIDC or FULL authentication mode (see a description of the different [Authentication Modes](https://github.com/bcgov/common-object-management-service/wiki/Deployment-Guide#authentication-modes)) and make use of features such as user-specific object permissions, connect COMS and your Line of Business (client) application to the same SSO realm.
 
 ## Run COMS and your application connected to the same SSO realm
