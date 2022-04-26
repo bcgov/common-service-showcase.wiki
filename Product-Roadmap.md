@@ -21,10 +21,12 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 |[DOMO-MV](https://github.com/bcgov/nr-document-management-showcase/)|Metabase Dashboard Viewer|Showcase Application|To display capabilities and provide documentation for implementing|Alpha Prototype|  
 |[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Shared Documentation|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Documentation Tested and Ready for use|  
 |[COMS](https://github.com/bcgov/nr-common-object-management-service/)|Object Management|REST API|An API service using object storage to manage S3 objects from any application|MVP released|  
-|[DOMO](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Planning| 
+|[COMSS](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|In development| 
 |[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Released|  
 |[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|Released|  
 |[CHEFS](https://github.com/bcgov/common-hosted-form-service/)|Common Hosted Form Service |Common Hosted Service|A DIY form builder application|Released|
+|[CHEFS](https://github.com/bcgov/common-hosted-form-service/)|Common Hosted Form Service |Common Hosted Service|A DIY form builder application|Released|
+|[Certbot](https://github.com/BCDevOps/certbot)|Certbot |Common Service|Automatically update TLS Certificates on OpenShift Routes|Released|
 ### Roadmap Opportunities
 
 The follow list has not been expanded upon further than simply identifying them as opportunities where a common service team could add value.
