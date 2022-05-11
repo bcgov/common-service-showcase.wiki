@@ -1,8 +1,24 @@
-# Network Security Policy
+# Network Policy
 
-The OpenShift Silver cluster does not use Aporeto based Network Security Policies anymore. Instead, it uses Network Policies. More details can be found [here](https://kubernetes.io/docs/concepts/services-networking/network-policies/), with a major note being that at the time of writing (October 22, 2021), only ingress rules are supported at this time. The rest of this article is historic in nature and is no longer relevant other than for first principles and decisionmaking.
+The OpenShift cluster leverages Network Policies in order to manage expected network traffic flows. More details can be found [here](https://kubernetes.io/docs/concepts/services-networking/network-policies/).
+
+By default, all namespaces will have a policy named `platform-services-controlled-deny-by-default` which denies all network traffic in the namespace by default. This follows the [Zero-Trust Security](https://www.cloudflare.com/learning/security/glossary/what-is-zero-trust/) (ZTS) Model. ZTS in a nutshell effectively means that all network traffic is disabled by default and must be explicitly defined in a Network Policy before it can be allowed through. This model improves security by enforcing microsegmentation, and ensuring that only explicitly defined network traffic is allowed. One of the core benefits of the ZTS model is that it can prevent data breaches as well as severely limit the attack surfaces of compromised pods, thereby improving overall security.
+
+## OpenShift Routes
+
+For the most part, connections into the cluster can take advantage of OpenShift Routes. In order to allow routes to function, we need to apply a general ingress rule which allows any network traffic coming from an OpenShift router/load balancer to pass through to the service. This can be done with the following network policy template [here](assets/templates/default.np.yaml).
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+
+oc apply -n $NAMESPACE -f "https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/templates/default.np.yaml"
+```
 
 ---
+
+## (Archives) Network Security Policy
+
+The OpenShift Silver cluster does not use Aporeto based Network Security Policies anymore. Instead, it uses Network Policies. More details can be found [here](https://kubernetes.io/docs/concepts/services-networking/network-policies/), with a major note being that at the time of writing (October 22, 2021), only ingress rules are supported at this time. The rest of this article is historic in nature and is no longer relevant other than for first principles and decisionmaking.
 
 As of October 9, 2019, the Pathfinder OpenShift Platform transitioned into a [Zero-Trust Security](https://www.cloudflare.com/learning/security/glossary/what-is-zero-trust/) (ZTS) Model. ZTS in a nutshell effectively means that all network traffic is disabled by default and must be explicitly defined in a Network Security Policy before it can be allowed. This model improves security by enforcing microsegmentation, and ensuring that only explicitly defined network traffic is allowed. One of the core benefits of the ZTS model is that it can prevent data breaches as well as severely limit the attack surfaces of compromised pods, thereby improving overall security.
 

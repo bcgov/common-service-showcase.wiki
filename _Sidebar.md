@@ -49,7 +49,7 @@
     - [Logging to a Sidecar](Logging-to-a-Sidecar)
   - [Sysdig](Sysdig)
 - Operations
-  - [Network Security Policy](Network-Security-Policy)
+  - [Network Policy](Network-Policy)
   - [PVC Migration](PVC-Migration)
   - [Resource Allocation Tuning](Resource-Allocation-Tuning)
   - [Service Stability](Service-Stability)
