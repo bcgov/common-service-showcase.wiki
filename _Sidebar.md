@@ -64,6 +64,7 @@
   - [Minio](Minio)
   - [Nextcloud](Nextcloud)
   - [NRPTI Operations Guide](NRPTI-Operations-Guide)
+  - [OWASP ZAP Scanning](OWASP-ZAP)
   - [Investigation of new Pipeline options](Investigation-of-new-Pipeline-options)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
