@@ -24,8 +24,7 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 |[COMSS](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|In development| 
 |[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Released|  
 |[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|Released|  
-|[CHEFS](https://github.com/bcgov/common-hosted-form-service/)|Common Hosted Form Service |Common Hosted Service|A DIY form builder application|Released|
-|[CHEFS](https://github.com/bcgov/common-hosted-form-service/)|Common Hosted Form Service |Common Hosted Service|A DIY form builder application|Released|
+|[CHEFS](https://github.com/bcgov/common-hosted-form-service/)|Common Hosted Form Service |Common Hosted Service|A DIY form builder application|Transferred to CITZ|
 |[Certbot](https://github.com/BCDevOps/certbot)|Certbot |Common Service|Automatically update TLS Certificates on OpenShift Routes|Released|
 ### Roadmap Opportunities
 
