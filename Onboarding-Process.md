@@ -9,7 +9,7 @@ Try out the Showcase Applications which implement the Common Services and previe
 | Common Service | Showcase Application |
 | --- | --- |
 | [Common Hosted Email Service (CHES)](https://github.com/bcgov/common-hosted-email-service/blob/master/README.md) | [CHES Showcase (CHESS)](https://chess.apps.silver.devops.gov.bc.ca/app/) |
-| [Common Document Generation Service (CDOGS)](https://github.com/bcgov/common-document-generation-service/blob/master/README.md) | [Document Generation Showcase (DGRSC)](https://dgrsc.pathfinder.gov.bc.ca/dgrsc) |
+| [Common Document Generation Service (CDOGS)](https://github.com/bcgov/common-document-generation-service/blob/master/README.md) | [Document Generation Showcase (DGRSC)](https://dgrsc.apps.silver.devops.gov.bc.ca/dgrsc/#/) |
 
 ## Onboarding
 
