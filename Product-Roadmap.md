@@ -8,7 +8,6 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 
 [Product Backlog](https://apps.nrs.gov.bc.ca/int/jira/secure/RapidBoard.jspa?rapidView=2025&projectKey=SHOWCASE&view=planning.nodetail&versions=visible&epics=visible)<br>Prioritized list of work 
 
-[CHEFS Product Roadmap](https://github.com/bcgov/common-hosted-form-service/wiki/product-roadmap)<br>CHEFS released features and plans 
 
 ## Applications in Scope
 [Product Catalogue](https://bcgov.github.io/common-service-showcase/)<br>Documentation and onboarding information about our common services.
@@ -30,6 +29,7 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 
 The follow list has not been expanded upon further than simply identifying them as opportunities where a common service team could add value.
 
+* A hosted service for COMS
 * Object storage migration tool (some solution that facilitates moving documents to object storage when appropriate)
 * A Common API to submit Auditing, Logging and/or Metrics data to a single indexed location with the ability to produce Reporting Dashboards in a space for their team.
 * Sprint Zero Accelerator Kit - The biggest headache for new teams is the effort to get started. Each team ends up spending 2-3 months figuring out how to setup automated deployment pipelines, how to implement automated testing, how to setup a github repo, how to setup JIRA project and track backlog.  This Sprint Zero Accelerator Kit would give teams a starting point from which they could get familiar with the tools and begin to adjust their methodology to fit the needs of their team. Currently there are many disparate sources for teams to get help in this area. Bringing it all together and filling the gaps would be the purpose of this product.  Check with CAS....and actually this has also been done with the greenfield templates by another team already.
