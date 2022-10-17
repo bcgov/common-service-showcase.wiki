@@ -210,6 +210,7 @@ Product will now show in *Preview Mode* in APS
     * Roles are no longer required in CDOGS or CHES
     * I turned off 'verify audience' and 'use resource role mapping' in CDOGS instance
     * are we ok with any client in KC realm having access to API?
+    * there are a lot of options for scoping but it needs further investigation. See: https://bcgov.github.io/aps-infra-platform/guides/tutorial-idp-client-cred-flow/#e-optional-configuration
 * API Clients will switch to a random client ID which is not recognizable in our logs / data
   * This will affect statistics for CHES in Metabase
   * Updating the client ID in keycloak works but there isnt an easy way to 
