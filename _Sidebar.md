@@ -66,6 +66,7 @@
   - [NRPTI Operations Guide](NRPTI-Operations-Guide)
   - [OWASP ZAP Scanning](OWASP-ZAP)
   - [Investigation of new Pipeline options](Investigation-of-new-Pipeline-options)
+  - [API-Gateway for securing our API's](API-Gateway)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
   - [Functional Testing Checklist](FT-Checklist)
