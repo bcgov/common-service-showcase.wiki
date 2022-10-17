@@ -212,3 +212,6 @@ Product will now show in *Preview Mode* in APS
     * are we ok with any client in KC realm having access to API?
 * API Clients will switch to a random client ID which is not recognizable in our logs / data
   * This will affect statistics for CHES in Metabase
+  * Updating the client ID in keycloak works but there isnt an easy way to 
+* with API Gateway, consumers request access to **ONE** API at a time.
+  * separate set of credentials for each API
