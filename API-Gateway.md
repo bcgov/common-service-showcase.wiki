@@ -212,4 +212,3 @@ Product will now show in *Preview Mode* in APS
     * are we ok with any client in KC realm having access to API?
 * API Clients will switch to a random client ID which is not recognizable in our logs / data
   * This will affect statistics for CHES in Metabase
-  * We could update the Client ID after it has been created (as part of the onboarding workflow) 
