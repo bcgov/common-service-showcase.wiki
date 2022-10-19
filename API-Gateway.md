@@ -213,6 +213,8 @@ Product will now show in *Preview Mode* in APS
     * there are a lot of options for scoping but it needs further investigation. See: https://bcgov.github.io/aps-infra-platform/guides/tutorial-idp-client-cred-flow/#e-optional-configuration
 * API Clients will switch to a random client ID which is not recognizable in our logs / data
   * This will affect statistics for CHES in Metabase
-  * Updating the client ID in keycloak works but there isnt an easy way to 
-* with API Gateway, consumers request access to **ONE** API at a time.
-  * separate set of credentials for each API
+* Access Requests are made in connection with an 'Application' specified by the Consumer.
+* The request access form does have some options where we could require details like product owner, or attestations
+* The APS portal allows us to manage and identify our clients using tags
+
+
