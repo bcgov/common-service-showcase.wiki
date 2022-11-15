@@ -1,28 +1,19 @@
 #### Table of Contents
 
 - [Home](Home)
-- [Acronyms and Terms](Acronyms-and-Terms)
+- Common Services
+  - [Hosted APIs](Hosted-APIs)
+  - [Product Roadmap](Product-Roadmap)
 - Authentication
   - [Authentication Strategies](Authentication-Strategies)
   - [JWT Overview](JWT-Overview)
-  - [Keycloak Setup](Keycloak-Setup)
-  - [Keycloak Realm Usage](Keycloak-Realm-Usage)
-  - [Password Generation](Password-Generation)
   - [Testing with IDIRs](Test-IDIRs)
 - Authorization
   - [OAuth2 Overview](OAuth2-Overview)
   - [OAuth2 WebADE Developer Guide](OAuth2-WebADE-Developer-Guide)
   - [WebADE Access](WebADE-Access)
-  - [GETOK User Access](Getok-User-Access)
-- [Common Services](Common-Services)
-  - [Onboarding Process](Onboarding-Process)
-  - [Common Service Descriptions](Common-Service-Descriptions)
-  - [Common Service Guidelines](Common-Service-Guidelines)
-  - [Product Roadmap](Product-Roadmap)
-    - [Passed Milestones](Passed-Milestones)
 - Data Persistence
   - [Database Backup](Database-Backup)
-  - [Getok Database](Database)
   - [High Availability](High-Availability)
   - [Object Storage](Object-Storage)
   - [Patroni Troubleshooting](Patroni-Troubleshooting)
@@ -36,9 +27,6 @@
   - [Common Hosted Form Service](Forms#common-hosted-forms-service---chefs)
   - [Common Forms Toolkit](Common-Forms-Toolkit)
   - [Orbeon Forms](Orbeon-Forms)
-- Getok
-  - [Getok Architecture](Getok-Architecture)
-  - [Getting Started](Getting-Started)
 - [Observability](Observability)
   - [Dashboards](Dashboards)
     - [Elastic Stack](Elastic-Stack)
@@ -63,7 +51,6 @@
   - [Message Queue Evaluation](Message-Queue-Evaluation)
   - [Minio](Minio)
   - [Nextcloud](Nextcloud)
-  - [NRPTI Operations Guide](NRPTI-Operations-Guide)
   - [OWASP ZAP Scanning](OWASP-ZAP)
   - [Investigation of new Pipeline options](Investigation-of-new-Pipeline-options)
   - [API-Gateway for securing our API's](API-Gateway)
@@ -72,3 +59,4 @@
   - [Functional Testing Checklist](FT-Checklist)
   - [Test Strategy](Test-Strategy)
   - [Using BDDStack](Using-BDDStack)
+- [Acronyms and Terms](Acronyms-and-Terms)

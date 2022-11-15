@@ -147,6 +147,17 @@ https://api.gov.bc.ca/ds/api/v2/console/#/API%20Directory/put-dataset
 }
 ```
 
+response:
+
+```JSON
+{
+    "status": 200,
+    "result": "created",
+    "id": "3181",
+    "childResults": []
+}
+```
+
 # Update Product with Dataset
 
 Seems easiest to use the swagger console again
@@ -179,9 +190,28 @@ body:
   }
 ```
 
+Response:
+
+```JSON
+{
+  "status": 200,
+  "result": "updated",
+  "id": "179",
+  "childResults": [
+    {
+      "status": 200,
+      "result": "no-change",
+      "id": "205",
+      "childResults": [],
+      "ownedBy": "179"
+    }
+  ]
+}
+```
+
 Product will now show in *Preview Mode* in APS
 
-## Request CDOGS access -  API Consumer workflow:
+## Request CDOGS access -  API COnsumer workflow:
 
 * Go to API Directory: https://api.gov.bc.ca/devportal/api-directory or BC Data catalog (?)
 * click request access
@@ -189,14 +219,14 @@ Product will now show in *Preview Mode* in APS
 * choose environment
 * note credentials
 
-## Grant access - API Provider workflow
+## Grant access - API Providor workflow
 
 * receive email notification
 * can do auto-grant
 * log in to APS and grant access
   * seems to be an error unless done from the alert banner
   * can add labels to identify consumers
-  * add rate-limiting and IP restrictions
+  * add rate-limiting and ip restrictions
   * revoke access
 
 -----------
@@ -204,17 +234,14 @@ Product will now show in *Preview Mode* in APS
 # Conclusions
 
 * Overall the API gateway works as advertised.
-* After initial understanding it's relatively quick to set up the required resources for a service
-* Only minimal configuration tested (that I expect to be viable).
-  * Not using Client JWT Audience Mappers / Resource Scopes
-    * Roles are no longer required in CDOGS or CHES
-    * I turned off 'verify audience' and 'use resource role mapping' in CDOGS instance
+* After initial understanding (about 2 days)
+* I am quite quickly able to set up the required resources for the service (about 2 hours)
+* The setup I have tested is using the minimal configuration (that I expect to be viable).
+  * Not using CLient JWT Audience Mappers / Resource Scopes
+  * Roles are no longer required in CDOGS or CHES
     * are we ok with any client in KC realm having access to API?
-    * there are a lot of options for scoping but it needs further investigation. See: https://bcgov.github.io/aps-infra-platform/guides/tutorial-idp-client-cred-flow/#e-optional-configuration
-* API Clients will switch to a random client ID which is not recognizable in our logs / data
-  * This will affect statistics for CHES in Metabase
-* Access Requests are made in connection with an 'Application' specified by the Consumer.
-* The request access form does have some options where we could require details like product owner, or attestations
-* The APS portal allows us to manage and identify our clients using tags
+* API CLeints will switch to a random client ID which is not recognizable
 
-
+cient os anonymous
+labels in portal
+spreadsheet
