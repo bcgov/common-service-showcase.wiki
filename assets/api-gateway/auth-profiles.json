@@ -1,0 +1,89 @@
+[
+  {
+    "name": "Auth Profile 1",
+    "description": "Authorization Profile for Common Services",
+    "flow": "client-credentials",
+    "mode": "auto",
+    "clientAuthenticator": "client-secret",
+    "environmentDetails": [
+      {
+        "environment": "test",
+        "issuerUrl": "https://test.loginproxy.gov.bc.ca/auth/realms/comsvcauth",
+        "clientRegistration": "managed",
+        "clientId": "CDOGS",
+        "clientSecret": "****",
+        "exists": true
+      },
+      {
+        "environment": "prod",
+        "issuerUrl": "https://loginproxy.gov.bc.ca/auth/realms/comsvcauth",
+        "clientRegistration": "managed",
+        "clientId": "CDOGS",
+        "clientSecret": "****",
+        "exists": true
+      },
+      {
+        "environment": "dev",
+        "issuerUrl": "https://dev.loginproxy.gov.bc.ca/auth/realms/comsvcauth",
+        "clientRegistration": "managed",
+        "clientId": "CDOGS",
+        "clientSecret": "****",
+        "exists": true
+      }
+    ],
+    "clientRoles": [],
+    "clientMappers": [
+      {
+        "name": "audience",
+        "defaultValue": "CDOGS"
+      }
+    ],
+    "availableScopes": [],
+    "resourceScopes": [],
+    "apiKeyName": "X-API-KEY",
+    "owner": "c0cf682639cd411ca51d0a011a540478@idir"
+  },
+  {
+    "name": "Auth Profile 2",
+    "flow": "client-credentials",
+    "mode": "auto",
+    "clientAuthenticator": "client-secret",
+    "environmentDetails": [
+      {
+        "environment": "dev",
+        "issuerUrl": "https://dev.loginproxy.gov.bc.ca/auth/realms/comsvcauth",
+        "clientRegistration": "managed",
+        "clientId": "CHES",
+        "clientSecret": "****",
+        "exists": true
+      },
+      {
+        "environment": "test",
+        "issuerUrl": "https://test.loginproxy.gov.bc.ca/auth/realms/comsvcauth",
+        "clientRegistration": "managed",
+        "clientId": "CHES",
+        "clientSecret": "****",
+        "exists": true
+      },
+      {
+        "environment": "prod",
+        "issuerUrl": "https://loginproxy.gov.bc.ca/auth/realms/comsvcauth",
+        "clientRegistration": "managed",
+        "clientId": "CHES",
+        "clientSecret": "****",
+        "exists": true
+      }
+    ],
+    "clientRoles": [],
+    "clientMappers": [
+      {
+        "name": "audience",
+        "defaultValue": "CHES"
+      }
+    ],
+    "availableScopes": [],
+    "resourceScopes": [],
+    "apiKeyName": "X-API-KEY",
+    "owner": "c0cf682639cd411ca51d0a011a540478@idir"
+  }
+]

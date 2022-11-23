@@ -1,0 +1,61 @@
+[
+  {
+    "name": "cdogs_dataset",
+    "license_title": "Open Government Licence - British Columbia",
+    "security_class": "PUBLIC",
+    "view_audience": "Public",
+    "download_audience": "Public",
+    "record_publish_date": "2022-11-16",
+    "notes": "Leverage your structured datasets and your business templates to automatically populate printable documents, spreadsheets, presentations, or PDFs using the Common Document Generation Service. For more information about the CDOGS API, please see our service [documentation](https://bcgov.github.io/common-service-showcase/services/cdogs.html)",
+    "title": "Common Document Generation Service",
+    "isInCatalog": false,
+    "isDraft": false,
+    "tags": [
+      "CDOGS",
+      "document",
+      "document generation"
+    ],
+    "organization": {
+      "name": "ministry-of-environment-and-climate-change-strategy",
+      "title": "Ministry of Environment and Climate Change Strategy",
+      "tags": [],
+      "description": "The Ministry of Environment and Climate Change Strategy is responsible for the effective protection, management and conservation of B.C.’s water, land, air and living resources. "
+    },
+    "organizationUnit": {
+      "name": "information-innovation-and-technology",
+      "sector": "Natural Resources",
+      "title": "Information Innovation and Technology",
+      "tags": []
+    }
+  },
+  {
+    "name": "ches_dataset",
+    "license_title": "Open Government Licence - British Columbia",
+    "security_class": "PUBLIC",
+    "view_audience": "Public",
+    "download_audience": "Public",
+    "record_publish_date": "2022-11-16",
+    "notes": "Automate the submission of single or bulk email notifications and merge those emails with your beautiful personalized HTML templates. CHES lets you preview your emails before sending them, check the status of your sent emails and schedule emails to be sent at a later time and more. For more information about the CHES API, please see the service [documentation](https://bcgov.github.io/common-service-showcase/services/ches.html) and a guide on [best practices](https://github.com/bcgov/common-hosted-email-service/wiki/Best-Practices) for using the service.",
+    "title": "Common Hosted Email Service",
+    "isInCatalog": false,
+    "isDraft": false,
+    "tags": [
+      "CHES",
+      "email",
+      "notifications",
+      "SMTP"
+    ],
+    "organization": {
+      "name": "ministry-of-environment-and-climate-change-strategy",
+      "title": "Ministry of Environment and Climate Change Strategy",
+      "tags": [],
+      "description": "The Ministry of Environment and Climate Change Strategy is responsible for the effective protection, management and conservation of B.C.’s water, land, air and living resources. "
+    },
+    "organizationUnit": {
+      "name": "information-innovation-and-technology",
+      "sector": "Natural Resources",
+      "title": "Information Innovation and Technology",
+      "tags": []
+    }
+  }
+]

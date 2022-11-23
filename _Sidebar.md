@@ -42,6 +42,7 @@
   - [Resource Allocation Tuning](Resource-Allocation-Tuning)
   - [Service Stability](Service-Stability)
   - [URL and Route Management](URL-Route-Management)
+  - [API-Gateway Configuration](API-Gateway)
 - Research
   - [CHEFS Analytics Investigation (Redash)](Chefs-Analytics-Investigation-Redash)
   - [Using COMS in shared SSO realm](Using-COMS-in-Shared-SSO-realm)
@@ -53,7 +54,6 @@
   - [Nextcloud](Nextcloud)
   - [OWASP ZAP Scanning](OWASP-ZAP)
   - [Investigation of new Pipeline options](Investigation-of-new-Pipeline-options)
-  - [API-Gateway for securing our API's](API-Gateway)
 - [Testing](Testing)
   - [API Testing](Testing-APIs)
   - [Functional Testing Checklist](FT-Checklist)

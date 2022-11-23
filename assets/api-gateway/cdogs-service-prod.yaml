@@ -1,0 +1,530 @@
+_format_version: "1.1"
+services:
+  - name: CDOGS-prod
+    host: cdogs-app-master.2250c5-prod.svc
+    tags: [ ns.csst1.cdogs-prod ]
+    port: 3000
+    protocol: http
+    retries: 0
+    routes:
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index
+        methods:
+          - GET
+        paths:
+          - /
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-api
+        methods:
+          - GET
+        paths:
+          - /api/
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-v2
+        methods:
+          - GET
+        paths:
+          - /api/v2/
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-v2-spec-json
+        methods:
+          - GET
+        paths:
+          - /api/v2/api-spec.json
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-v2-spec-yaml
+        methods:
+          - GET
+        paths:
+          - /api/v2/api-spec.yaml
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-v2-docs
+        methods:
+          - GET
+        paths:
+          - /api/v2/docs
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-getFileTypes
+        methods:
+          - GET
+        paths:
+          - /api/v2/fileTypes
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-getHealth
+        methods:
+          - GET
+        paths:
+          - /api/v2/health
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-getReport
+        methods:
+          - GET
+        paths:
+          - /api/v2/render/(?<uid>\S+)$
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-deleteReport
+        methods:
+          - DELETE
+        paths:
+          - /api/v2/render/(?<uid>\S+)$
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-uploadTemplate
+        methods:
+          - POST
+        paths:
+          - /api/v2/template
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-getTemplate
+        methods:
+          - GET
+        paths:
+          - /api/v2/template/(?<uid>\S+)$
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-deleteTemplate
+        methods:
+          - DELETE
+        paths:
+          - /api/v2/template/(?<uid>\S+)$
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-renderReportFromTemplate
+        methods:
+          - POST
+        paths:
+          - /api/v2/template/(?<uid>\S+)/render$
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-uploadTemplateAndRenderReport
+        methods:
+          - POST
+        paths:
+          - /api/v2/template/render
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      # v1 routes
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-v1
+        methods:
+          - GET
+        paths:
+          - /api/v1/
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-v1-spec-json
+        methods:
+          - GET
+        paths:
+          - /api/v1/api-spec.json
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-v1-spec-yaml
+        methods:
+          - GET
+        paths:
+          - /api/v1/api-spec.yaml
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-index-v1-docs
+        methods:
+          - GET
+        paths:
+          - /api/v1/docs
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins: []
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-v1GetHealth
+        methods:
+          - GET
+        paths:
+          - /api/v1/health
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-v1GetFileTypes
+        methods:
+          - GET
+        paths:
+          - /api/v1/fileTypes
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false
+      - tags: [ ns.csst1.cdogs-prod ]
+        name: CDOGS-prod-v1PostDocGen
+        methods:
+          - POST
+        paths:
+          - /api/v1/docGen
+        strip_path: false
+        hosts:
+          - cdogs.api.gov.bc.ca
+        plugins:
+        - name: jwt-keycloak
+          tags: [ ns.csst1.cdogs-prod ]
+          enabled: true
+          config:
+            algorithm: RS256
+            well_known_template: https://loginproxy.gov.bc.ca/auth/realms/comsvcauth/.well-known/openid-configuration
+            allowed_iss:
+            - https://loginproxy.gov.bc.ca/auth/realms/comsvcauth
+            run_on_preflight: true
+            iss_key_grace_period: 10
+            maximum_expiration: 0
+            claims_to_verify:
+            - exp
+            uri_param_names:
+            - jwt
+            cookie_names: []
+            scope: null
+            roles: null
+            realm_roles: null
+            client_roles: null
+            anonymous: null
+            consumer_match: true
+            consumer_match_claim: azp
+            consumer_match_claim_custom_id: true
+            consumer_match_ignore_not_found: false

@@ -1,247 +1,184 @@
-## keycloak setup
+This section of our Wiki documents our configuration of the BC Gov API-Gateway service we use for managing access to our hosted API services.
 
-* create a client in our custom realm for the API (
-  * CDOGS_APS
-  * confidential
+#### Sections of this page:
 
-## Our API deployment configuration on OpenShift:
+- [What is the API Gateway](#what-is-gateway)
+- [Keycloak Setup](#keycloak-setup)
+- [Authorization Profiles](#authorization-profiles)
+- [Gateway Service Configuration](#gateway-services)
+- [Network Policies with OpenShift](#network-policies)
+- [API Services Portal](#api-portal)
+- [Saved Configurations](#saved-configurations)
 
-* created PR deployemnt of CDOGS (in DEV namespace)
-* for app, use keycloak client ID and password for CDOGS_APS (update deployment config)
+#### External references:
 
-## Configure services in APS
+- [API Services Portal](https://api.gov.bc.ca/login)
+- [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/)
+- [BC Gov API Services](https://bcgov.github.io/aps-infra-platform/) documentation.
 
-* log in to the API Services Portal [APS](https://api.gov.bc.ca/oauth2/start?kc_idp_hint=idir&rd=%2Fadmin%2Fsignin%3Ff%3D%252Fmanager%252Fnamespaces)
-* create namespace (csst1)
-* give the rest of our team Access
-* create Service Account for managing our managingf our gatreway config
-* create auth profile (cdogs-profile-1)
-  * 'client credentials flow'
-  * managed - CDOGS_APS, `<secret>`
-* create a Product and link the auth profile
+<hr />
 
-## Gateway Service Configuration:
+### <a name="what-is-gateway"></a>What is the API Gateway?
 
-* install gwa
-  * connect to your namespace from local machine (Use access token to connect to your namespace)
+The API Gateway is powered by [Kong](https://konghq.com/install#kong-community) software and offers authentication, rate-limiting, request IP filtering and more for our APIs. It is part of the API Services Platform provided by a dedicated team (API Program Services - APS) at the Ministry of Citizen Service.
+They can be reached on rocketcat channel `#aps-ops`.
 
-```sh
-gwa init -P --api-version=2 --namespace=csst1 \
-  --client-id=sa-csst1-ca853245-dd0d006dd0d5 \
-  --client-secret=5fbc5e1b-317b-421e-9514-b4e684cfa778
-```
+Included with the platform is the [API Services Portal](https://api.gov.bc.ca/login) and [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/) which provides a way to configure our Gateway service and an obnboarding interface for consumers of our hosted APIs (for example [CHES](https://bcgov.github.io/common-service-showcase/services/ches.html) and [CDOGS](https://bcgov.github.io/common-service-showcase/services/cdogs.html)).
 
-(this creates a .env file in your cur Directory)
+Secure consumer access to our API is implemented using the OAUTH client credential grant flow. The API Services Portal provides a user interface for automating the backend keycloak configuration to support this. For more details see the APS Documentation on [Protecting an API with OAuth2 Client Credential Flow](https://bcgov.github.io/aps-infra-platform/guides/tutorial-idp-client-cred-flow/).
 
-* create a yaml file (sample.yaml) that includes:
+<hr />
 
-```yaml
-services:
-- name: cdogs-service-1
-  host: cdogs-app-pr-88.2250c5-dev.svc
-  tags: [ ns.csst1.dev ]
-  port: 3000
-  protocol: http
-  retries: 0
-  routes:
-  - name: cdogs-service-1-route
-    tags: [ ns.csst1.dev ]
-    hosts:
-    - cdogs.api.gov.bc.ca
-    paths:
-    - /api/v2/health
-    methods:
-    - GET
-    strip_path: false
-    https_redirect_status_code: 426
-    path_handling: v0
-    plugins:
-    - name: jwt-keycloak
-      tags: [ ns.csst1.dev ]
-      enabled: true
-      config:
-        algorithm: RS256
-        well_known_template: https://dev.oidc.gov.bc.ca/auth/realms/jbd6rnxw/.well-known/openid-configuration
-        allowed_iss:
-        - https://dev.oidc.gov.bc.ca/auth/realms/jbd6rnxw
-        run_on_preflight: true
-        iss_key_grace_period: 10
-        maximum_expiration: 0
-        claims_to_verify:
-        - exp
-        uri_param_names:
-        - jwt
-        cookie_names: []
-        scope: null
-        roles: null
-        realm_roles: null
-        client_roles: null
-        anonymous: null
-        consumer_match: true
-        consumer_match_claim: azp
-        consumer_match_claim_custom_id: true
-        consumer_match_ignore_not_found: false
+### <a name="api-portal"></a>API Services Portal
 
-```
-(see ocp specifics)
-you can convert your openapi spec to the service config
+When you first log in to the Portal (https://api.gov.bc.ca/login), choose the API Providers Login.
+In the top menu you can change to our Namespace `csst1`.
+Our team's management tasks can be found from the [main page](https://api.gov.bc.ca/manager/namespaces).
 
-* Publish your configuration: `gwa pg --dry-run sample.yaml`
+### Namespace Access
 
-# add NSP on OpenShift to allow traffic from api gateway to our API
+See in [Portal](https://api.gov.bc.ca/manager/namespace-access).
 
-```yaml
-spec:
-  podSelector:
-    matchLabels:
-      app: cdogs-pr-88
-  ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              environment: test
-              name: 264e6f
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              environment: prod
-              name: 264e6f
-  policyTypes:
-    - Ingress
-```
+This is where we give members of our team access to the Portal interface by clicking the 'Grant User Access' link.
+The team member must try to log into the Portal first, before you can find them.
+Users with the 'Access.Manage' permission will receive email notifications for Client Access Requests.
 
-* support mTLS (sharing of SSL certs) - optional
+<a name="service-account"></a>Service-Accounts can also be configured here. We currently have one service account that has all the permissions. You can create new ones if you need them. Service accounts can be used as basic auth credentials for getting a token (from the [APS token endpoint](https://authz.apps.gov.bc.ca/auth/realms/aps/protocol/openid-connect/token)) to use with the APS Portal API, the GWA CLI and more.
 
-# verify routes:
+<hr />
 
-```sh
-curl https://cdogs.api.gov.bc.ca/api/v2/health/headers
-```
+### <a name="keycloak-setup"></a>Keycloak Set up
 
-## add a draft Dataset
+For our Gateway services, we're using our own custom Keycloak realm in the SSO team's gold-tier service.
 
-* use Directory API:
-https://api.gov.bc.ca/ds/api/v2/console/#/API%20Directory/put-dataset
-  * get token:
-    * https://authz.apps.gov.bc.ca/auth/realms/aps/protocol/openid-connect/token
-    * (basic auth using SA above)
-    * body:
+- realm id: `comsvcauth`
+- [Admin console](https://dev.loginproxy.gov.bc.ca/auth/admin/master/console/#/realms/comsvcauth)
 
-```JSON
-{
-    "name": "cdogs_dataset",
-    "license_title": "Open Government Licence - British Columbia",
-    "security_class": "PUBLIC",
-    "view_audience": "Public",
-    "download_audience": "Public",
-    "record_publish_date": "2022-10-20",
-    "title": "Common Document Generation Service",
-    "notes": "Common Document Generation Service (CDOGS) is a common hosted service (API) for generating documents from templates, data documents, and assets.",
-    "tags": [
-        "CDOGS",
-        "document",
-        "document generation"
-    ],
-    "organization": "ministry-of-environment-and-climate-change-strategy",
-    "organizationUnit": "information-innovation-and-technology"
-}
-```
+For each API we offer through the gateway we need to create a confidential keycloak Client. (For example: [CDOGS](https://dev.loginproxy.gov.bc.ca/auth/admin/master/console/#/realms/comsvcauth/clients/daad8dde-7575-4e7b-9b66-44b61937ec0f) and [CHES](https://dev.loginproxy.gov.bc.ca/auth/admin/master/console/#/realms/comsvcauth/clients/dab734f1-0568-4c71-952d-05c041ea2c48)
 
-response:
+See [APS Documentation](https://bcgov.github.io/aps-infra-platform/guides/tutorial-idp-client-cred-flow/#a-prerequisites) for steps on specific configuration of the clients.
 
-```JSON
-{
-    "status": 200,
-    "result": "created",
-    "id": "3181",
-    "childResults": []
-}
-```
+We don't currently use any roles of scopes. However we do verify the `aud` claim in the access token. To allow this we need to enable the audience **Client Mapper** at the keyclaok realm level, as decribed in the [section on 'Client Mappers' here](https://bcgov.github.io/aps-infra-platform/guides/tutorial-idp-client-cred-flow/#e-optional-configuration).
 
-# Update Product with Dataset
+### <a name="authorization-profiles"></a>Authorization Profiles
 
-Seems easiest to use the swagger console again
+This is where we define how our APIs will be secured, in our case, using the Client Credentials auth flow. Our API consumers must have a Keycloak Client (Client ID and Secret are the credentials) that acts as a 'client' with a Service Account for the Client for our API itself (eg: CDOGS or CHES) that we set up in Keycloak in the previous section above.
 
-* GET product `GET /namespaces/{ns}/products`
-* Update product with dataset
+our Authorization Profiles can be setup either in the Portal UI or by using the [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/#/Authorization%20Profiles/put-issuer). Calls to the Portal Directory API must be authenticated using an access token obtained using a [Service Account](#service-account) for our namespace.
 
-body:
+When adding an Authorization Profile using the Portal UI you can do the following:
 
-```JSON
-  {
-    "name": "CDOGS",
-    "appId": "E06D07AACD77",
-    "dataset": "cdogs_dataset",
-    "environments": [
-      {
-        "name": "dev",
-        "active": false,
-        "approval": true,
-        "flow": "client-credentials",
-        "additionalDetailsToRequest": "Optional instructions for requester here..",
-        "appId": "72625E37",
-        "services": [
-          "cdogs-service-1"
-        ],
-        "legal": "terms-of-use-for-api-gateway-1",
-        "credentialIssuer": "cdogs-auth-profile-1"
-      }
-    ]
-  }
-```
+- choose the 'Client Credential Flow, using Client ID and Secret' option
+- Authorization
+  - Mode: Automatic
+  - We no longer check client claims in the token other than audience. Client Mappers > Audience should set  to the ID of our API Keycloak Client (eg: CDOGS or CHES)
+- Environment:
+  - Add a dev. test and prod environment
+  - idp Issuer URL is like `https://dev.loginproxy.gov.bc.ca/auth/realms/comsvcauth`
+  - Client Registration type is `managed`. Here you enter the Client ID and Secret of our API Keycloak Client (eg: CDOGS or CHES)
 
-Response:
+If you did want to use roles/scopes, as we were previously in CHES, you can configure this in the Portal UI as shown in [this screenshot](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/if-using-roles.PNG)
 
-```JSON
-{
-  "status": 200,
-  "result": "updated",
-  "id": "179",
-  "childResults": [
-    {
-      "status": 200,
-      "result": "no-change",
-      "id": "205",
-      "childResults": [],
-      "ownedBy": "179"
-    }
-  ]
-}
-```
+If you need to restore our existing configuration (for Auth Profile 1 and Auth Profile 2) you can use the Portal Directory console and PUT the the JSON in the [Authorization Profile](#saved-configurations) file below.
 
-Product will now show in *Preview Mode* in APS
+<hr />
 
-## Request CDOGS access -  API COnsumer workflow:
+### <a name="gateway-services"></a>Gateway Service Configuration
 
-* Go to API Directory: https://api.gov.bc.ca/devportal/api-directory or BC Data catalog (?)
-* click request access
-* add app
-* choose environment
-* note credentials
+The **Service** configuration can be created using a command line utility called [GWA](https://github.com/bcgov/gwa-cli/tree/v1.3.1#usage).
 
-## Grant access - API Providor workflow
+**Pre-requisite**: You have a [service account](#service-acount) to use with GWA to connect to your Namespace on the Gateway server.
 
-* receive email notification
-* can do auto-grant
-* log in to APS and grant access
-  * seems to be an error unless done from the alert banner
-  * can add labels to identify consumers
-  * add rate-limiting and ip restrictions
-  * revoke access
+1. Install [GWA](https://github.com/bcgov/gwa-cli/releases/tag/v1.3.1) utility on your workstation
+2. Connect to your namespace from local machine using a service account for your namespace (this creates a .env file in your current Directory):
 
------------
+    ```sh
+    gwa init -P --api-version=2 --namespace=<namespace> \
+      --client-id=<Client ID found in portal> \
+      --client-secret=<Client Secret found in portal>
+    ```
 
-# Conclusions
+3. Craft a Kong configuration file ([see example](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#3-prepare-configuration)) that defines the service and its routes for each of the endpoints of your API (eg `/email`, `/health`, etc..)
 
-* Overall the API gateway works as advertised.
-* After initial understanding (about 2 days)
-* I am quite quickly able to set up the required resources for the service (about 2 hours)
-* The setup I have tested is using the minimal configuration (that I expect to be viable).
-  * Not using CLient JWT Audience Mappers / Resource Scopes
-  * Roles are no longer required in CDOGS or CHES
-    * are we ok with any client in KC realm having access to API?
-* API CLeints will switch to a random client ID which is not recognizable
+    You can generate this yaml template by parsing our OpenAPI Spec. Although this can be done in one command, I found the interactive mode in GWA preferable.
 
-cient os anonymous
-labels in portal
-spreadsheet
+    **notes:**
+    - API spec needs to be JSON
+    - GWA didn't seem to find local files.
+    - API spec 3.0.2 supported, needs to be valid spec
+    - the `route` parameter is the desired url for your api
+    - the `service-url` is the target service. In our case it's the OpenShift service serving our node application (found in the OCP console)
+    - use interactive mode - `$ new gwa`
+
+    ```sh
+    $ gwa new https://cdogs-spec-online.gov.bc.ca/api/v1/api-spec.json \
+      --route-host cdogs-dev.api.gov.bc.ca \
+      --service-url cdogs-app-master.2250c5-dev.svc \
+      --outfile=cdogs-service-dev.yaml
+    ```
+
+    The output yaml file should look like one of the saved Gateway [Service Configurations files](#saved-configurations)
+
+    The process is also documented in the [APS documentation](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#41-gwa-command-line-recommended)
+
+4. Publish the gateway configuration
+
+    ```sh
+    gwa pg cdogs-service-dev.yaml
+    ```
+
+5. You can confirm your config was completed by GET all service configurations for our namespace using the [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/#/Gateway%20Services/get-gateway-routes). Note: at time of writing response fom APi did not return the plugin configuration on routes.
+
+The Response from the Portal Directory has been saved to a [Gateway Routes](saved-configurations) file.
+
+6. You can verify the routes have been added using cURL request
+
+  ```sh
+  curl https://cdogs.api.gov.bc.ca/api/v2/health/headers
+  ```
+
+**Note:** The configuration of the Gateway Service can also be done using requests to the Gateway Administration API ([gwa-api Swagger Console](https://gwa.api.gov.bc.ca/docs/)[gwa-api Postman Collection](https://openapi-to-postman.api.gov.bc.ca/?u=https://gwa.api.gov.bc.ca/docs/v2/openapi.yaml))
+
+### <a name="network-policies"></a>Network Policies with OpenShift
+
+Because our APIs are running on OpenShift, we need to create a Network Policy in the namespace for our API app to allow the Gateway's test and prod environments to route traffic to our API. The NSP's can be found in our OpenShift project namespaces (named, for example: 'allow-traffic-from-gateway-to-cdogs-master`)
+
+See a [Network Policy](#saved-configurations) at the bottom of this page as an example.
+
+<hr />
+
+### Products
+
+Each of our APIs (eg CDOGS or CHES) can be thought of as a Product. In configuration terms, a Product is the central entity that links our API Directory entry (dataset) to our Authroization Profile and Gateway Service
+
+Products can be managed in the Portal UI but they are easier to add using the [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/#/Products/put-product). GET'ing the config will return our current Product configuration that has been saved to a [Configuration](#saved-configurations) file in the section below
+
+**Note* At the time of writing there was a bug in the Portal where Product environments cannot be made active. The fix was to unlink the service (which technially works) but this seems to impact our API Metrics.
+There is a PR to fix it [here]( https://github.com/bcgov/api-services-portal/issues/639) and more background info in this [RocketChat thread](https://chat.developer.gov.bc.ca/channel/aps-ops?msg=Smha2k2f7m53eyLk5).
+
+<hr />
+
+### Datasets
+
+A Dataset can be thought of as metadata about our API that is displayed in the API Directory. It can be PUT and GET using APS [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/#/API%20Directory/put-dataset)
+
+Our current Dataset configuration and has been saved to a [Configuration](#saved-configurations) file in the section below
+
+<hr />
+
+### <a name="saved-configurations"></a>Saved Configurations
+
+The following files amount to our Gateway configuration for the CDOGS and CHES APIs.
+
+- [Authorization Profiles](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/auth-profiles.json)
+- Gateway Service definitions:
+  - [CDOGS - Dev](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/cdogs-service-dev.yaml)
+  - [CDOGS - test](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/cdogs-service-test.yaml)
+  - [CDOGS - Prod](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/cdogs-service-prod.yaml)
+  - [CHES - Dev](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/ches-service-dev.yaml)
+  - [CHES - Test](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/ches-service-test.yaml)
+  - [CHES - Prod](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/ches-service-prod.yaml)
+- [Gateway Routes](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/routes.json)
+- [OpenShift Network Policy](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/network-policy.yaml)
+- [Products](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/products.json)
+- [Datasets](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/api-gateway/datasets.json)

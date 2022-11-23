@@ -1,0 +1,94 @@
+[
+  {
+    "name": "CDOGS",
+    "appId": "D74D95F93FB5",
+    "dataset": "cdogs_dataset",
+    "environments": [
+      {
+        "name": "test",
+        "active": false,
+        "approval": true,
+        "flow": "client-credentials",
+        "additionalDetailsToRequest": "Please provide details of your project, Product Owner / Manager and contact details for your team.",
+        "appId": "0EAED424",
+        "services": [
+          "CDOGS-test"
+        ],
+        "legal": "terms-of-use-for-api-gateway-1",
+        "credentialIssuer": "Auth Profile 1"
+      },
+      {
+        "name": "dev",
+        "active": false,
+        "approval": true,
+        "flow": "client-credentials",
+        "additionalDetailsToRequest": "Please provide details of your project, Product Owner / Manager and contact details for your team.",
+        "appId": "906B4222",
+        "services": [
+          "CDOGS-dev"
+        ],
+        "legal": "terms-of-use-for-api-gateway-1",
+        "credentialIssuer": "Auth Profile 1"
+      },
+      {
+        "name": "prod",
+        "active": false,
+        "approval": true,
+        "flow": "client-credentials",
+        "additionalDetailsToRequest": "Please provide details of your project, Product Owner / Manager and contact details for your team.",
+        "appId": "29305A8F",
+        "services": [
+          "CDOGS-prod"
+        ],
+        "legal": "terms-of-use-for-api-gateway-1",
+        "credentialIssuer": "Auth Profile 1"
+      }
+    ]
+  },
+  {
+    "name": "CHES",
+    "appId": "1D3B66DAAD03",
+    "dataset": "ches_dataset",
+    "environments": [
+      {
+        "name": "test",
+        "active": false,
+        "approval": true,
+        "flow": "client-credentials",
+        "additionalDetailsToRequest": "Please provide details of your project, Product Owner / Manager and contact details for your team.",
+        "appId": "09C5071A",
+        "services": [
+          "CHES-test"
+        ],
+        "legal": "terms-of-use-for-api-gateway-1",
+        "credentialIssuer": "Auth Profile 2"
+      },
+      {
+        "name": "prod",
+        "active": false,
+        "approval": true,
+        "flow": "client-credentials",
+        "additionalDetailsToRequest": "Please provide details of your project, Product Owner / Manager and contact details for your team.",
+        "appId": "0943A91E",
+        "services": [
+          "CHES-prod"
+        ],
+        "legal": "terms-of-use-for-api-gateway-1",
+        "credentialIssuer": "Auth Profile 2"
+      },
+      {
+        "name": "dev",
+        "active": false,
+        "approval": true,
+        "flow": "client-credentials",
+        "additionalDetailsToRequest": "Please <br /> provide details of your project, Product Owner / Manager and contact details for your team.",
+        "appId": "CDACC9DF",
+        "services": [
+          "CHES-dev"
+        ],
+        "legal": "terms-of-use-for-api-gateway-1",
+        "credentialIssuer": "Auth Profile 2"
+      }
+    ]
+  }
+]
