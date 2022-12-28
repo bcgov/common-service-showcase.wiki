@@ -108,7 +108,9 @@ The **Service** configuration can be created using a command line utility called
     - API spec 3.0.2 supported, needs to be valid spec
     - the `route` parameter is the desired url for your api
     - the `service-url` is the target service. In our case it's the OpenShift service serving our node application (found in the OCP console)
-    - use interactive mode - `$ new gwa`
+    - use interactive mode - `$ gwa new`
+
+    - the following is supposed to work but doesn't currently:
 
     ```sh
     $ gwa new https://cdogs-spec-online.gov.bc.ca/api/v1/api-spec.json \
