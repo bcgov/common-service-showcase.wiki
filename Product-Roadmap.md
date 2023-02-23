@@ -6,24 +6,23 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 
 ## Future Work
 
-[Product Backlog](https://apps.nrs.gov.bc.ca/int/jira/secure/RapidBoard.jspa?rapidView=2025&projectKey=SHOWCASE&view=planning.nodetail&versions=visible&epics=visible)<br>Prioritized list of work 
+[Product Backlog](https://apps.nrs.gov.bc.ca/int/jira/secure/RapidBoard.jspa?rapidView=2025&projectKey=SHOWCASE&view=planning.nodetail&versions=visible&epics=visible)<br>Prioritized list of work
 
-[Overall Roadmap](https://apps.nrs.gov.bc.ca/int/confluence/display/SHOWCASE/Overall+Roadmap)<br>Overall Roadmap 
+[Overall Roadmap](https://apps.nrs.gov.bc.ca/int/confluence/display/SHOWCASE/Overall+Roadmap)<br>Overall Roadmap
 
 ## Applications in Scope
 [Product Catalogue](https://bcgov.github.io/common-service-showcase/)<br>Documentation and onboarding information about our common services.
 
 |Acronym|Name|Type|Vision|Status|
 |---|---|---|---|---|
-|[GETOK](https://github.com/bcgov/nr-get-token/)|Get Token|Standard Application|Enable Self Service Access to Common Services for Developers|Retiring|  
-|[CHESS](https://github.com/bcgov/common-hosted-email-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|Released|  
-|[CHES](https://github.com/bcgov/common-hosted-email-service/)|Common Hosted Email Service|Common Hosted Service|An API for sending email and doing email merge|Released|  
-|[BCBox](https://github.com/bcgov/bcbox/)|BCBox User Interface|COMS Consumer|Hosted UI for COMS|In development|  
-|[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Shared Documentation|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Documentation Tested and Ready for use|  
-|[COMS](https://github.com/bcgov/nr-common-object-management-service/)|Object Management|REST API|An API service using object storage to manage S3 objects from any application|Released|  
-|[COMSS](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Released (Retiring in favor of BCBox)| 
-|[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Released|  
-|[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|Released|  
+|[CHESS](https://github.com/bcgov/common-hosted-email-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|Released|
+|[CHES](https://github.com/bcgov/common-hosted-email-service/)|Common Hosted Email Service|Common Hosted Service|An API for sending email and doing email merge|Released|
+|[BCBox](https://github.com/bcgov/bcbox/)|BCBox User Interface|COMS Consumer|Hosted UI for COMS|In development|
+|[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Shared Documentation|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Documentation Tested and Ready for use|
+|[COMS](https://github.com/bcgov/nr-common-object-management-service/)|Object Management|REST API|An API service using object storage to manage S3 objects from any application|Released|
+|[COMSS](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Released (Retiring in favor of BCBox)|
+|[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Released|
+|[CDOGS](https://github.com/bcgov/document-generation/)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|Released|
 |[Certbot](https://github.com/BCDevOps/certbot)|Certbot |Common Service|Automatically update TLS Certificates on OpenShift Routes|Released|
 ### Roadmap Opportunities
 

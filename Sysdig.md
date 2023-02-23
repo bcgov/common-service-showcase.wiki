@@ -13,7 +13,7 @@ If your team has not yet visited sysdig yet, make sure they do so first and full
 ```sh
 export NAMESPACE_SET=<YOURNAMESPACELICENSEPLATE>
 
-oc process -n $NAMESPACE_SET-tools -f https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/templates/sysdig-template.yaml -p NAMESPACE_SET=$NAMESPACE_SET -o yaml | oc apply -n $NAMESPACE_SET-tools -f -
+oc process -n $NAMESPACE_SET-tools -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/templates/sysdig-template.yaml -p NAMESPACE_SET=$NAMESPACE_SET -o yaml | oc apply -n $NAMESPACE_SET-tools -f -
 ```
 
 This should generate two teams named `[NAMESPACE_SET]-sysdigteam` and `[NAMESPACE_SET]-team-persistent-storage`.

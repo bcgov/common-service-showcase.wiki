@@ -11,7 +11,7 @@ For the most part, connections into the cluster can take advantage of OpenShift 
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
 
-oc apply -n $NAMESPACE -f "https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/templates/default.np.yaml"
+oc apply -n $NAMESPACE -f "https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/templates/default.np.yaml"
 ```
 
 ---

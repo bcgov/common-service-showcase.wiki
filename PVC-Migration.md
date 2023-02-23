@@ -49,7 +49,7 @@ The following adds generic NSP rules to allow all internal network traffic in th
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
 
-oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/nsp.yaml -p NAMESPACE=$NAMESPACE -o yaml | oc apply -n $NAMESPACE -f -
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/nsp.yaml -p NAMESPACE=$NAMESPACE -o yaml | oc apply -n $NAMESPACE -f -
 ```
 
 ### Shut down the service(s) which use the PVC (may not be needed if it is Highly Available)

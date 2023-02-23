@@ -54,7 +54,7 @@ Pull requests are pulled to the reviewer's local environment for review before m
 
 ## database backups
 
-* uses bcgov backup container. see: https://github.com/bcgov/nr-get-token/wiki/Database-Backup#manual-run
+* uses bcgov backup container. see: https://github.com/bcgov/common-service-showcase/wiki/Database-Backup#manual-run
 
 ## Keycloak Admin
 

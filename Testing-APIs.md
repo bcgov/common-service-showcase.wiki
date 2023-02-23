@@ -83,7 +83,7 @@ Once you have your configmaps and secrets set up, you can run the following to d
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
 
-oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/wiki/bcgov/nr-get-token/assets/newman.yaml" -p SCHEDULE="0 1 * * *" -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/newman.yaml" -p SCHEDULE="0 1 * * *" -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 If deployed correctly, you will begin seeing pods running at 1 AM (or whatever you scheduled) in the project's pod list.
