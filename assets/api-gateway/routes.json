@@ -1,39 +1,40 @@
 [
   {
-    "name": "CHES-dev-postEmail",
+    "name": "COMS-prod-objectAddPermissions",
     "methods": [
-      "POST"
+      "PUT",
+      "OPTIONS"
     ],
     "paths": [
-      "/api/v1/email"
+      "/api/v1/permission/object/(?<objectId>\\S+)$"
     ],
     "hosts": [
-      "ches-dev.api.gov.bc.ca"
+      "coms.api.gov.bc.ca"
     ],
     "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
     ],
     "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
       "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
       ],
       "plugins": []
     },
-    "plugins": [
-      {}
-    ]
+    "plugins": []
   },
   {
-    "name": "CHES-prod-getHealth",
+    "name": "CHES-prod-index-v1-spec-yaml",
     "methods": [
       "GET"
     ],
     "paths": [
-      "/api/v1/health"
+      "/api/v1/api-spec.yaml"
     ],
     "hosts": [
       "ches.api.gov.bc.ca"
@@ -51,17 +52,246 @@
       ],
       "plugins": []
     },
+    "plugins": []
+  },
+  {
+    "name": "COMS-dev-readObject",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object/(?<objectId>\\S+)$"
+    ],
+    "hosts": [
+      "coms-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-dev",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-dev",
+      "host": "common-object-management-service-master.bb17f9-dev.svc",
+      "tags": [
+        "ns.csst1.coms-dev",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-test-createObjects",
+    "methods": [
+      "POST",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-dev-bucketSearchPermissions",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/permission/bucket"
+    ],
+    "hosts": [
+      "coms-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-dev",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-dev",
+      "host": "common-object-management-service-master.bb17f9-dev.svc",
+      "tags": [
+        "ns.csst1.coms-dev",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-dev-index-v1-spec-json",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/api-spec.json"
+    ],
+    "hosts": [
+      "coms-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-dev",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-dev",
+      "host": "common-object-management-service-master.bb17f9-dev.svc",
+      "tags": [
+        "ns.csst1.coms-dev",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-prod-objectRemovePermissions",
+    "methods": [
+      "DELETE",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/permission/object/(?<objectId>\\S+)$"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-prod-fetchMetadata",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object/metadata"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CHES-test-GetStatusMessage",
+    "methods": [
+      "GET"
+    ],
+    "paths": [
+      "/api/v1/status/(?<msgId>\\S+)$"
+    ],
+    "hosts": [
+      "ches-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.ches-test",
+      "ns.csst1"
+    ],
+    "service": {
+      "name": "CHES-test",
+      "host": "ches-app-master.b160aa-test.svc",
+      "tags": [
+        "ns.csst1.ches-test",
+        "ns.csst1"
+      ],
+      "plugins": []
+    },
     "plugins": [
       {}
     ]
   },
   {
-    "name": "CDOGS-prod-index-v2-spec-yaml",
+    "name": "COMS-prod-objectListPermissions",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/permission/object/(?<objectId>\\S+)$"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CDOGS-prod-index",
     "methods": [
       "GET"
     ],
     "paths": [
-      "/api/v2/api-spec.yaml"
+      "/"
     ],
     "hosts": [
       "cdogs.api.gov.bc.ca"
@@ -75,192 +305,6 @@
       "host": "cdogs-app-master.2250c5-prod.svc",
       "tags": [
         "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-dev-index-v1-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/docs"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-dev-index-v2-spec-json",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/api-spec.json"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-dev-index-v1-spec-json",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.json"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-dev-deleteTemplate",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-getHealth",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/health"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-index-v1",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-test-index-v1-spec-yaml",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.yaml"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
         "ns.csst1"
       ],
       "plugins": []
@@ -296,2406 +340,12 @@
     ]
   },
   {
-    "name": "CHES-prod-postEmail",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/email"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-prod-renderReportFromTemplate",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)/render$"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-index-v1-spec-yaml",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.yaml"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-index",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-getFileTypes",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/fileTypes"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-getTemplate",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-prod-getReport",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/render/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-renderReportFromTemplate",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)/render$"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-dev-GetStatusQuery",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/status"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-index-v2",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-prod-index-v1-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/docs"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-index-v1",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-test-v1GetHealth",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/health"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-prod-index-v2-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/docs"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-dev-index",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-test-v1PostDocGen",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/docGen"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-dev-PostPromoteMessage",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/promote/(?<msgId>\\S+)$"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-test-postPreview",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/emailMerge/preview"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-dev-postPreview",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/emailMerge/preview"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-dev-PostPromoteQuery",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/promote"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-dev-index-v2-spec-yaml",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/api-spec.yaml"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-test-index-v1-spec-yaml",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.yaml"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-dev-index-v1-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/docs"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-test-index-v1-spec-json",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.json"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-index-v2-spec-json",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/api-spec.json"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-test-index-v1-spec-json",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.json"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-getTemplate",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-index-v2-spec-yaml",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/api-spec.yaml"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-test-index-v2-spec-json",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/api-spec.json"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-test-getFileTypes",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/fileTypes"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-index-v1-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/docs"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-test-index-api",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-index-v1-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/docs"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-dev-renderReportFromTemplate",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)/render$"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-getReport",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/render/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-dev-index-v2-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/docs"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-dev-getHealth",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/health"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-PostPromoteMessage",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/promote/(?<msgId>\\S+)$"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-GetStatusQuery",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/status"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-dev-index-v1",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-index-v2",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-dev-postMerge",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/emailMerge"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-test-GetStatusMessage",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/status/(?<msgId>\\S+)$"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-uploadTemplateAndRenderReport",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v2/template/render"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-index-v1",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-prod-postMerge",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/emailMerge"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-dev-v1GetFileTypes",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/fileTypes"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-dev-index-v1-spec-yaml",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.yaml"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-prod-DeleteCancelQuery",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v1/cancel"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-test-PostPromoteQuery",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/promote"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-index",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-test-index-v1-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/docs"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-v1PostDocGen",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/docGen"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-prod-uploadTemplateAndRenderReport",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v2/template/render"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-dev-index-api",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-test-getHealth",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/health"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-GetStatusMessage",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/status/(?<msgId>\\S+)$"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-index-v1-spec-json",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.json"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-dev-DeleteCancelMessage",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v1/cancel/(?<msgId>\\S+)$"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-dev-getFileTypes",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/fileTypes"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-v1GetFileTypes",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/fileTypes"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-dev-getTemplate",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-dev-index-v1-spec-json",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.json"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-prod-DeleteCancelMessage",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v1/cancel/(?<msgId>\\S+)$"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-deleteReport",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v2/render/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
     "name": "CDOGS-dev-v1GetHealth",
     "methods": [
       "GET"
     ],
     "paths": [
       "/api/v1/health"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-index",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-getHealth",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/health"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-dev-getHealth",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/health"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-PostPromoteQuery",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/promote"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-postPreview",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/emailMerge/preview"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-test-index-api",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-dev-v1PostDocGen",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/docGen"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-test-postEmail",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/email"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-prod-index-v1-spec-yaml",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.yaml"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-dev-DeleteCancelQuery",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v1/cancel"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-dev-getReport",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/render/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-test-DeleteCancelQuery",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v1/cancel"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-index-v2-docs",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v2/docs"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-test-postMerge",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v1/emailMerge"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-prod-deleteTemplate",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-prod-index-api",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/"
-    ],
-    "hosts": [
-      "ches.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-prod",
-      "host": "ches-app-master.b160aa-prod.svc",
-      "tags": [
-        "ns.csst1.ches-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CHES-test-index-v1",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-test-uploadTemplate",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v2/template"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-test-deleteTemplate",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v2/template/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-test",
-      "host": "cdogs-app-master.2250c5-test.svc",
-      "tags": [
-        "ns.csst1.cdogs-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-dev-GetStatusMessage",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/status/(?<msgId>\\S+)$"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CDOGS-prod-deleteReport",
-    "methods": [
-      "DELETE"
-    ],
-    "paths": [
-      "/api/v2/render/(?<uid>\\S+)$"
-    ],
-    "hosts": [
-      "cdogs.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
-      "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": [
-      {}
-    ]
-  },
-  {
-    "name": "CHES-test-index",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/"
-    ],
-    "hosts": [
-      "ches-test.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-test",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
-      "tags": [
-        "ns.csst1.ches-test",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-dev-uploadTemplate",
-    "methods": [
-      "POST"
-    ],
-    "paths": [
-      "/api/v2/template"
     ],
     "hosts": [
       "cdogs-dev.api.gov.bc.ca"
@@ -2746,25 +396,83 @@
     ]
   },
   {
-    "name": "CHES-test-PostPromoteMessage",
+    "name": "COMS-dev-fetchTagsForVersion",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/version/tagging"
+    ],
+    "hosts": [
+      "coms-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-dev",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-dev",
+      "host": "common-object-management-service-master.bb17f9-dev.svc",
+      "tags": [
+        "ns.csst1.coms-dev",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-prod-updateObject",
+    "methods": [
+      "POST",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object/(?<objectId>\\S+)$"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CDOGS-dev-uploadTemplateAndRenderReport",
     "methods": [
       "POST"
     ],
     "paths": [
-      "/api/v1/promote/(?<msgId>\\S+)$"
+      "/api/v2/template/render"
     ],
     "hosts": [
-      "ches-test.api.gov.bc.ca"
+      "cdogs-dev.api.gov.bc.ca"
     ],
     "tags": [
-      "ns.csst1.ches-test",
+      "ns.csst1.cdogs-dev",
       "ns.csst1"
     ],
     "service": {
-      "name": "CHES-test",
-      "host": "ches-app-master.b160aa-test.svc",
+      "name": "CDOGS-dev",
+      "host": "cdogs-app-master.2250c5-dev.svc",
       "tags": [
-        "ns.csst1.ches-test",
+        "ns.csst1.cdogs-dev",
         "ns.csst1"
       ],
       "plugins": []
@@ -2774,38 +482,12 @@
     ]
   },
   {
-    "name": "CHES-dev-index-v1",
+    "name": "CDOGS-dev-index-v2-docs",
     "methods": [
       "GET"
     ],
     "paths": [
-      "/api/v1/"
-    ],
-    "hosts": [
-      "ches-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.ches-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CHES-dev",
-      "host": "ches-app-master.b160aa-dev.svc",
-      "tags": [
-        "ns.csst1.ches-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-dev-index-v1-spec-yaml",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/v1/api-spec.yaml"
+      "/api/v2/docs"
     ],
     "hosts": [
       "cdogs-dev.api.gov.bc.ca"
@@ -2826,12 +508,155 @@
     "plugins": []
   },
   {
-    "name": "CDOGS-prod-uploadTemplate",
+    "name": "COMS-test-index",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-prod-searchBuckets",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/bucket"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CHES-dev-GetStatusMessage",
+    "methods": [
+      "GET"
+    ],
+    "paths": [
+      "/api/v1/status/(?<msgId>\\S+)$"
+    ],
+    "hosts": [
+      "ches-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.ches-dev",
+      "ns.csst1"
+    ],
+    "service": {
+      "name": "CHES-dev",
+      "host": "ches-app-master.b160aa-dev.svc",
+      "tags": [
+        "ns.csst1.ches-dev",
+        "ns.csst1"
+      ],
+      "plugins": []
+    },
+    "plugins": [
+      {}
+    ]
+  },
+  {
+    "name": "CDOGS-dev-uploadTemplate",
     "methods": [
       "POST"
     ],
     "paths": [
       "/api/v2/template"
+    ],
+    "hosts": [
+      "cdogs-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.cdogs-dev",
+      "ns.csst1"
+    ],
+    "service": {
+      "name": "CDOGS-dev",
+      "host": "cdogs-app-master.2250c5-dev.svc",
+      "tags": [
+        "ns.csst1.cdogs-dev",
+        "ns.csst1"
+      ],
+      "plugins": []
+    },
+    "plugins": [
+      {}
+    ]
+  },
+  {
+    "name": "COMS-prod-bucketRemovePermissions",
+    "methods": [
+      "DELETE",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/permission/bucket/(?<bucketId>\\S+)$"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CDOGS-prod-getHealth",
+    "methods": [
+      "GET"
+    ],
+    "paths": [
+      "/api/v2/health"
     ],
     "hosts": [
       "cdogs.api.gov.bc.ca"
@@ -2854,12 +679,12 @@
     ]
   },
   {
-    "name": "CHES-test-DeleteCancelMessage",
+    "name": "CHES-test-index-v1-spec-json",
     "methods": [
-      "DELETE"
+      "GET"
     ],
     "paths": [
-      "/api/v1/cancel/(?<msgId>\\S+)$"
+      "/api/v1/api-spec.json"
     ],
     "hosts": [
       "ches-test.api.gov.bc.ca"
@@ -2877,17 +702,128 @@
       ],
       "plugins": []
     },
-    "plugins": [
-      {}
-    ]
+    "plugins": []
   },
   {
-    "name": "CDOGS-dev-deleteReport",
+    "name": "COMS-dev-readBucket",
     "methods": [
-      "DELETE"
+      "GET",
+      "OPTIONS"
     ],
     "paths": [
-      "/api/v2/render/(?<uid>\\S+)$"
+      "/api/v1/bucket/(?<bucketId>\\S+)$"
+    ],
+    "hosts": [
+      "coms-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-dev",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-dev",
+      "host": "common-object-management-service-master.bb17f9-dev.svc",
+      "tags": [
+        "ns.csst1.coms-dev",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CDOGS-test-index-v1-spec-json",
+    "methods": [
+      "GET"
+    ],
+    "paths": [
+      "/api/v1/api-spec.json"
+    ],
+    "hosts": [
+      "cdogs-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.cdogs-test",
+      "ns.csst1"
+    ],
+    "service": {
+      "name": "CDOGS-test",
+      "host": "cdogs-app-master.2250c5-test.svc",
+      "tags": [
+        "ns.csst1.cdogs-test",
+        "ns.csst1"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-prod-deleteTagging",
+    "methods": [
+      "DELETE",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object/(?<objectId>\\S+)/tagging$"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-prod-addMetadata",
+    "methods": [
+      "PATCH",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object/(?<objectId>\\S+)/metadata$"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CDOGS-dev-v1PostDocGen",
+    "methods": [
+      "POST"
+    ],
+    "paths": [
+      "/api/v1/docGen"
     ],
     "hosts": [
       "cdogs-dev.api.gov.bc.ca"
@@ -2908,6 +844,235 @@
     "plugins": [
       {}
     ]
+  },
+  {
+    "name": "CHES-dev-index-v1-docs",
+    "methods": [
+      "GET"
+    ],
+    "paths": [
+      "/api/v1/docs"
+    ],
+    "hosts": [
+      "ches-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.ches-dev",
+      "ns.csst1"
+    ],
+    "service": {
+      "name": "CHES-dev",
+      "host": "ches-app-master.b160aa-dev.svc",
+      "tags": [
+        "ns.csst1.ches-dev",
+        "ns.csst1"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-dev-searchUsers",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/user"
+    ],
+    "hosts": [
+      "coms-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-dev",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-dev",
+      "host": "common-object-management-service-master.bb17f9-dev.svc",
+      "tags": [
+        "ns.csst1.coms-dev",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-test-objectRemovePermissions",
+    "methods": [
+      "DELETE",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/permission/object/(?<objectId>\\S+)$"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-test-createBucket",
+    "methods": [
+      "PUT",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/bucket"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-test-addMetadata",
+    "methods": [
+      "PATCH",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object/(?<objectId>\\S+)/metadata$"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-test-deleteTagging",
+    "methods": [
+      "DELETE",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object/(?<objectId>\\S+)/tagging$"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-test-updateBucket",
+    "methods": [
+      "PATCH",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/bucket/(?<bucketId>\\S+)$"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-test-searchUsers",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/user"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
   },
   {
     "name": "CDOGS-dev-index-v2",
@@ -2936,12 +1101,70 @@
     "plugins": []
   },
   {
-    "name": "CDOGS-prod-v1GetHealth",
+    "name": "COMS-test-index-v1-spec-json",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/api-spec.json"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-test-listObjectVersion",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/object/(?<objectId>\\S+)/version$"
+    ],
+    "hosts": [
+      "coms-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
+      "tags": [
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CDOGS-prod-index-v1",
     "methods": [
       "GET"
     ],
     "paths": [
-      "/api/v1/health"
+      "/api/v1/"
     ],
     "hosts": [
       "cdogs.api.gov.bc.ca"
@@ -2955,6 +1178,61 @@
       "host": "cdogs-app-master.2250c5-prod.svc",
       "tags": [
         "ns.csst1.cdogs-prod",
+        "ns.csst1"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "COMS-prod-bucketSearchPermissions",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/permission/bucket"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CDOGS-test-getTemplate",
+    "methods": [
+      "GET"
+    ],
+    "paths": [
+      "/api/v2/template/(?<uid>\\S+)$"
+    ],
+    "hosts": [
+      "cdogs-test.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.cdogs-test",
+      "ns.csst1"
+    ],
+    "service": {
+      "name": "CDOGS-test",
+      "host": "cdogs-app-master.2250c5-test.svc",
+      "tags": [
+        "ns.csst1.cdogs-test",
         "ns.csst1"
       ],
       "plugins": []
@@ -2964,38 +1242,12 @@
     ]
   },
   {
-    "name": "CDOGS-dev-index-api",
+    "name": "CDOGS-prod-index-v2-spec-yaml",
     "methods": [
       "GET"
     ],
     "paths": [
-      "/api/"
-    ],
-    "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
-    ],
-    "tags": [
-      "ns.csst1.cdogs-dev",
-      "ns.csst1"
-    ],
-    "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
-      "tags": [
-        "ns.csst1.cdogs-dev",
-        "ns.csst1"
-      ],
-      "plugins": []
-    },
-    "plugins": []
-  },
-  {
-    "name": "CDOGS-prod-index-api",
-    "methods": [
-      "GET"
-    ],
-    "paths": [
-      "/api/"
+      "/api/v2/api-spec.yaml"
     ],
     "hosts": [
       "cdogs.api.gov.bc.ca"
@@ -3016,59 +1268,64 @@
     "plugins": []
   },
   {
-    "name": "CDOGS-prod-index-v1-spec-json",
+    "name": "COMS-test-deleteBucket",
     "methods": [
-      "GET"
+      "DELETE",
+      "OPTIONS"
     ],
     "paths": [
-      "/api/v1/api-spec.json"
+      "/api/v1/bucket/(?<bucketId>\\S+)$"
     ],
     "hosts": [
-      "cdogs.api.gov.bc.ca"
+      "coms-test.api.gov.bc.ca"
     ],
     "tags": [
-      "ns.csst1.cdogs-prod",
-      "ns.csst1"
+      "ns.csst1.coms-test",
+      "ns.csst1",
+      "OAS3_import"
     ],
     "service": {
-      "name": "CDOGS-prod",
-      "host": "cdogs-app-master.2250c5-prod.svc",
+      "name": "COMS-test",
+      "host": "common-object-management-service-master.bb17f9-test.svc",
       "tags": [
-        "ns.csst1.cdogs-prod",
-        "ns.csst1"
+        "ns.csst1.coms-test",
+        "ns.csst1",
+        "OAS3_import"
       ],
       "plugins": []
     },
     "plugins": []
   },
   {
-    "name": "CDOGS-dev-index",
+    "name": "CHES-dev-postEmail",
     "methods": [
-      "GET"
+      "POST"
     ],
     "paths": [
-      "/"
+      "/api/v1/email"
     ],
     "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
+      "ches-dev.api.gov.bc.ca"
     ],
     "tags": [
-      "ns.csst1.cdogs-dev",
+      "ns.csst1.ches-dev",
       "ns.csst1"
     ],
     "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
+      "name": "CHES-dev",
+      "host": "ches-app-master.b160aa-dev.svc",
       "tags": [
-        "ns.csst1.cdogs-dev",
+        "ns.csst1.ches-dev",
         "ns.csst1"
       ],
       "plugins": []
     },
-    "plugins": []
+    "plugins": [
+      {}
+    ]
   },
   {
-    "name": "CDOGS-dev-uploadTemplateAndRenderReport",
+    "name": "CDOGS-test-uploadTemplateAndRenderReport",
     "methods": [
       "POST"
     ],
@@ -3076,17 +1333,74 @@
       "/api/v2/template/render"
     ],
     "hosts": [
-      "cdogs-dev.api.gov.bc.ca"
+      "cdogs-test.api.gov.bc.ca"
     ],
     "tags": [
-      "ns.csst1.cdogs-dev",
+      "ns.csst1.cdogs-test",
       "ns.csst1"
     ],
     "service": {
-      "name": "CDOGS-dev",
-      "host": "cdogs-app-master.2250c5-dev.svc",
+      "name": "CDOGS-test",
+      "host": "cdogs-app-master.2250c5-test.svc",
       "tags": [
-        "ns.csst1.cdogs-dev",
+        "ns.csst1.cdogs-test",
+        "ns.csst1"
+      ],
+      "plugins": []
+    },
+    "plugins": [
+      {}
+    ]
+  },
+  {
+    "name": "COMS-prod-objectSearchPermissions",
+    "methods": [
+      "GET",
+      "OPTIONS"
+    ],
+    "paths": [
+      "/api/v1/permission/object"
+    ],
+    "hosts": [
+      "coms.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.coms-prod",
+      "ns.csst1",
+      "OAS3_import"
+    ],
+    "service": {
+      "name": "COMS-prod",
+      "host": "common-object-management-service-master.bb17f9-prod.svc",
+      "tags": [
+        "ns.csst1.coms-prod",
+        "ns.csst1",
+        "OAS3_import"
+      ],
+      "plugins": []
+    },
+    "plugins": []
+  },
+  {
+    "name": "CHES-dev-postPreview",
+    "methods": [
+      "POST"
+    ],
+    "paths": [
+      "/api/v1/emailMerge/preview"
+    ],
+    "hosts": [
+      "ches-dev.api.gov.bc.ca"
+    ],
+    "tags": [
+      "ns.csst1.ches-dev",
+      "ns.csst1"
+    ],
+    "service": {
+      "name": "CHES-dev",
+      "host": "ches-app-master.b160aa-dev.svc",
+      "tags": [
+        "ns.csst1.ches-dev",
         "ns.csst1"
       ],
       "plugins": []
