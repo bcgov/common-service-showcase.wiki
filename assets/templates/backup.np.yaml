@@ -21,8 +21,9 @@ objects:
               protocol: TCP
       podSelector:
         matchLabels:
+          app.kubernetes.io/instance: "${INSTANCE}"
+          app.kubernetes.io/name: "${NAME}"
           cluster-name: "${INSTANCE}"
-          statefulset: "${NAME}-${INSTANCE}"
           role: master
 parameters:
   - name: NAME
