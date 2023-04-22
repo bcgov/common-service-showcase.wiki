@@ -57,7 +57,7 @@ services:
           - PUT
           - OPTIONS
         paths:
-          - /bucket
+          - /api/v1/bucket
         strip_path: false
         hosts:
           - coms.api.gov.bc.ca
