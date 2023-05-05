@@ -10,18 +10,14 @@ objects:
       team:
         description: "The Sysdig Team for the ${NAMESPACE_SET} namespaces"
         users:
-          - name: david.cusack@gov.bc.ca
-            role: ROLE_TEAM_MANAGER
           - name: jujaga@gmail.com
-            role: ROLE_TEAM_MANAGER
+            role: ROLE_TEAM_EDIT
           - name: kmorel@parcsystems.ca
-            role: ROLE_TEAM_MANAGER
-          - name: lucas.oneil@gov.bc.ca
-            role: ROLE_TEAM_MANAGER
+            role: ROLE_TEAM_EDIT
           - name: sharolyn.hurley@gov.bc.ca
-            role: ROLE_TEAM_MANAGER
+            role: ROLE_TEAM_EDIT
           - name: tim.csaky@gov.bc.ca
-            role: ROLE_TEAM_MANAGER
+            role: ROLE_TEAM_EDIT
 
 parameters:
   - name: NAMESPACE_SET
