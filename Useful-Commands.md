@@ -18,6 +18,12 @@ export $NAMESPACE=<NAMESPACE>
 oc get imagestreamtag -n $NAMESPACE -o name | grep ':pr-' | sort | sed 's|imagestreamtag.image.openshift.io/||' | xargs oc tag -n $NAMESPACE -d
 ```
 
+for each namespace, creates empty file <namespace>.yaml, writes all the secrets in there and outputs to current local directory.
+
+``` sh
+oc projects -q | xargs -i sh -c 'type NUL > {}.yaml; oc get -n {} secrets -o yaml > {}.yaml'
+```
+
 ## Patroni
 
 Reinitializes Patroni cluster node (interactive)

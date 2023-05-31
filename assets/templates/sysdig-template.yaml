@@ -1,26 +1,18 @@
 ---
-apiVersion: template.openshift.io/v1
-kind: Template
-objects:
-  - apiVersion: ops.gov.bc.ca/v1alpha1
-    kind: SysdigTeam
-    metadata:
-      name: "${NAMESPACE_SET}-sysdigteam"
-    spec:
-      team:
-        description: "The Sysdig Team for the ${NAMESPACE_SET} namespaces"
-        users:
-          - name: jujaga@gmail.com
-            role: ROLE_TEAM_EDIT
-          - name: kmorel@parcsystems.ca
-            role: ROLE_TEAM_EDIT
-          - name: sharolyn.hurley@gov.bc.ca
-            role: ROLE_TEAM_EDIT
-          - name: tim.csaky@gov.bc.ca
-            role: ROLE_TEAM_EDIT
-
-parameters:
-  - name: NAMESPACE_SET
-    description: Target namespace set reference (i.e. 'b160aa')
-    displayName: Target Namespace
-    required: true
+apiVersion: ops.gov.bc.ca/v1alpha1
+kind: SysdigTeam
+metadata:
+  name: bb17f9-tools-sysdigteam
+  namespace: bb17f9-tools
+  spec:
+    team:
+      description: "The Sysdig Team for the bb17f9-tools namespaces"
+      users:
+        - name: jujaga@gmail.com
+          role: ROLE_TEAM_EDIT
+        - name: kmorel@parcsystems.ca
+          role: ROLE_TEAM_EDIT
+        - name: sharolyn.hurley@gov.bc.ca
+          role: ROLE_TEAM_EDIT
+        - name: tim.csaky@gov.bc.ca
+          role: ROLE_TEAM_EDIT

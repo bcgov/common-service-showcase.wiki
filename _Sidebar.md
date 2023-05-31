@@ -23,7 +23,6 @@
   - [Coding Style Guide](Coding-Style-Guide)
   - [Developer Relations](Developer-Relations)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
-  - [Useful Commands](Useful-Commands)
 - [Forms Services and Components](Forms)
   - [Common Hosted Form Service](Forms#common-hosted-forms-service---chefs)
   - [Common Forms Toolkit](Common-Forms-Toolkit)
@@ -44,6 +43,7 @@
   - [Service Stability](Service-Stability)
   - [URL and Route Management](URL-Route-Management)
   - [API-Gateway Configuration](API-Gateway)
+  - [Useful Commands](Useful-Commands)
 - Research
   - [CHEFS Analytics Investigation (Redash)](Chefs-Analytics-Investigation-Redash)
   - [Using COMS in shared SSO realm](Using-COMS-in-Shared-SSO-realm)
