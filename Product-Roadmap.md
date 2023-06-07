@@ -17,7 +17,7 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 |---|---|---|---|---|
 |[CHESS](https://github.com/bcgov/common-hosted-email-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|Released|
 |[CHES](https://github.com/bcgov/common-hosted-email-service/)|Common Hosted Email Service|Common Hosted Service|An API for sending email and doing email merge|Released|
-|[BCBox](https://github.com/bcgov/bcbox/)|BCBox User Interface|COMS Consumer|Hosted UI for COMS|In development|
+|[BCBox](https://github.com/bcgov/bcbox/)|BCBox User Interface|COMS Consumer|Hosted UI for COMS|Released|
 |[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Shared Documentation|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Documentation Tested and Ready for use|
 |[COMS](https://github.com/bcgov/nr-common-object-management-service/)|Object Management|REST API|An API service using object storage to manage S3 objects from any application|Released|
 |[COMSS](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Released (Retiring in favor of BCBox)|
