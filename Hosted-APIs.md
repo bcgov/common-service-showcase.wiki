@@ -7,7 +7,7 @@ This page provides a high-level overview of the onboarding process to our hosted
 | Common Service | Showcase Application |
 | --- | --- |
 | [Common Hosted Email Service (CHES)](https://bcgov.github.io/common-service-showcase/services/ches.html) | [CHES Showcase (CHESS)](https://chess.apps.silver.devops.gov.bc.ca/app/) |
-| [Common Document Generation Service (CDOGS)](https://bcgov.github.io/common-service-showcase/services/cdogs.html) | [Document Generation Showcase (DGRSC)](https://dgrsc.apps.silver.devops.gov.bc.ca/dgrsc/#/) |
+| [Common Document Generation Service (CDOGS)](https://bcgov.github.io/common-service-showcase/services/cdogs.html) | [Document Generation Showcase (DGRSC)](https://dgrsc-prod-master.apps.silver.devops.gov.bc.ca) |
 
 ## Getting API access
 
