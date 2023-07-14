@@ -24,13 +24,18 @@ for each namespace, creates empty file <namespace>.yaml, writes all the secrets 
 oc projects -q | xargs -i sh -c 'type NUL > {}.yaml; oc get -n {} secrets -o yaml > {}.yaml'
 ```
 
-for each namespace, give user a role
-
+for each namespace, give user a role (where <role> is 'admin','edit' or 'view' and user is azure email address.
 ```sh
-oc projects -q | xargs -i sh -c 'echo -e "\n{}:" && oc adm policy add-role-to-user admin <user> -n {}'
+oc projects -q | xargs -i sh -c 'echo -e "\n{}:" && oc adm policy add-role-to-user <role> <user> -n {}'
 ```
 
-oc projects -q | xargs -i sh -c 'echo -e "\n{}:" && oc adm policy remove-role-from-user admin <user> -n {}'
+for each namespace, give remove role from a user
+
+```sh
+oc projects -q | xargs -i sh -c 'echo -e "\n{}:" && oc adm policy remove-role-from-user <role> <user> -n {}'
+```
+for more details see: https://docs.developer.gov.bc.ca/grant-user-access-openshift/
+
 
 ## Patroni
 
