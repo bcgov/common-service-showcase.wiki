@@ -24,6 +24,14 @@ for each namespace, creates empty file <namespace>.yaml, writes all the secrets 
 oc projects -q | xargs -i sh -c 'type NUL > {}.yaml; oc get -n {} secrets -o yaml > {}.yaml'
 ```
 
+for each namespace, give user a role
+
+```sh
+oc projects -q | xargs -i sh -c 'echo -e "\n{}:" && oc adm policy add-role-to-user admin <user> -n {}'
+```
+
+oc projects -q | xargs -i sh -c 'echo -e "\n{}:" && oc adm policy remove-role-from-user admin <user> -n {}'
+
 ## Patroni
 
 Reinitializes Patroni cluster node (interactive)
