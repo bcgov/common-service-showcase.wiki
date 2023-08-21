@@ -122,7 +122,20 @@ services:
         hosts:
           - coms.api.gov.bc.ca
       - tags: [ ns.csst1.coms-prod, OAS3_import ]
-        name: COMS-prod-createObjects
+        name: COMS-prod-createObject
+        # disable writing payload to temp disk in gateway for speed gains
+        request_buffering: false
+        response_buffering: false
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - /api/v1/object
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-createObjectDeprecated
         # disable writing payload to temp disk in gateway for speed gains
         request_buffering: false
         response_buffering: false
@@ -169,6 +182,19 @@ services:
           - coms.api.gov.bc.ca
       - tags: [ ns.csst1.coms-prod, OAS3_import ]
         name: COMS-prod-updateObject
+        # disable writing payload to temp disk in gateway for speed gains
+        request_buffering: false
+        response_buffering: false
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - /api/v1/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-updateObjectDeprecated
         # disable writing payload to temp disk in gateway for speed gains
         request_buffering: false
         response_buffering: false
