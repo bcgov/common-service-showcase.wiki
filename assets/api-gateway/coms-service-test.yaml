@@ -135,19 +135,6 @@ services:
         hosts:
           - coms-test.api.gov.bc.ca
       - tags: [ ns.csst1.coms-test, OAS3_import ]
-        name: COMS-test-createObjectDeprecated
-        # disable writing payload to temp disk in gateway for speed gains
-        request_buffering: false
-        response_buffering: false
-        methods:
-          - POST
-          - OPTIONS
-        paths:
-          - /api/v1/object
-        strip_path: false
-        hosts:
-          - coms-test.api.gov.bc.ca
-      - tags: [ ns.csst1.coms-test, OAS3_import ]
         name: COMS-test-searchObjects
         methods:
           - GET
@@ -187,19 +174,6 @@ services:
         response_buffering: false
         methods:
           - PUT
-          - OPTIONS
-        paths:
-          - /api/v1/object/(?<objectId>\S+)$
-        strip_path: false
-        hosts:
-          - coms-test.api.gov.bc.ca
-      - tags: [ ns.csst1.coms-test, OAS3_import ]
-        name: COMS-test-updateObjectDeprecated
-        # disable writing payload to temp disk in gateway for speed gains
-        request_buffering: false
-        response_buffering: false
-        methods:
-          - POST
           - OPTIONS
         paths:
           - /api/v1/object/(?<objectId>\S+)$
