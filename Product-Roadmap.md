@@ -13,7 +13,7 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 ## Applications in Scope
 [Product Catalogue](https://bcgov.github.io/common-service-showcase/)<br>Documentation and onboarding information about our common services.
 
-|Acronym|Name|Type|Vision|Status|
+|Acronym and Repo link|Name|Type|Vision|Status|
 |---|---|---|---|---|
 |[CHESS](https://github.com/bcgov/common-hosted-email-service-showcase/)|Messaging Service|Showcase Application|To display capabilities and provide documentation for implementing|Released|
 |[CHES](https://github.com/bcgov/common-hosted-email-service/)|Common Hosted Email Service|Common Hosted Service|An API for sending email and doing email merge|Released|
