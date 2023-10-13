@@ -19,7 +19,7 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 |[CHES](https://github.com/bcgov/common-hosted-email-service/)|Common Hosted Email Service|Common Hosted Service|An API for sending email and doing email merge|Released|
 |[BCBox](https://github.com/bcgov/bcbox/)|BCBox User Interface|Common Hosted Web app - COMS Consumer|Hosted UI for COMS|Released|
 |[DS4PR](https://github.com/bcgov/nr-showcase-devops-tools/)|Deployment Strategy for Pull Requests|Shared Documentation|A common, reusable deployment strategy for pull-request-based pipeline support on Openshift|Documentation Tested and Ready for use|
-|[COMS](https://github.com/bcgov/nr-common-object-management-service/)|Object Management|REST API|An API service using object storage to manage S3 objects from any application|Released|
+|[COMS](https://github.com/bcgov/common-object-management-service/)|Object Management|REST API|An API service using object storage to manage S3 objects from any application|Released|
 |[COMSS](https://github.com/bcgov/nr-document-management-showcase/)|Document Management|Showcase Application|To display capabilities and provide documentation for implementing|Released (Retired in favor of BCBox)|
 |[DGRSC](https://github.com/bcgov/document-generation-showcase/)|Document Generation|Showcase Application|To display capabilities and provide documentation for implementing|Released|
 |[CDOGS](https://github.com/bcgov/common-document-generation-service)|Common Document Generation Service|Common Hosted Service|Provides an API that generates documents from a template, data document & static assets|Released|
