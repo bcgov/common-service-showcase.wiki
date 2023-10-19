@@ -75,6 +75,110 @@ Normally when one of the nodes in the cluster is not behaving correctly, you wil
 
 To reset a specific node, run `patronictl reinit <cluster_name>` and then follow the CLI prompts. It will ask you to select which member needs to be reinitialized. After choosing, in nearly all cases, the defective node will reboot and align itself to the current Patroni timeline. Unless a spurious error appears, your cluster should now be restored.
 
+### Stuck Replica WAL Replay
+
+One of the potential partial cluster degredation scenarios can occur when there are storage issues on the cluster platform. In situations like these, it may be possible to see rapid turnover of pods as they get evacuated off of nodes and shuffled to different machines. This shuffling may have some unintended consequences, especially if they happen too quickly within a short window of time. If you see pod logs that look something like the following, you may be in this situation:
+
+```txt
+2023-10-19 20:35:36,884 WARNING: Postgresql is not running.
+2023-10-19 20:35:37.266 UTC [33] LOG:  starting PostgreSQL 12.4 (Debian 12.4-1.pgdg100+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 8.3.0-6) 8.3.0, 64-bit
+2023-10-19 20:35:37.266 UTC [33] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2023-10-19 20:35:37.276 UTC [33] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2023-10-19 20:35:37.323 UTC [35] LOG:  database system was interrupted while in recovery at log time 2023-10-18 17:02:13 UTC
+2023-10-19 20:35:37.323 UTC [35] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+2023-10-19 20:35:37.324 UTC [36] FATAL:  the database system is starting up
+localhost:5432 - rejecting connections
+2023-10-19 20:35:37.349 UTC [35] LOG:  entering standby mode
+localhost:5432 - rejecting connections
+2023-10-19 20:35:37.360 UTC [38] FATAL:  the database system is starting up
+2023-10-19 20:35:37.372 UTC [35] LOG:  redo starts at 13D/6994218
+2023-10-19 20:35:37.563 UTC [35] LOG:  consistent recovery state reached at 13D/7A3FEB8
+2023-10-19 20:35:37.564 UTC [33] LOG:  database system is ready to accept read only connections
+2023-10-19 20:35:37.571 UTC [35] LOG:  invalid resource manager ID 46 at 13D/7B75520
+localhost:5432 - accepting connections
+2023-10-19 20:35:38.634 UTC [42] LOG:  fetching timeline history file for timeline 98 from primary server
+2023-10-19 20:35:38.644 UTC [42] LOG:  started streaming WAL from primary at 13D/7000000 on timeline 97
+2023-10-19 20:35:38.644 UTC [42] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 000000610000013D00000007 has already been removed
+2023-10-19 20:35:38.644 UTC [35] LOG:  new target timeline is 98
+2023-10-19 20:35:38.659 UTC [48] LOG:  started streaming WAL from primary at 13D/7000000 on timeline 97
+2023-10-19 20:35:38.659 UTC [48] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 000000610000013D00000007 has already been removed
+2023-10-19 20:35:38.673 UTC [49] LOG:  started streaming WAL from primary at 13D/7000000 on timeline 97
+2023-10-19 20:35:38.673 UTC [49] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 000000610000013D00000007 has already been removed
+2023-10-19 20:35:43.699 UTC [51] LOG:  started streaming WAL from primary at 13D/7000000 on timeline 97
+2023-10-19 20:35:43.699 UTC [51] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 000000610000013D00000007 has already been removed
+2023-10-19 20:35:48.703 UTC [52] LOG:  started streaming WAL from primary at 13D/7000000 on timeline 97
+2023-10-19 20:35:48.703 UTC [52] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 000000610000013D00000007 has already been removed
+2023-10-19 20:35:53.698 UTC [80] LOG:  started streaming WAL from primary at 13D/7000000 on timeline 97
+2023-10-19 20:35:53.698 UTC [80] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 000000610000013D00000007 has already been removed
+2023-10-19 20:35:58.702 UTC [81] LOG:  started streaming WAL from primary at 13D/7000000 on timeline 97
+2023-10-19 20:35:58.702 UTC [81] FATAL:  could not receive data from WAL stream: ERROR:  requested WAL segment 000000610000013D00000007 has already been removed
+```
+
+Note that in this log, the replica is unable to acquire a missing WAL stream segment and continually crash loops on that. This indicates that there may have been enough churn that failover and recovery was interrupted due to churn. In this scenario, it is likely you would be seeing only some of the cluster statefulset up and running. Unfortunately when this occurs, the only way to resolve this is to force a `patronictl reinit` on the affected member of the cluster. This will usually resolve the issue as it forces the replica to fresh start and reaquire all data from master. Below is a quick example of what a patroni debug and full restore session could look like in this scenario:
+
+```sh
+$ patronictl list
++------------------+--------------+---------+---------+----+-----------+
+| Member           | Host         | Role    | State   | TL | Lag in MB |
++ Cluster: master (6935853617700180003) ----+---------+----+-----------+
+| patroni-master-0 | 10.97.46.248 | Leader  | running | 98 |           |
+| patroni-master-1 | 10.97.72.18  | Replica | running | 97 |       194 |
+| patroni-master-2 | 10.97.22.190 | Replica | running | 97 |       168 |
++------------------+--------------+---------+---------+----+-----------+
+$ patronictl reinit master patroni-master-2
++------------------+--------------+---------+---------+----+-----------+
+| Member           | Host         | Role    | State   | TL | Lag in MB |
++ Cluster: master (6935853617700180003) ----+---------+----+-----------+
+| patroni-master-0 | 10.97.46.248 | Leader  | running | 98 |           |
+| patroni-master-1 | 10.97.72.18  | Replica | running | 97 |       194 |
+| patroni-master-2 | 10.97.22.190 | Replica | running | 97 |       168 |
++------------------+--------------+---------+---------+----+-----------+
+Are you sure you want to reinitialize members patroni-master-2? [y/N]: y
+Success: reinitialize for member patroni-master-2
+$ patronictl list
++------------------+--------------+---------+------------------+----+-----------+
+| Member           | Host         | Role    | State            | TL | Lag in MB |
++ Cluster: master (6935853617700180003) ----+------------------+----+-----------+
+| patroni-master-0 | 10.97.46.248 | Leader  | running          | 98 |           |
+| patroni-master-1 | 10.97.72.18  | Replica | running          | 97 |       207 |
+| patroni-master-2 | 10.97.22.190 | Replica | creating replica |    |   unknown |
++------------------+--------------+---------+------------------+----+-----------+
+$ patronictl list
++------------------+--------------+---------+---------+----+-----------+
+| Member           | Host         | Role    | State   | TL | Lag in MB |
++ Cluster: master (6935853617700180003) ----+---------+----+-----------+
+| patroni-master-0 | 10.97.46.248 | Leader  | running | 98 |           |
+| patroni-master-1 | 10.97.72.18  | Replica | running | 97 |       223 |
+| patroni-master-2 | 10.97.22.190 | Replica | running | 98 |         0 |
++------------------+--------------+---------+---------+----+-----------+
+$ patronictl reinit master patroni-master-1
++------------------+--------------+---------+---------+----+-----------+
+| Member           | Host         | Role    | State   | TL | Lag in MB |
++ Cluster: master (6935853617700180003) ----+---------+----+-----------+
+| patroni-master-0 | 10.97.46.248 | Leader  | running | 98 |           |
+| patroni-master-1 | 10.97.72.18  | Replica | running | 97 |       223 |
+| patroni-master-2 | 10.97.22.190 | Replica | running | 98 |         0 |
++------------------+--------------+---------+---------+----+-----------+
+Are you sure you want to reinitialize members patroni-master-1? [y/N]: y
+Success: reinitialize for member patroni-master-1
+$ patronictl list
++------------------+--------------+---------+------------------+----+-----------+
+| Member           | Host         | Role    | State            | TL | Lag in MB |
++ Cluster: master (6935853617700180003) ----+------------------+----+-----------+
+| patroni-master-0 | 10.97.46.248 | Leader  | running          | 98 |           |
+| patroni-master-1 | 10.97.72.18  | Replica | creating replica | 97 |   unknown |
+| patroni-master-2 | 10.97.22.190 | Replica | running          | 98 |         0 |
++------------------+--------------+---------+------------------+----+-----------+
+$ patronictl list
++------------------+--------------+---------+---------+----+-----------+
+| Member           | Host         | Role    | State   | TL | Lag in MB |
++ Cluster: master (6935853617700180003) ----+---------+----+-----------+
+| patroni-master-0 | 10.97.46.248 | Leader  | running | 98 |           |
+| patroni-master-1 | 10.97.72.18  | Replica | running | 98 |         0 |
+| patroni-master-2 | 10.97.22.190 | Replica | running | 98 |         0 |
++------------------+--------------+---------+---------+----+-----------+
+```
+
 ## Total Cluster Failure Recovery
 
 While total cluster failure is an exceedingly rare situation in a container environment, it can sometimes happen such as with [this incident](https://gist.github.com/jujaga/7b43c9c31d72a71d3103f36cc750088e). In this specific incident, our team was unfortunately not able to detect the initial Patroni cluster degredation incident and resolve it as outlined in the previous section. We ended up getting total cluster failure because of a series of cluster degredations over the span of a few days.
