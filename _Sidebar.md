@@ -22,6 +22,7 @@
 - Developer Resources
   - [Coding Style Guide](Coding-Style-Guide)
   - [Developer Relations](Developer-Relations)
+  - [Release Checklist](Release-Checklist)
   - [Setup GitHub Repo](Setup-GitHub-Repo)
 - [Forms Services and Components](Forms)
   - [Common Hosted Form Service](Forms#common-hosted-forms-service---chefs)
