@@ -8,11 +8,19 @@ metadata:
     team:
       description: "The Sysdig Team for the bb17f9-tools namespaces"
       users:
-        - name: jujaga@gmail.com
-          role: ROLE_TEAM_EDIT
-        - name: kmorel@parcsystems.ca
-          role: ROLE_TEAM_EDIT
-        - name: sharolyn.hurley@gov.bc.ca
-          role: ROLE_TEAM_EDIT
-        - name: tim.csaky@gov.bc.ca
-          role: ROLE_TEAM_EDIT
+      - name: sharolyn.hurley@gov.bc.ca
+        role: ROLE_TEAM_EDIT
+      - name: tyler.pantella@gov.bc.ca
+        role: ROLE_TEAM_EDIT
+      - name: kyle.1.morel@gov.bc.ca
+        role: ROLE_TEAM_EDIT
+      - name: jeremy.ho@gov.bc.ca
+        role: ROLE_TEAM_EDIT
+      - name: tim.csaky@gov.bc.ca
+        role: ROLE_TEAM_EDIT
+      - name: jatinder.singh@gov.bc.ca
+        role: ROLE_TEAM_EDIT
+      - name: norris.ng@gov.bc.ca
+        role: ROLE_TEAM_EDIT
+      - name: wilson.1.wong@gov.bc.ca
+        role: ROLE_TEAM_EDIT
