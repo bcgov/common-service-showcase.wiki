@@ -1,11 +1,14 @@
 _format_version: "1.1"
 services:
   - name: CDOGS-dev
-    host: cdogs-app-master.2250c5-dev.svc
+    host: common-document-generation-service-master.2250c5-dev.svc
     tags: [ ns.csst1.cdogs-dev ]
     port: 3000
     protocol: http
     retries: 0
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
     routes:
       - tags: [ ns.csst1.cdogs-dev ]
         name: CDOGS-dev-index
