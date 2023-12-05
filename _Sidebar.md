@@ -29,14 +29,12 @@
   - [Common Forms Toolkit](Common-Forms-Toolkit)
   - [Orbeon Forms](Orbeon-Forms)
 - [Observability](Observability)
-  - [Dashboards](Dashboards)
-    - [Elastic Stack](Elastic-Stack)
-    - [Metabase](Metabase)
   - Logging
     - [Checking Logs](Checking-Logs)
     - [Log Aggregation wtih Fluentd](Log-Aggregation-with-Fluentd)
     - [Logging to a Sidecar](Logging-to-a-Sidecar)
   - [Sysdig](Sysdig)
+  - [Metabase](Metabase)
 - Operations
   - [Network Policy](Network-Policy)
   - [PVC Migration](PVC-Migration)

@@ -1,0 +1,40 @@
+{
+  "alerts": [
+      {
+          "id": 16075919,
+          "version": 1,
+          "createdOn": 1701813727788,
+          "modifiedOn": 1701813727788,
+          "type": "PROMETHEUS",
+          "name": "BCBox  - HTTP 5xx Error",
+          "description": "BCBox (master) returned one or more 5xx HTTP errors over the last minute",
+          "enabled": true,
+          "severity": 2,
+          "timespan": 60000000,
+          "customNotification": {
+              "titleTemplate": "",
+              "useNewTemplate": true
+          },
+          "notificationCount": 0,
+          "teamId": 56931,
+          "autoCreated": false,
+          "rateOfChange": false,
+          "reNotifyMinutes": 30,
+          "reNotify": false,
+          "invalidMetrics": [],
+          "groupName": "default",
+          "links": [
+              {
+                  "type": "dashboard",
+                  "id": "406370"
+              }
+          ],
+          "noDataBehaviour": "DO_NOTHING",
+          "valid": true,
+          "severityLabel": "MEDIUM",
+          "condition": "sum by (kube_namespace_name,kube_workload_name)(rate(sysdig_container_net_http_statuscode_request_count{net_http_statuscode=~'5..',kube_namespace_name=~\".*\",kube_workload_name=~\".*master.*\"}[2m])) > 0\n",
+          "customerId": 23935,
+          "lastCheckTimeInMs": 1701815580000
+      }
+  ]
+}

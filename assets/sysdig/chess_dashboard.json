@@ -1,0 +1,629 @@
+{
+  "dashboard": {
+      "id": 406457,
+      "teamId": 57607,
+      "userId": 50649,
+      "name": "CHESS",
+      "panels": [
+          {
+              "id": 5,
+              "type": "basicTimechart",
+              "name": "Number of Requests Over Time",
+              "description": "",
+              "nullValueDisplayText": null,
+              "links": null,
+              "basicQueries": [
+                  {
+                      "enabled": true,
+                      "displayInfo": {
+                          "displayName": "",
+                          "timeSeriesDisplayNameTemplate": "",
+                          "type": "lines"
+                      },
+                      "format": {
+                          "unit": "number",
+                          "inputFormat": "1",
+                          "displayFormat": "auto",
+                          "decimals": null,
+                          "yAxis": "auto",
+                          "nullValueDisplayMode": "nullGap",
+                          "minInterval": null
+                      },
+                      "scope": {
+                          "expressions": [],
+                          "extendsDashboardScope": true
+                      },
+                      "compareTo": {
+                          "enabled": false,
+                          "delta": 1,
+                          "timeFormat": "hour"
+                      },
+                      "metrics": [
+                          {
+                              "id": "sysdig_container_net_http_request_count",
+                              "timeAggregation": "timeAvg",
+                              "groupAggregation": "avg",
+                              "descriptor": null,
+                              "sorting": null
+                          }
+                      ],
+                      "displayedValue": null,
+                      "segmentation": {
+                          "labels": [],
+                          "limit": 10,
+                          "direction": "desc"
+                      }
+                  }
+              ],
+              "applyScopeToAll": true,
+              "applySegmentationToAll": false,
+              "legendConfiguration": {
+                  "enabled": true,
+                  "position": "right",
+                  "layout": "table",
+                  "showCurrent": true,
+                  "width": null,
+                  "height": null
+              },
+              "axesConfiguration": {
+                  "bottom": {
+                      "enabled": true
+                  },
+                  "left": {
+                      "enabled": true,
+                      "displayName": "",
+                      "unit": "auto",
+                      "displayFormat": "auto",
+                      "decimals": null,
+                      "minValue": 0.0,
+                      "maxValue": null,
+                      "minInputFormat": "1",
+                      "maxInputFormat": "1",
+                      "scale": "linear"
+                  },
+                  "right": {
+                      "enabled": true,
+                      "displayName": "",
+                      "unit": "auto",
+                      "displayFormat": "auto",
+                      "decimals": null,
+                      "minValue": 0.0,
+                      "maxValue": null,
+                      "minInputFormat": "1",
+                      "maxInputFormat": "1",
+                      "scale": "linear"
+                  }
+              }
+          },
+          {
+              "id": 6,
+              "type": "basicTimechart",
+              "name": "Average and Max Request Time",
+              "description": "",
+              "nullValueDisplayText": null,
+              "links": null,
+              "basicQueries": [
+                  {
+                      "enabled": true,
+                      "displayInfo": {
+                          "displayName": "",
+                          "timeSeriesDisplayNameTemplate": "",
+                          "type": "lines"
+                      },
+                      "format": {
+                          "unit": "number",
+                          "inputFormat": "1",
+                          "displayFormat": "auto",
+                          "decimals": null,
+                          "yAxis": "auto",
+                          "nullValueDisplayMode": "nullGap",
+                          "minInterval": null
+                      },
+                      "scope": {
+                          "expressions": [],
+                          "extendsDashboardScope": true
+                      },
+                      "compareTo": {
+                          "enabled": false,
+                          "delta": 1,
+                          "timeFormat": "hour"
+                      },
+                      "metrics": [
+                          {
+                              "id": "sysdig_container_net_http_request_time",
+                              "timeAggregation": "avg",
+                              "groupAggregation": "avg",
+                              "descriptor": null,
+                              "sorting": null
+                          }
+                      ],
+                      "displayedValue": null,
+                      "segmentation": {
+                          "labels": [],
+                          "limit": 10,
+                          "direction": "desc"
+                      }
+                  },
+                  {
+                      "enabled": true,
+                      "displayInfo": {
+                          "displayName": "",
+                          "timeSeriesDisplayNameTemplate": "",
+                          "type": "lines"
+                      },
+                      "format": {
+                          "unit": "relativeTime",
+                          "inputFormat": "ns",
+                          "displayFormat": "auto",
+                          "decimals": null,
+                          "yAxis": "auto",
+                          "nullValueDisplayMode": "nullGap",
+                          "minInterval": null
+                      },
+                      "scope": {
+                          "expressions": [],
+                          "extendsDashboardScope": true
+                      },
+                      "compareTo": {
+                          "enabled": false,
+                          "delta": 1,
+                          "timeFormat": "hour"
+                      },
+                      "metrics": [
+                          {
+                              "id": "sysdig_container_net_http_request_time",
+                              "timeAggregation": "max",
+                              "groupAggregation": "max",
+                              "descriptor": null,
+                              "sorting": null
+                          }
+                      ],
+                      "displayedValue": null,
+                      "segmentation": {
+                          "labels": [],
+                          "limit": 10,
+                          "direction": "desc"
+                      }
+                  }
+              ],
+              "applyScopeToAll": true,
+              "applySegmentationToAll": false,
+              "legendConfiguration": {
+                  "enabled": true,
+                  "position": "right",
+                  "layout": "table",
+                  "showCurrent": true,
+                  "width": null,
+                  "height": null
+              },
+              "axesConfiguration": {
+                  "bottom": {
+                      "enabled": true
+                  },
+                  "left": {
+                      "enabled": true,
+                      "displayName": "",
+                      "unit": "auto",
+                      "displayFormat": "auto",
+                      "decimals": null,
+                      "minValue": 0.0,
+                      "maxValue": null,
+                      "minInputFormat": "1",
+                      "maxInputFormat": "1",
+                      "scale": "linear"
+                  },
+                  "right": {
+                      "enabled": true,
+                      "displayName": "",
+                      "unit": "auto",
+                      "displayFormat": "auto",
+                      "decimals": null,
+                      "minValue": 0.0,
+                      "maxValue": null,
+                      "minInputFormat": "ns",
+                      "maxInputFormat": "ns",
+                      "scale": "linear"
+                  }
+              }
+          },
+          {
+              "id": 9,
+              "type": "basicTimechart",
+              "name": "Status Codes Over Time",
+              "description": "",
+              "nullValueDisplayText": null,
+              "links": null,
+              "basicQueries": [
+                  {
+                      "enabled": true,
+                      "displayInfo": {
+                          "displayName": "",
+                          "timeSeriesDisplayNameTemplate": "",
+                          "type": "lines"
+                      },
+                      "format": {
+                          "unit": "number",
+                          "inputFormat": "1",
+                          "displayFormat": "auto",
+                          "decimals": null,
+                          "yAxis": "auto",
+                          "nullValueDisplayMode": "nullGap",
+                          "minInterval": null
+                      },
+                      "scope": {
+                          "expressions": [],
+                          "extendsDashboardScope": true
+                      },
+                      "compareTo": {
+                          "enabled": false,
+                          "delta": 1,
+                          "timeFormat": "hour"
+                      },
+                      "metrics": [
+                          {
+                              "id": "sysdig_container_net_http_statuscode_request_count",
+                              "timeAggregation": "timeAvg",
+                              "groupAggregation": "avg",
+                              "descriptor": null,
+                              "sorting": null
+                          }
+                      ],
+                      "displayedValue": null,
+                      "segmentation": {
+                          "labels": [
+                              {
+                                  "id": "net.http.statusCode",
+                                  "descriptor": {
+                                      "segmentations": [],
+                                      "documentId": "net.http.statusCode",
+                                      "id": "net.http.statusCode",
+                                      "metricType": "tag",
+                                      "type": "string",
+                                      "scale": 1.0,
+                                      "name": "HTTP status code",
+                                      "description": "HTTP response status code",
+                                      "category": "network",
+                                      "namespaces": [
+                                          "host.net"
+                                      ],
+                                      "scopes": [
+                                          "host",
+                                          "container"
+                                      ],
+                                      "timeAggregations": [
+                                          "concat",
+                                          "distinct",
+                                          "count"
+                                      ],
+                                      "groupAggregations": [
+                                          "concat",
+                                          "distinct",
+                                          "count"
+                                      ],
+                                      "aggregationForGroup": "none",
+                                      "createdAt": 1700591249000,
+                                      "hidden": false,
+                                      "experimental": false,
+                                      "deferred": false,
+                                      "identity": false,
+                                      "canMonitor": false,
+                                      "canGroupBy": false,
+                                      "canFilter": true,
+                                      "generatedFrom": "com.draios.model.metrics.http.HttpStatusCode",
+                                      "publicId": "net_http_statuscode",
+                                      "heuristic": false,
+                                      "documentType": "metric",
+                                      "segment": false,
+                                      "documentTimestamp": 1700591249000
+                                  },
+                                  "displayName": null,
+                                  "sorting": null
+                              }
+                          ],
+                          "limit": 10,
+                          "direction": "desc"
+                      }
+                  }
+              ],
+              "applyScopeToAll": true,
+              "applySegmentationToAll": false,
+              "legendConfiguration": {
+                  "enabled": true,
+                  "position": "right",
+                  "layout": "table",
+                  "showCurrent": true,
+                  "width": null,
+                  "height": null
+              },
+              "axesConfiguration": {
+                  "bottom": {
+                      "enabled": true
+                  },
+                  "left": {
+                      "enabled": true,
+                      "displayName": "",
+                      "unit": "auto",
+                      "displayFormat": "auto",
+                      "decimals": null,
+                      "minValue": 0.0,
+                      "maxValue": null,
+                      "minInputFormat": "1",
+                      "maxInputFormat": "1",
+                      "scale": "linear"
+                  },
+                  "right": {
+                      "enabled": true,
+                      "displayName": "",
+                      "unit": "auto",
+                      "displayFormat": "auto",
+                      "decimals": null,
+                      "minValue": 0.0,
+                      "maxValue": null,
+                      "minInputFormat": "1",
+                      "maxInputFormat": "1",
+                      "scale": "linear"
+                  }
+              }
+          },
+          {
+              "id": 10,
+              "type": "basicTimechart",
+              "name": "Request Types Over Time",
+              "description": "",
+              "nullValueDisplayText": null,
+              "links": null,
+              "basicQueries": [
+                  {
+                      "enabled": true,
+                      "displayInfo": {
+                          "displayName": "",
+                          "timeSeriesDisplayNameTemplate": "",
+                          "type": "lines"
+                      },
+                      "format": {
+                          "unit": "number",
+                          "inputFormat": "1",
+                          "displayFormat": "auto",
+                          "decimals": null,
+                          "yAxis": "auto",
+                          "nullValueDisplayMode": "nullGap",
+                          "minInterval": null
+                      },
+                      "scope": {
+                          "expressions": [],
+                          "extendsDashboardScope": true
+                      },
+                      "compareTo": {
+                          "enabled": false,
+                          "delta": 1,
+                          "timeFormat": "hour"
+                      },
+                      "metrics": [
+                          {
+                              "id": "sysdig_container_net_http_url_request_count",
+                              "timeAggregation": "timeAvg",
+                              "groupAggregation": "avg",
+                              "descriptor": null,
+                              "sorting": null
+                          }
+                      ],
+                      "displayedValue": null,
+                      "segmentation": {
+                          "labels": [
+                              {
+                                  "id": "net.http.method",
+                                  "descriptor": {
+                                      "segmentations": [],
+                                      "documentId": "net.http.method",
+                                      "id": "net.http.method",
+                                      "metricType": "tag",
+                                      "type": "string",
+                                      "scale": 1.0,
+                                      "name": "Method",
+                                      "description": "HTTP request method",
+                                      "category": "network",
+                                      "namespaces": [
+                                          "host.net"
+                                      ],
+                                      "scopes": [
+                                          "host",
+                                          "container"
+                                      ],
+                                      "timeAggregations": [
+                                          "concat",
+                                          "distinct",
+                                          "count"
+                                      ],
+                                      "groupAggregations": [
+                                          "concat",
+                                          "distinct",
+                                          "count"
+                                      ],
+                                      "aggregationForGroup": "none",
+                                      "createdAt": 1700591249000,
+                                      "hidden": false,
+                                      "experimental": false,
+                                      "deferred": false,
+                                      "identity": false,
+                                      "canMonitor": false,
+                                      "canGroupBy": false,
+                                      "canFilter": true,
+                                      "generatedFrom": "com.draios.model.metrics.http.HttpMethod",
+                                      "publicId": "net_http_method",
+                                      "heuristic": false,
+                                      "documentType": "metric",
+                                      "segment": false,
+                                      "documentTimestamp": 1700591249000
+                                  },
+                                  "displayName": null,
+                                  "sorting": null
+                              }
+                          ],
+                          "limit": 10,
+                          "direction": "desc"
+                      }
+                  }
+              ],
+              "applyScopeToAll": true,
+              "applySegmentationToAll": false,
+              "legendConfiguration": {
+                  "enabled": true,
+                  "position": "right",
+                  "layout": "table",
+                  "showCurrent": true,
+                  "width": null,
+                  "height": null
+              },
+              "axesConfiguration": {
+                  "bottom": {
+                      "enabled": true
+                  },
+                  "left": {
+                      "enabled": true,
+                      "displayName": "",
+                      "unit": "auto",
+                      "displayFormat": "auto",
+                      "decimals": null,
+                      "minValue": 0.0,
+                      "maxValue": null,
+                      "minInputFormat": "1",
+                      "maxInputFormat": "1",
+                      "scale": "linear"
+                  },
+                  "right": {
+                      "enabled": true,
+                      "displayName": "",
+                      "unit": "auto",
+                      "displayFormat": "auto",
+                      "decimals": null,
+                      "minValue": 0.0,
+                      "maxValue": null,
+                      "minInputFormat": "1",
+                      "maxInputFormat": "1",
+                      "scale": "linear"
+                  }
+              }
+          }
+      ],
+      "scopeExpressionList": [
+          {
+              "operand": "host.hostName",
+              "operator": "in",
+              "displayName": null,
+              "value": [],
+              "descriptor": {
+                  "segmentations": [],
+                  "documentId": "host.hostName",
+                  "id": "host.hostName",
+                  "metricType": "tag",
+                  "type": "string",
+                  "scale": 1.0,
+                  "name": "Hostname",
+                  "description": "Split by machine host name. Selecting this criterion usually has the effect of disabling grouping.",
+                  "category": "host",
+                  "namespaces": [
+                      "host"
+                  ],
+                  "scopes": [
+                      "host"
+                  ],
+                  "timeAggregations": [
+                      "concat",
+                      "distinct",
+                      "count"
+                  ],
+                  "groupAggregations": [
+                      "concat",
+                      "distinct",
+                      "count"
+                  ],
+                  "aggregationForGroup": "none",
+                  "createdAt": 1700591249000,
+                  "hidden": false,
+                  "experimental": false,
+                  "deferred": false,
+                  "identity": false,
+                  "canMonitor": false,
+                  "canGroupBy": true,
+                  "canFilter": true,
+                  "generatedFrom": "com.draios.model.metrics.host.HostName",
+                  "publicId": "host_hostname",
+                  "heuristic": false,
+                  "documentType": "metric",
+                  "segment": false,
+                  "documentTimestamp": 1700591249000
+              },
+              "variable": true,
+              "isVariable": true
+          }
+      ],
+      "eventDisplaySettings": {
+          "enabled": true,
+          "queryParams": {
+              "severities": [],
+              "alertStatuses": [],
+              "categories": [],
+              "filter": null,
+              "teamScope": false
+          }
+      },
+      "shared": true,
+      "public": false,
+      "version": 2,
+      "createdOn": 1701726739340,
+      "modifiedOn": 1701727037050,
+      "description": "",
+      "layout": [
+          {
+              "panelId": 5,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 4
+          },
+          {
+              "panelId": 6,
+              "x": 12,
+              "y": 0,
+              "w": 12,
+              "h": 4
+          },
+          {
+              "panelId": 9,
+              "x": 0,
+              "y": 4,
+              "w": 12,
+              "h": 4
+          },
+          {
+              "panelId": 10,
+              "x": 12,
+              "y": 4,
+              "w": 12,
+              "h": 4
+          }
+      ],
+      "sharingSettings": [
+          {
+              "role": "ROLE_RESOURCE_EDIT",
+              "member": {
+                  "type": "TEAM",
+                  "id": 57607,
+                  "name": "10d873-team",
+                  "teamTheme": "#73A1F7"
+              }
+          }
+      ],
+      "publicNotation": false,
+      "publicToken": "d5a3cbc3e6b243d89cf19afd1e04ad9a",
+      "favorite": false,
+      "schema": 3,
+      "username": "Tim Csaky (tim.csaky@gov.bc.ca)",
+      "permissions": [
+          "dashboards.delete",
+          "dashboards.sharing",
+          "dashboards.read",
+          "dashboards.edit"
+      ]
+  }
+}

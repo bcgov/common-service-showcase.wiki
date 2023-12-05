@@ -1,0 +1,790 @@
+{
+    "dashboard": {
+        "id": 406364,
+        "teamId": 57608,
+        "userId": 50649,
+        "name": "CHES",
+        "panels": [
+            {
+                "id": 1,
+                "type": "basicTable",
+                "name": "HTTP status codes",
+                "description": "",
+                "nullValueDisplayText": null,
+                "links": null,
+                "basicQueries": [
+                    {
+                        "enabled": true,
+                        "displayInfo": {
+                            "displayName": "Count",
+                            "timeSeriesDisplayNameTemplate": "",
+                            "type": "lines"
+                        },
+                        "format": {
+                            "unit": "number",
+                            "inputFormat": "1",
+                            "displayFormat": "auto",
+                            "decimals": null,
+                            "yAxis": "auto",
+                            "nullValueDisplayMode": "nullGap",
+                            "minInterval": null
+                        },
+                        "scope": {
+                            "expressions": [
+                                {
+                                    "operand": "container.name",
+                                    "operator": "in",
+                                    "displayName": "",
+                                    "value": [
+                                        "app"
+                                    ],
+                                    "descriptor": {
+                                        "segmentations": [],
+                                        "documentId": "container.name",
+                                        "id": "container.name",
+                                        "metricType": "tag",
+                                        "type": "string",
+                                        "scale": 1.0,
+                                        "name": "",
+                                        "description": "",
+                                        "category": "container",
+                                        "namespaces": [
+                                            "host.container"
+                                        ],
+                                        "scopes": [
+                                            "host",
+                                            "container"
+                                        ],
+                                        "timeAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "groupAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "aggregationForGroup": "none",
+                                        "createdAt": 1700591249000,
+                                        "hidden": false,
+                                        "experimental": false,
+                                        "deferred": false,
+                                        "identity": false,
+                                        "canMonitor": false,
+                                        "canGroupBy": true,
+                                        "canFilter": true,
+                                        "generatedFrom": "com.draios.model.metrics.container.ContainerName",
+                                        "publicId": "container_name",
+                                        "heuristic": false,
+                                        "documentType": "metric",
+                                        "segment": false,
+                                        "documentTimestamp": 1700591249000
+                                    },
+                                    "variable": false,
+                                    "isVariable": false
+                                }
+                            ],
+                            "extendsDashboardScope": true
+                        },
+                        "compareTo": {
+                            "enabled": false,
+                            "delta": 1,
+                            "timeFormat": "day"
+                        },
+                        "metrics": [
+                            {
+                                "id": "sysdig_container_net_http_statuscode_request_count",
+                                "timeAggregation": "sum",
+                                "groupAggregation": "sum",
+                                "descriptor": null,
+                                "sorting": null
+                            }
+                        ],
+                        "displayedValue": "entireRange",
+                        "segmentation": {
+                            "labels": [
+                                {
+                                    "id": "net.http.statusCode",
+                                    "descriptor": {
+                                        "segmentations": [],
+                                        "documentId": "net.http.statusCode",
+                                        "id": "net.http.statusCode",
+                                        "metricType": "tag",
+                                        "type": "string",
+                                        "scale": 1.0,
+                                        "name": "HTTP status code",
+                                        "description": "HTTP response status code",
+                                        "category": "network",
+                                        "namespaces": [
+                                            "host.net"
+                                        ],
+                                        "scopes": [
+                                            "host",
+                                            "container"
+                                        ],
+                                        "timeAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "groupAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "aggregationForGroup": "none",
+                                        "createdAt": 1700591249000,
+                                        "hidden": false,
+                                        "experimental": false,
+                                        "deferred": false,
+                                        "identity": false,
+                                        "canMonitor": false,
+                                        "canGroupBy": false,
+                                        "canFilter": true,
+                                        "generatedFrom": "com.draios.model.metrics.http.HttpStatusCode",
+                                        "publicId": "net_http_statuscode",
+                                        "heuristic": false,
+                                        "documentType": "metric",
+                                        "segment": false,
+                                        "documentTimestamp": 1700591249000
+                                    },
+                                    "displayName": "Status code",
+                                    "sorting": null
+                                }
+                            ],
+                            "limit": 10,
+                            "direction": "desc"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "type": "basicTimechart",
+                "name": "CPU Quota Used",
+                "description": "",
+                "nullValueDisplayText": null,
+                "links": null,
+                "basicQueries": [
+                    {
+                        "enabled": true,
+                        "displayInfo": {
+                            "displayName": "CPU quota used",
+                            "timeSeriesDisplayNameTemplate": "",
+                            "type": "lines"
+                        },
+                        "format": {
+                            "unit": "%",
+                            "inputFormat": "0-100",
+                            "displayFormat": "auto",
+                            "decimals": null,
+                            "yAxis": "auto",
+                            "nullValueDisplayMode": "nullGap",
+                            "minInterval": null
+                        },
+                        "scope": {
+                            "expressions": [],
+                            "extendsDashboardScope": true
+                        },
+                        "compareTo": {
+                            "enabled": false,
+                            "delta": 1,
+                            "timeFormat": "day"
+                        },
+                        "metrics": [
+                            {
+                                "id": "sysdig_container_cpu_quota_used_percent",
+                                "timeAggregation": "timeAvg",
+                                "groupAggregation": "avg",
+                                "descriptor": null,
+                                "sorting": null
+                            }
+                        ],
+                        "displayedValue": null,
+                        "segmentation": {
+                            "labels": [
+                                {
+                                    "id": "container.name",
+                                    "descriptor": {
+                                        "segmentations": [],
+                                        "documentId": "container.name",
+                                        "id": "container.name",
+                                        "metricType": "tag",
+                                        "type": "string",
+                                        "scale": 1.0,
+                                        "name": "",
+                                        "description": "",
+                                        "category": "container",
+                                        "namespaces": [
+                                            "host.container"
+                                        ],
+                                        "scopes": [
+                                            "host",
+                                            "container"
+                                        ],
+                                        "timeAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "groupAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "aggregationForGroup": "none",
+                                        "createdAt": 1700591249000,
+                                        "hidden": false,
+                                        "experimental": false,
+                                        "deferred": false,
+                                        "identity": false,
+                                        "canMonitor": false,
+                                        "canGroupBy": true,
+                                        "canFilter": true,
+                                        "generatedFrom": "com.draios.model.metrics.container.ContainerName",
+                                        "publicId": "container_name",
+                                        "heuristic": false,
+                                        "documentType": "metric",
+                                        "segment": false,
+                                        "documentTimestamp": 1700591249000
+                                    },
+                                    "displayName": null,
+                                    "sorting": null
+                                },
+                                {
+                                    "id": "kubernetes.namespace.name",
+                                    "descriptor": {
+                                        "documentId": "kubernetes.namespace.name",
+                                        "id": "kubernetes.namespace.name",
+                                        "metricType": "tag",
+                                        "type": "string",
+                                        "scale": 0.0,
+                                        "name": "kubernetes.namespace.name",
+                                        "description": "kubernetes.namespace.name",
+                                        "namespaces": [
+                                            "kubernetes.namespace"
+                                        ],
+                                        "scopes": [],
+                                        "timeAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "groupAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "aggregationForGroup": "none",
+                                        "hidden": false,
+                                        "experimental": false,
+                                        "deferred": false,
+                                        "identity": false,
+                                        "canMonitor": false,
+                                        "canGroupBy": true,
+                                        "canFilter": true,
+                                        "generatedFrom": "com.draios.model.metrics.custom.CustomMetric$Tag",
+                                        "publicId": "kube_namespace_name",
+                                        "heuristic": false,
+                                        "documentType": "metric",
+                                        "segment": false,
+                                        "documentTimestamp": 1701799044155
+                                    },
+                                    "displayName": null,
+                                    "sorting": null
+                                }
+                            ],
+                            "limit": 30,
+                            "direction": "desc"
+                        }
+                    }
+                ],
+                "applyScopeToAll": true,
+                "applySegmentationToAll": false,
+                "legendConfiguration": {
+                    "enabled": true,
+                    "position": "bottom",
+                    "layout": "table",
+                    "showCurrent": true,
+                    "width": null,
+                    "height": null
+                },
+                "axesConfiguration": {
+                    "bottom": {
+                        "enabled": true
+                    },
+                    "left": {
+                        "enabled": true,
+                        "displayName": "",
+                        "unit": "auto",
+                        "displayFormat": "auto",
+                        "decimals": null,
+                        "minValue": 0.0,
+                        "maxValue": null,
+                        "minInputFormat": "0-100",
+                        "maxInputFormat": "0-100",
+                        "scale": "linear"
+                    },
+                    "right": {
+                        "enabled": true,
+                        "displayName": "",
+                        "unit": "auto",
+                        "displayFormat": "auto",
+                        "decimals": null,
+                        "minValue": 0.0,
+                        "maxValue": null,
+                        "minInputFormat": "1",
+                        "maxInputFormat": "1",
+                        "scale": "linear"
+                    }
+                }
+            },
+            {
+                "id": 7,
+                "type": "basicTimechart",
+                "name": "Memory Limit Used",
+                "description": "",
+                "nullValueDisplayText": null,
+                "links": null,
+                "basicQueries": [
+                    {
+                        "enabled": true,
+                        "displayInfo": {
+                            "displayName": "Memory limit used",
+                            "timeSeriesDisplayNameTemplate": "",
+                            "type": "lines"
+                        },
+                        "format": {
+                            "unit": "%",
+                            "inputFormat": "0-100",
+                            "displayFormat": "auto",
+                            "decimals": null,
+                            "yAxis": "auto",
+                            "nullValueDisplayMode": "nullGap",
+                            "minInterval": null
+                        },
+                        "scope": {
+                            "expressions": [],
+                            "extendsDashboardScope": true
+                        },
+                        "compareTo": {
+                            "enabled": false,
+                            "delta": 1,
+                            "timeFormat": "day"
+                        },
+                        "metrics": [
+                            {
+                                "id": "sysdig_container_memory_limit_used_percent",
+                                "timeAggregation": "timeAvg",
+                                "groupAggregation": "avg",
+                                "descriptor": null,
+                                "sorting": null
+                            }
+                        ],
+                        "displayedValue": null,
+                        "segmentation": {
+                            "labels": [
+                                {
+                                    "id": "container.name",
+                                    "descriptor": {
+                                        "segmentations": [],
+                                        "documentId": "container.name",
+                                        "id": "container.name",
+                                        "metricType": "tag",
+                                        "type": "string",
+                                        "scale": 1.0,
+                                        "name": "",
+                                        "description": "",
+                                        "category": "container",
+                                        "namespaces": [
+                                            "host.container"
+                                        ],
+                                        "scopes": [
+                                            "host",
+                                            "container"
+                                        ],
+                                        "timeAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "groupAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "aggregationForGroup": "none",
+                                        "createdAt": 1700591249000,
+                                        "hidden": false,
+                                        "experimental": false,
+                                        "deferred": false,
+                                        "identity": false,
+                                        "canMonitor": false,
+                                        "canGroupBy": true,
+                                        "canFilter": true,
+                                        "generatedFrom": "com.draios.model.metrics.container.ContainerName",
+                                        "publicId": "container_name",
+                                        "heuristic": false,
+                                        "documentType": "metric",
+                                        "segment": false,
+                                        "documentTimestamp": 1700591249000
+                                    },
+                                    "displayName": null,
+                                    "sorting": null
+                                },
+                                {
+                                    "id": "kubernetes.namespace.name",
+                                    "descriptor": {
+                                        "documentId": "kubernetes.namespace.name",
+                                        "id": "kubernetes.namespace.name",
+                                        "metricType": "tag",
+                                        "type": "string",
+                                        "scale": 0.0,
+                                        "name": "kubernetes.namespace.name",
+                                        "description": "kubernetes.namespace.name",
+                                        "namespaces": [
+                                            "kubernetes.namespace"
+                                        ],
+                                        "scopes": [],
+                                        "timeAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "groupAggregations": [
+                                            "concat",
+                                            "distinct",
+                                            "count"
+                                        ],
+                                        "aggregationForGroup": "none",
+                                        "hidden": false,
+                                        "experimental": false,
+                                        "deferred": false,
+                                        "identity": false,
+                                        "canMonitor": false,
+                                        "canGroupBy": true,
+                                        "canFilter": true,
+                                        "generatedFrom": "com.draios.model.metrics.custom.CustomMetric$Tag",
+                                        "publicId": "kube_namespace_name",
+                                        "heuristic": false,
+                                        "documentType": "metric",
+                                        "segment": false,
+                                        "documentTimestamp": 1701799044155
+                                    },
+                                    "displayName": null,
+                                    "sorting": null
+                                }
+                            ],
+                            "limit": 30,
+                            "direction": "desc"
+                        }
+                    }
+                ],
+                "applyScopeToAll": false,
+                "applySegmentationToAll": false,
+                "legendConfiguration": {
+                    "enabled": true,
+                    "position": "bottom",
+                    "layout": "table",
+                    "showCurrent": true,
+                    "width": null,
+                    "height": null
+                },
+                "axesConfiguration": {
+                    "bottom": {
+                        "enabled": true
+                    },
+                    "left": {
+                        "enabled": true,
+                        "displayName": "",
+                        "unit": "auto",
+                        "displayFormat": "auto",
+                        "decimals": null,
+                        "minValue": 0.0,
+                        "maxValue": null,
+                        "minInputFormat": "1",
+                        "maxInputFormat": "1",
+                        "scale": "linear"
+                    },
+                    "right": {
+                        "enabled": true,
+                        "displayName": "",
+                        "unit": "auto",
+                        "displayFormat": "auto",
+                        "decimals": null,
+                        "minValue": 0.0,
+                        "maxValue": null,
+                        "minInputFormat": "1",
+                        "maxInputFormat": "1",
+                        "scale": "linear"
+                    }
+                }
+            },
+            {
+                "id": 8,
+                "type": "advancedTimechart",
+                "name": "Disk % Usage per PVC",
+                "description": "",
+                "nullValueDisplayText": "",
+                "links": null,
+                "advancedQueries": [
+                    {
+                        "query": "topk(25,kubelet_volume_stats_used_bytes{$__scope} / (kubelet_volume_stats_capacity_bytes{$__scope}))",
+                        "enabled": true,
+                        "displayInfo": {
+                            "displayName": "PVC < Namespace < Cluster",
+                            "timeSeriesDisplayNameTemplate": "{{persistentvolumeclaim}}  <  {{namespace}} < {{kube_cluster_name}}",
+                            "type": "lines"
+                        },
+                        "format": {
+                            "unit": "%",
+                            "inputFormat": "0-1",
+                            "displayFormat": "auto",
+                            "decimals": null,
+                            "yAxis": "auto",
+                            "nullValueDisplayMode": "nullZero",
+                            "minInterval": null
+                        },
+                        "compareTo": {
+                            "enabled": false,
+                            "delta": 1,
+                            "timeFormat": "day"
+                        }
+                    }
+                ],
+                "legendConfiguration": {
+                    "enabled": true,
+                    "position": "bottom",
+                    "layout": "table",
+                    "showCurrent": true,
+                    "width": null,
+                    "height": null
+                },
+                "axesConfiguration": {
+                    "bottom": {
+                        "enabled": true
+                    },
+                    "left": {
+                        "enabled": true,
+                        "displayName": null,
+                        "unit": "auto",
+                        "displayFormat": "auto",
+                        "decimals": null,
+                        "minValue": 0.0,
+                        "maxValue": null,
+                        "minInputFormat": "0-100",
+                        "maxInputFormat": "0-100",
+                        "scale": "linear"
+                    },
+                    "right": {
+                        "enabled": true,
+                        "displayName": null,
+                        "unit": "auto",
+                        "displayFormat": "auto",
+                        "decimals": null,
+                        "minValue": 0.0,
+                        "maxValue": null,
+                        "minInputFormat": "1",
+                        "maxInputFormat": "1",
+                        "scale": "linear"
+                    }
+                }
+            },
+            {
+                "id": 9,
+                "type": "advancedTimechart",
+                "name": "Patroni pods available",
+                "description": "",
+                "nullValueDisplayText": null,
+                "links": null,
+                "advancedQueries": [
+                    {
+                        "query": "sum by(kube_namespace_name,kube_workload_name)(kube_workload_status_ready{$__scope, kube_workload_name=~\".*patroni.*\"})",
+                        "enabled": true,
+                        "displayInfo": {
+                            "displayName": "Patroni pods available",
+                            "timeSeriesDisplayNameTemplate": "{{kube_workload_name}} < {{kube_namespace_name}}",
+                            "type": "lines"
+                        },
+                        "format": {
+                            "unit": "number",
+                            "inputFormat": "1",
+                            "displayFormat": "auto",
+                            "decimals": null,
+                            "yAxis": "auto",
+                            "nullValueDisplayMode": "connectDotted",
+                            "minInterval": null
+                        },
+                        "compareTo": {
+                            "enabled": false,
+                            "delta": 1,
+                            "timeFormat": "day"
+                        }
+                    }
+                ],
+                "legendConfiguration": {
+                    "enabled": true,
+                    "position": "bottom",
+                    "layout": "table",
+                    "showCurrent": true,
+                    "width": null,
+                    "height": null
+                },
+                "axesConfiguration": {
+                    "bottom": {
+                        "enabled": true
+                    },
+                    "left": {
+                        "enabled": true,
+                        "displayName": null,
+                        "unit": "auto",
+                        "displayFormat": "auto",
+                        "decimals": null,
+                        "minValue": 0.0,
+                        "maxValue": null,
+                        "minInputFormat": "1",
+                        "maxInputFormat": "1",
+                        "scale": "linear"
+                    },
+                    "right": {
+                        "enabled": true,
+                        "displayName": null,
+                        "unit": "auto",
+                        "displayFormat": "auto",
+                        "decimals": null,
+                        "minValue": 0.0,
+                        "maxValue": null,
+                        "minInputFormat": "1",
+                        "maxInputFormat": "1",
+                        "scale": "linear"
+                    }
+                }
+            }
+        ],
+        "scopeExpressionList": [
+            {
+                "operand": "kubernetes.namespace.name",
+                "operator": "in",
+                "displayName": "",
+                "value": [
+                    "2250c5-prod"
+                ],
+                "descriptor": {
+                    "documentId": "kubernetes.namespace.name",
+                    "id": "kubernetes.namespace.name",
+                    "metricType": "tag",
+                    "type": "string",
+                    "scale": 0.0,
+                    "name": "kubernetes.namespace.name",
+                    "description": "kubernetes.namespace.name",
+                    "namespaces": [
+                        "kubernetes.namespace"
+                    ],
+                    "scopes": [],
+                    "timeAggregations": [
+                        "concat",
+                        "distinct",
+                        "count"
+                    ],
+                    "groupAggregations": [
+                        "concat",
+                        "distinct",
+                        "count"
+                    ],
+                    "aggregationForGroup": "none",
+                    "hidden": false,
+                    "experimental": false,
+                    "deferred": false,
+                    "identity": false,
+                    "canMonitor": false,
+                    "canGroupBy": true,
+                    "canFilter": true,
+                    "generatedFrom": "com.draios.model.metrics.custom.CustomMetric$Tag",
+                    "publicId": "kube_namespace_name",
+                    "heuristic": false,
+                    "documentType": "metric",
+                    "segment": false,
+                    "documentTimestamp": 1701799044155
+                },
+                "variable": true,
+                "isVariable": true
+            }
+        ],
+        "eventDisplaySettings": {
+            "enabled": true,
+            "queryParams": {
+                "severities": [],
+                "alertStatuses": [],
+                "categories": [],
+                "filter": "",
+                "teamScope": false
+            }
+        },
+        "shared": true,
+        "public": false,
+        "version": 18,
+        "createdOn": 1701296374873,
+        "modifiedOn": 1701463545811,
+        "description": "",
+        "layout": [
+            {
+                "panelId": 1,
+                "x": 0,
+                "y": 6,
+                "w": 7,
+                "h": 6
+            },
+            {
+                "panelId": 6,
+                "x": 7,
+                "y": 0,
+                "w": 7,
+                "h": 6
+            },
+            {
+                "panelId": 7,
+                "x": 0,
+                "y": 0,
+                "w": 7,
+                "h": 6
+            },
+            {
+                "panelId": 8,
+                "x": 7,
+                "y": 6,
+                "w": 7,
+                "h": 6
+            },
+            {
+                "panelId": 9,
+                "x": 14,
+                "y": 0,
+                "w": 7,
+                "h": 6
+            }
+        ],
+        "sharingSettings": [
+            {
+                "role": "ROLE_RESOURCE_EDIT",
+                "member": {
+                    "type": "TEAM",
+                    "id": 57608,
+                    "name": "b160aa-team",
+                    "teamTheme": "#73A1F7"
+                }
+            }
+        ],
+        "publicNotation": false,
+        "publicToken": "8ee519d9ce9742c3b17f7fa247618db3",
+        "favorite": false,
+        "schema": 3,
+        "username": "Tim Csaky (tim.csaky@gov.bc.ca)",
+        "permissions": [
+            "dashboards.delete",
+            "dashboards.sharing",
+            "dashboards.read",
+            "dashboards.edit"
+        ]
+    }
+}

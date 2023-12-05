@@ -1,27 +1,92 @@
-# Sysdig
+This page gives a brief overview of our use of Sysdig
 
-This page contains quick notes on setting up Sysdig for your namespace(s). To fully utilize Sysdig, you will want to have a general grasp of how to use PromQL querying.
+#### Sections of this page
 
-## References
+- [Access](#access)
+- [Sysdig API](#sysdig-api)
+- [Dashboards](#dashboards)
+- [Alerts](#alerts)
+- [Saved Configurations](#saved-configurations)
 
-- [Devhub Sysdig Documentation](https://developer.gov.bc.ca/OpenShift-User-Guide-to-Creating-and-Using-a-Sysdig-Team-for-Monitoring)
+#### External Links
 
-## Setup
+- BCDevOps Sysdig Monitor Service: https://app.sysdigcloud.com/api/oauth/openid/bcdevops
+- Sysdig documentation: https://docs.sysdig.com/en/docs/sysdig-monitor/
 
-If your team has not yet visited sysdig yet, make sure they do so first and fully log into their system as they need to exist first before they can be associated to a namespace. Once that is done, for each set of namespaces, you will want to run the following:
+## Access
+
+In the Sysdig UI, resources are available within the scope of a Team. We have one team per project. switch Team scope (from lower left-hand link) to see resourses for that project. After logging in to sysdig (using your Azure gov id), you need to switch to the team context in which the project exists. see Sysdig docs for [more details](https://docs.sysdig.com/en/docs/administration/administration-settings/access-and-secrets/user-and-team-administration/#how-team-membership-affects-users-experience-of-the-ui)
+
+An OpenShift SysdigTeam operator must be configured in the *-tools namespaces in OpenShift to enable access. BC Gov platform team have a guide for [configuring access](https://docs.developer.gov.bc.ca/sysdig-monitor-setup-team/
+https://app.sysdigcloud.com/#/settings/teams).
+
+## Sysdig API
+
+There's a REST api for manging our Sysdig configuration.
+Sysdig API spec: [https://app.sysdigcloud.com/api/public/docs/index.html](https://app.sysdigcloud.com/api/public/docs/index.html)
+
+To authenticate, get token from sysdig by going to [user settings](https://app.sysdigcloud.com/#/settings/user) (scoped to current team): and add a `Authorization: Bearer <token>` header to the api requests.
+
+For example, to list dashboards:
 
 ```sh
-export NAMESPACE_SET=<YOURNAMESPACELICENSEPLATE>
-
-oc process -n $NAMESPACE_SET-tools -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/templates/sysdig-template.yaml -p NAMESPACE_SET=$NAMESPACE_SET -o yaml | oc apply -n $NAMESPACE_SET-tools -f -
+GET https://app.sysdigcloud.com/api/v3/dashboards/list HTTP/1.1
+Authorization: Bearer abcdefg-a574-4359-b6c9-fa3e2dc30acb
+Accept: application/json
 ```
 
-This should generate two teams named `[NAMESPACE_SET]-sysdigteam` and `[NAMESPACE_SET]-team-persistent-storage`.
+All Sysdig resources have been [saved to our wiki](#saved-configurations)
 
-*Note: Do not manage your team through the Sysdig interface. You MUST update it through the OCP4 SysdigTeam custom resource manifest!*
+## Dashboards
 
-## Errata
+There are a library of pre-built dashboards for our projects. These show a range of data including details of our deployment, http, application and much more. We also have our own dashbaords for our most useful metrics.
+After logging in to sysdig (using your Azure gov id), you need to switch to the team context in which the project exists. see: [Access] information above. You can find the [dashbaord](https://app.sysdigcloud.com/#/dashboards?last=1209600).
 
-- Some dashboards will only work under certain contexts, such as PVC monitoring. Make sure you are in the right team if you are unable to get data to populate.
-- You will not be able to create dashboards that span across different license plates. While that would be ideal in our case since we manage many projects, it simply is not possible with the current Sysdig platform setup.
-- Alerts cannot be generated from heuristic type data (such as `net.request.count`).
+| Project | Sysdig Team |
+|---|---|
+| CDOGS  |  2250c5-team |
+| CHES  | b160aa-team |
+| COMS | bb17f9-team |
+| BCBox | e7679d-team |
+| PNS | d9d78e-team |
+| CHESS | 10d873-team  |
+| DGRSC | bb0279-team |
+| CAVMS | 8035d1-team  |
+
+**Note:** Sysdig agents collect 1-second samples and report data at a 10-second resolution. It is the lowest resolution at which Sysdig Monitor stores the data.
+https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/data-aggregation/
+
+## Alerts
+
+We have alerts sent to our team's shared inbox (Email) as well as our #monitoring Discord channel (Custom Webhook) for the following:
+
+- PVC usage over 85%
+- PVC usage over 90%
+- patroni workloads ready < 3
+- patroni workloads ready < 2
+- HTTP `5xx` errors from `app` containers*
+
+*This alert only goes to our Discord #monitoring channel. Sysdig does not expose the full access log including Client ID. We should use our fluent-bit > fluentd > discord alerting process where available.
+
+Discord notification body template:
+
+```json
+{
+"content": "Alert Name: {{@alert_name}}\nSeverity: {{@alert_severity}}\nDescription: {{@alert_description}}\nNamespace: {{@event_labels.kube_namespace_name}}\nEvent Entity: {{@event_entity}}\nMore Details: {{@event_url}}"
+}
+```
+
+## <a name="saved-configurations"></a>Saved Configurations
+
+The following table contains links to our saved Sysdig configuration. Last updated 2023/12/05
+
+| Project | Dashboard | Alerts |
+|---|---|---|
+| CDOGS  | [cdogs_dashboard](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/cdogs_dashboard.json) | [cdogs_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/cdogs_alerts.json) |
+| CHES  | [ches_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/ches_dashboard.json) | [ches_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/ches_alerts.json) |
+| COMS | [coms_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/coms_dashboard.json) | [coms_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/coms_alerts.json) |
+| BCBox | [bcbox_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/bcbox_dashboard.json) | [bcbox_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/bcbox_alerts.json) |
+| PNS | [pns_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/pns_dashboard.json) | - |
+| CHESS | [chess_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/chess_dashboard.json) | [chess_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/chess_alerts.json) |
+| DGRSC | [dgrsc_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/dgrsc_dashboard.json) | [dgrsc_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/dgrsc_alerts.json) |
+| CAVMS | [cavms_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/cavms_dashboard.json) | [cavms_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/cavms_alerts.json) |
