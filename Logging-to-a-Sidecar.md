@@ -17,11 +17,11 @@ You can read about our [Log Aggregation wtih Fluentd](Log-Aggregation-with-Fluen
 ## Implementing the sidecar on OpenShift
 
 For this example, we deploy a Fluent-bit sidecar for our [CDOGS](https://github.com/bcgov/common-document-generation-service) node application.
-Our OpenShift [deployment template](https://github.com/bcgov/common-document-generation-service/blob/master/openshift/app.dc.yaml) implements a Fluent-bit sidecar in this way.
+The deployment uses gets Fluent-bit configuration in a [config map template](https://github.com/bcgov/common-document-generation-service/blob/master/charts/cdogs/templates/configmap.yaml).
 
 ### Output logs from the Node application
 
-Our NodeJS apps output logs to a configurable file path (for example app/app.log). This is done using using a logger script. For example see our [CHEFS app logger](https://github.com/bcgov/common-hosted-form-service/blob/master/app/src/components/log.js)
+Our NodeJS apps output logs to a configurable file path (for example app/app.log). This is done using using a logger script. For example see our [COMS app logger](https://github.com/bcgov/common-object-management-service/blob/master/app/src/components/log.js)
 
 ### Configure our Sidecar
 

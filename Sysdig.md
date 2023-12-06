@@ -20,6 +20,19 @@ In the Sysdig UI, resources are available within the scope of a Team. We have on
 An OpenShift SysdigTeam operator must be configured in the *-tools namespaces in OpenShift to enable access. BC Gov platform team have a guide for [configuring access](https://docs.developer.gov.bc.ca/sysdig-monitor-setup-team/
 https://app.sysdigcloud.com/#/settings/teams).
 
+Sysdig team for each project:
+
+| Project | Sysdig Team |
+|---|---|
+| CDOGS  |  2250c5-team |
+| CHES  | b160aa-team |
+| COMS | bb17f9-team |
+| BCBox | e7679d-team |
+| PNS | d9d78e-team |
+| CHESS | 10d873-team  |
+| DGRSC | bb0279-team |
+| CAVMS | 8035d1-team |
+
 ## Sysdig API
 
 There's a REST api for manging our Sysdig configuration.
@@ -41,17 +54,6 @@ All Sysdig resources have been [saved to our wiki](#saved-configurations)
 
 There are a library of pre-built dashboards for our projects. These show a range of data including details of our deployment, http, application and much more. We also have our own dashbaords for our most useful metrics.
 After logging in to sysdig (using your Azure gov id), you need to switch to the team context in which the project exists. see: [Access] information above. You can find the [dashbaord](https://app.sysdigcloud.com/#/dashboards?last=1209600).
-
-| Project | Sysdig Team |
-|---|---|
-| CDOGS  |  2250c5-team |
-| CHES  | b160aa-team |
-| COMS | bb17f9-team |
-| BCBox | e7679d-team |
-| PNS | d9d78e-team |
-| CHESS | 10d873-team  |
-| DGRSC | bb0279-team |
-| CAVMS | 8035d1-team  |
 
 **Note:** Sysdig agents collect 1-second samples and report data at a 10-second resolution. It is the lowest resolution at which Sysdig Monitor stores the data.
 https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/data-aggregation/
