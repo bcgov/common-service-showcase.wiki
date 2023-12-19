@@ -28,7 +28,7 @@ Sysdig team for each project:
 | CHES  | b160aa-team |
 | COMS | bb17f9-team |
 | BCBox | e7679d-team |
-| PNS | d9d78e-team |
+| PCNS | d9d78e-team |
 | CHESS | 10d873-team  |
 | DGRSC | bb0279-team |
 | CAVMS | 8035d1-team |
@@ -60,13 +60,14 @@ https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/data-aggreg
 
 ## Alerts
 
-We have alerts sent to our team's shared inbox (Email) as well as our #monitoring Discord channel (Custom Webhook) for the following:
+We have various alerts sent to our team's shared inbox (Email) as well as our #monitoring Discord channel (Custom Webhook):
 
 - PVC usage over 85%
 - PVC usage over 90%
 - patroni workloads ready < 3
 - patroni workloads ready < 2
 - HTTP `5xx` errors from `app` containers*
+- OpenShift container waiting
 
 *This alert only goes to our Discord #monitoring channel. Sysdig does not expose the full access log including Client ID. We should use our fluent-bit > fluentd > discord alerting process where available.
 
@@ -88,7 +89,7 @@ The following table contains links to our saved Sysdig configuration. Last updat
 | CHES  | [ches_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/ches_dashboard.json) | [ches_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/ches_alerts.json) |
 | COMS | [coms_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/coms_dashboard.json) | [coms_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/coms_alerts.json) |
 | BCBox | [bcbox_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/bcbox_dashboard.json) | [bcbox_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/bcbox_alerts.json) |
-| PNS | [pns_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/pns_dashboard.json) | - |
+| PCNS | [pcns_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/pcns_dashboard.json) | [pcns_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/pcns_alerts.json) |
 | CHESS | [chess_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/chess_dashboard.json) | [chess_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/chess_alerts.json) |
 | DGRSC | [dgrsc_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/dgrsc_dashboard.json) | [dgrsc_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/dgrsc_alerts.json) |
 | CAVMS | [cavms_dashboard.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/cavms_dashboard.json) | [cavms_alerts.json](https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/sysdig/cavms_alerts.json) |
