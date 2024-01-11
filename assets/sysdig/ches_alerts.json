@@ -2,34 +2,18 @@
   "alerts": [
       {
           "id": 16074191,
-          "version": 3,
+          "version": 4,
           "createdOn": 1701462409359,
-          "modifiedOn": 1701469663782,
+          "modifiedOn": 1704916437315,
           "type": "PROMETHEUS",
-          "name": "CHES - Patroni pods avaliable down to 2",
-          "description": "",
+          "name": "CHES -  {{kube_namespace_name}} - Patroni pods available down to 2",
+          "description": " Patroni pods available down to 2",
           "enabled": true,
           "notificationChannelIds": [
               168958,
               168956
           ],
           "defaultSettings": [
-              {
-                  "options": {
-                      "notifyOnOk": false,
-                      "thresholds": [
-                          "MAIN"
-                      ],
-                      "allowInsecureConnections": false,
-                      "url": "https://discordapp.com/api/webhooks/755856705027440640/7HLpx2j-z3-YyyQLAcyTLgizVtWVA6c5GfwQH7hbkgjvoanDh04pHpveoA9xoz08954b",
-                      "additionalHeaders": {},
-                      "monitorTemplate": "{\n\t\"content\": \"{{@event_body}}\"\n}",
-                      "httpMethod": "POST",
-                      "notifyOnResolve": false
-                  },
-                  "type": "POWER_WEBHOOK",
-                  "notificationChannelId": 168956
-              },
               {
                   "options": {
                       "notifyOnOk": false,
@@ -43,15 +27,31 @@
                   },
                   "type": "EMAIL",
                   "notificationChannelId": 168958
+              },
+              {
+                  "options": {
+                      "notifyOnOk": false,
+                      "thresholds": [
+                          "MAIN"
+                      ],
+                      "allowInsecureConnections": false,
+                      "url": "https://discordapp.com/api/webhooks/755856705027440640/7HLpx2j-z3-YyyQLAcyTLgizVtWVA6c5GfwQH7hbkgjvoanDh04pHpveoA9xoz08954b",
+                      "additionalHeaders": {},
+                      "monitorTemplate": "{\n\"content\": \"Alert Name: {{@alert_name}}\\nSeverity: {{@alert_severity}}\\nDescription: {{@alert_description}}\\nNamespace: {{@event_labels.kube_namespace_name}}\\nEvent Entity: {{@event_entity}}\\nMore Details: {{@event_url}}\"\n}",
+                      "httpMethod": "POST",
+                      "notifyOnResolve": false
+                  },
+                  "type": "POWER_WEBHOOK",
+                  "notificationChannelId": 168956
               }
           ],
           "severity": 2,
-          "timespan": 300000000,
+          "timespan": 600000000,
           "customNotification": {
               "titleTemplate": "",
               "useNewTemplate": true
           },
-          "notificationCount": 0,
+          "notificationCount": 2,
           "teamId": 57608,
           "autoCreated": false,
           "rateOfChange": false,
@@ -70,16 +70,16 @@
           "severityLabel": "MEDIUM",
           "condition": "sum by(kube_namespace_name,kube_workload_name)(kube_workload_status_ready{kube_workload_name=~\".*patroni-master\"}) < 3",
           "customerId": 23935,
-          "lastCheckTimeInMs": 1701815580000
+          "lastCheckTimeInMs": 1705005420000
       },
       {
           "id": 16074254,
-          "version": 2,
+          "version": 4,
           "createdOn": 1701469584138,
-          "modifiedOn": 1701726236622,
+          "modifiedOn": 1704916462720,
           "type": "PROMETHEUS",
-          "name": "CHES - Patroni pods avaliable down to 1",
-          "description": "",
+          "name": "CHES - {{kube_namespace_name}} - Patroni pods available down to 1",
+          "description": " Patroni pods available down to 1",
           "enabled": true,
           "notificationChannelIds": [
               168958,
@@ -95,7 +95,7 @@
                       "allowInsecureConnections": false,
                       "url": "https://discordapp.com/api/webhooks/755856705027440640/7HLpx2j-z3-YyyQLAcyTLgizVtWVA6c5GfwQH7hbkgjvoanDh04pHpveoA9xoz08954b",
                       "additionalHeaders": {},
-                      "monitorTemplate": "{\n\t\"content\": \"{{@event_body}}\"\n}",
+                      "monitorTemplate": "{\n\"content\": \"Alert Name: {{@alert_name}}\\nSeverity: {{@alert_severity}}\\nDescription: {{@alert_description}}\\nNamespace: {{@event_labels.kube_namespace_name}}\\nEvent Entity: {{@event_entity}}\\nMore Details: {{@event_url}}\"\n}",
                       "httpMethod": "POST",
                       "notifyOnResolve": false
                   },
@@ -118,7 +118,7 @@
               }
           ],
           "severity": 0,
-          "timespan": 60000000,
+          "timespan": 600000000,
           "customNotification": {
               "titleTemplate": "",
               "useNewTemplate": true
@@ -142,7 +142,7 @@
           "severityLabel": "HIGH",
           "condition": "sum by(kube_namespace_name,kube_workload_name)(kube_workload_status_ready{kube_workload_name=~\".*patroni-master\"}) < 2",
           "customerId": 23935,
-          "lastCheckTimeInMs": 1701815520000
+          "lastCheckTimeInMs": 1705005420000
       },
       {
           "id": 16075269,
@@ -181,7 +181,7 @@
                       "allowInsecureConnections": false,
                       "url": "https://discordapp.com/api/webhooks/755856705027440640/7HLpx2j-z3-YyyQLAcyTLgizVtWVA6c5GfwQH7hbkgjvoanDh04pHpveoA9xoz08954b",
                       "additionalHeaders": {},
-                      "monitorTemplate": "{\n\t\"content\": \"{{@event_body}}\"\n}",
+                      "monitorTemplate": "{\n\"content\": \"Alert Name: {{@alert_name}}\\nSeverity: {{@alert_severity}}\\nDescription: {{@alert_description}}\\nNamespace: {{@event_labels.kube_namespace_name}}\\nEvent Entity: {{@event_entity}}\\nMore Details: {{@event_url}}\"\n}",
                       "httpMethod": "POST",
                       "notifyOnResolve": false
                   },
@@ -214,7 +214,7 @@
           "severityLabel": "MEDIUM",
           "condition": "group by(kube_namespace_name) (kubelet_volume_stats_used_bytes / kubelet_volume_stats_capacity_bytes > 0.85)",
           "customerId": 23935,
-          "lastCheckTimeInMs": 1701815580000
+          "lastCheckTimeInMs": 1705005420000
       },
       {
           "id": 16075270,
@@ -253,7 +253,7 @@
                       "allowInsecureConnections": false,
                       "url": "https://discordapp.com/api/webhooks/755856705027440640/7HLpx2j-z3-YyyQLAcyTLgizVtWVA6c5GfwQH7hbkgjvoanDh04pHpveoA9xoz08954b",
                       "additionalHeaders": {},
-                      "monitorTemplate": "{\n\t\"content\": \"{{@event_body}}\"\n}",
+                      "monitorTemplate": "{\n\"content\": \"Alert Name: {{@alert_name}}\\nSeverity: {{@alert_severity}}\\nDescription: {{@alert_description}}\\nNamespace: {{@event_labels.kube_namespace_name}}\\nEvent Entity: {{@event_entity}}\\nMore Details: {{@event_url}}\"\n}",
                       "httpMethod": "POST",
                       "notifyOnResolve": false
                   },
@@ -286,13 +286,13 @@
           "severityLabel": "HIGH",
           "condition": "group by(kube_namespace_name) (kubelet_volume_stats_used_bytes / kubelet_volume_stats_capacity_bytes > 0.9)",
           "customerId": 23935,
-          "lastCheckTimeInMs": 1701815580000
+          "lastCheckTimeInMs": 1705005420000
       },
       {
           "id": 16075911,
-          "version": 2,
+          "version": 3,
           "createdOn": 1701812366630,
-          "modifiedOn": 1701812773176,
+          "modifiedOn": 1705004891033,
           "type": "PROMETHEUS",
           "name": "CHES - HTTP 5xx Error",
           "description": "CHES (master) returned one or more 5xx HTTP errors over the last minute",
@@ -310,7 +310,7 @@
                       "allowInsecureConnections": false,
                       "url": "https://discordapp.com/api/webhooks/755856705027440640/7HLpx2j-z3-YyyQLAcyTLgizVtWVA6c5GfwQH7hbkgjvoanDh04pHpveoA9xoz08954b",
                       "additionalHeaders": {},
-                      "monitorTemplate": "{\n\t\"content\": \"{{@event_body}}\"\n}",
+                      "monitorTemplate": "{\n\"content\": \"Alert Name: {{@alert_name}}\\nSeverity: {{@alert_severity}}\\nDescription: {{@alert_description}}\\nNamespace: {{@event_labels.kube_namespace_name}}\\nEvent Entity: {{@event_entity}}\\nMore Details: {{@event_url}}\"\n}",
                       "httpMethod": "POST",
                       "notifyOnResolve": false
                   },
@@ -324,7 +324,7 @@
               "titleTemplate": "",
               "useNewTemplate": true
           },
-          "notificationCount": 0,
+          "notificationCount": 4,
           "teamId": 57608,
           "autoCreated": false,
           "rateOfChange": false,
@@ -341,9 +341,83 @@
           "noDataBehaviour": "DO_NOTHING",
           "valid": true,
           "severityLabel": "MEDIUM",
-          "condition": "sum by (kube_namespace_name,kube_workload_name)(rate(sysdig_container_net_http_statuscode_request_count{net_http_statuscode=~'5..',kube_namespace_name=~\".*\",kube_workload_name=~\".*master.*\"}[2m])) > 0\n",
+          "condition": "sum by (kube_namespace_name,kube_workload_name)(rate(sysdig_container_net_http_statuscode_request_count{net_http_statuscode=~'5..',kube_namespace_name=~\".*\",kube_workload_name=~\".*master.*\",kube_pod_label_deploymentconfig=\"ches-app-master\"}[2m])) > 0\n",
           "customerId": 23935,
-          "lastCheckTimeInMs": 1701815520000
+          "lastCheckTimeInMs": 1705005420000
+      },
+      {
+          "id": 16091163,
+          "version": 3,
+          "createdOn": 1703006031176,
+          "modifiedOn": 1704916503976,
+          "type": "PROMETHEUS",
+          "name": "CHES - {{kube_namespace_name}} - OpenShift Container Waiting",
+          "description": "Container in waiting status for long time (CrashLoopBackOff, ImagePullErr...)",
+          "enabled": true,
+          "notificationChannelIds": [
+              168958,
+              168956
+          ],
+          "defaultSettings": [
+              {
+                  "options": {
+                      "notifyOnOk": false,
+                      "thresholds": [
+                          "MAIN"
+                      ],
+                      "allowInsecureConnections": false,
+                      "url": "https://discordapp.com/api/webhooks/755856705027440640/7HLpx2j-z3-YyyQLAcyTLgizVtWVA6c5GfwQH7hbkgjvoanDh04pHpveoA9xoz08954b",
+                      "additionalHeaders": {},
+                      "monitorTemplate": "{\n\"content\": \"Alert Name: {{@alert_name}}\\nSeverity: {{@alert_severity}}\\nDescription: {{@alert_description}}\\nNamespace: {{@event_labels.kube_namespace_name}}\\nEvent Entity: {{@event_entity}}\\nMore Details: {{@event_url}}\"\n}",
+                      "httpMethod": "POST",
+                      "notifyOnResolve": false
+                  },
+                  "type": "POWER_WEBHOOK",
+                  "notificationChannelId": 168956
+              },
+              {
+                  "options": {
+                      "notifyOnOk": false,
+                      "thresholds": [
+                          "MAIN"
+                      ],
+                      "emailRecipients": [
+                          "nr.commonserviceshowcase@gov.bc.ca"
+                      ],
+                      "notifyOnResolve": false
+                  },
+                  "type": "EMAIL",
+                  "notificationChannelId": 168958
+              }
+          ],
+          "severity": 0,
+          "timespan": 600000000,
+          "customNotification": {
+              "titleTemplate": "{{__alert_name__}} is {{__alert_status__}}",
+              "useNewTemplate": true
+          },
+          "notificationCount": 3,
+          "teamId": 57608,
+          "autoCreated": false,
+          "rateOfChange": false,
+          "reNotifyMinutes": 30,
+          "reNotify": false,
+          "invalidMetrics": [],
+          "groupName": "kubernetes",
+          "alertTemplateName": "kubernetes-ContainerWaiting",
+          "alertTemplateVersion": 47,
+          "links": [
+              {
+                  "type": "dashboard",
+                  "id": "406364"
+              }
+          ],
+          "noDataBehaviour": "DO_NOTHING",
+          "valid": true,
+          "severityLabel": "HIGH",
+          "condition": "kube_pod_container_status_waiting_reason{reason!=\"ContainerCreating\", kube_cluster_name=~\".*\",kube_namespace_name=~\".*\",kube_workload_name=~\".*\"} > 0\n",
+          "customerId": 23935,
+          "lastCheckTimeInMs": 1705005420000
       }
   ]
 }

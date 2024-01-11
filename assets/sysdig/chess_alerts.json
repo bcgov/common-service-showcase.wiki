@@ -87,13 +87,13 @@
           },
           "condition": "sum(max(sysdig_container_net_http_statuscode_request_count)) > 0.0",
           "customerId": 23935,
-          "lastCheckTimeInMs": 1701815640000
+          "lastCheckTimeInMs": 1705005600000
       },
       {
           "id": 16075889,
-          "version": 2,
+          "version": 3,
           "createdOn": 1701810024842,
-          "modifiedOn": 1701815097189,
+          "modifiedOn": 1705005240859,
           "type": "PROMETHEUS",
           "name": "CHESS - HTTP 5xx Error",
           "description": "CHESS returned a 5xx code over the last minute",
@@ -142,9 +142,83 @@
           "noDataBehaviour": "DO_NOTHING",
           "valid": true,
           "severityLabel": "MEDIUM",
-          "condition": "sum by (kube_namespace_name,kube_workload_name)(rate(sysdig_container_net_http_statuscode_request_count{net_http_statuscode=~'5..',kube_namespace_name=~\".*\",kube_workload_name=~\".*master.*\"}[2m])) > 0\n",
+          "condition": "sum by (kube_namespace_name,kube_workload_name)(rate(sysdig_container_net_http_statuscode_request_count{net_http_statuscode=~'5..',kube_namespace_name=~\".*\",kube_workload_name=~\".*master.*\", kube_pod_label_deploymentconfig=\"common-hosted-email-service-showcase-master\"}[2m])) > 0\n",
           "customerId": 23935,
-          "lastCheckTimeInMs": 1701815640000
+          "lastCheckTimeInMs": 1705005600000
+      },
+      {
+          "id": 16091161,
+          "version": 3,
+          "createdOn": 1703005843242,
+          "modifiedOn": 1704916975847,
+          "type": "PROMETHEUS",
+          "name": "CHESS - {{kube_namespace_name}} - OpenShift Container Waiting",
+          "description": "Container in waiting status for long time (CrashLoopBackOff, ImagePullErr...)",
+          "enabled": true,
+          "notificationChannelIds": [
+              169710,
+              169709
+          ],
+          "defaultSettings": [
+              {
+                  "options": {
+                      "notifyOnOk": false,
+                      "thresholds": [
+                          "MAIN"
+                      ],
+                      "allowInsecureConnections": false,
+                      "url": "https://discordapp.com/api/webhooks/755856705027440640/7HLpx2j-z3-YyyQLAcyTLgizVtWVA6c5GfwQH7hbkgjvoanDh04pHpveoA9xoz08954b",
+                      "additionalHeaders": {},
+                      "monitorTemplate": "{\n\t\"content\": \"{{@event_body}}\"\n}",
+                      "httpMethod": "POST",
+                      "notifyOnResolve": false
+                  },
+                  "type": "POWER_WEBHOOK",
+                  "notificationChannelId": 169709
+              },
+              {
+                  "options": {
+                      "notifyOnOk": false,
+                      "thresholds": [
+                          "MAIN"
+                      ],
+                      "emailRecipients": [
+                          "nr.commonserviceshowcase@gov.bc.ca"
+                      ],
+                      "notifyOnResolve": false
+                  },
+                  "type": "EMAIL",
+                  "notificationChannelId": 169710
+              }
+          ],
+          "severity": 0,
+          "timespan": 600000000,
+          "customNotification": {
+              "titleTemplate": "{{__alert_name__}} is {{__alert_status__}}",
+              "useNewTemplate": true
+          },
+          "notificationCount": 0,
+          "teamId": 57607,
+          "autoCreated": false,
+          "rateOfChange": false,
+          "reNotifyMinutes": 30,
+          "reNotify": false,
+          "invalidMetrics": [],
+          "groupName": "kubernetes",
+          "alertTemplateName": "kubernetes-ContainerWaiting",
+          "alertTemplateVersion": 47,
+          "links": [
+              {
+                  "type": "dashboard",
+                  "id": "406457"
+              }
+          ],
+          "noDataBehaviour": "DO_NOTHING",
+          "valid": true,
+          "severityLabel": "HIGH",
+          "condition": "kube_pod_container_status_waiting_reason{reason!=\"ContainerCreating\", kube_cluster_name=~\".*\",kube_namespace_name=~\".*\",kube_workload_name=~\".*\"} > 0\n",
+          "customerId": 23935,
+          "lastCheckTimeInMs": 1705005540000
       }
   ]
 }
