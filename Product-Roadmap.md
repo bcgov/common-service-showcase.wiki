@@ -2,7 +2,7 @@ See also the team [Confluence Space](https://apps.nrs.gov.bc.ca/int/confluence/d
 
 ## Passed Milestones
 
-[Passed Milestones](Passed-Milestones)<br>Descriptions of previously completed work by the Common Service Showcase Team
+Releases and work previously completed work by the Common Service Showcase Team can be found on the Product Roadmap of the wiki pages of the individual repositories in the Application list below.
 
 ## Future Work
 
