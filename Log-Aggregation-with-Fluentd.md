@@ -9,6 +9,7 @@ OpenShift Templates:
 - [Build Config - fluentd.bc.yaml](assets/templates/fluentd.bc.yaml)
 - [Config Map - fluent.conf](assets/templates/fluent.conf)
 - [Deployment Config - fluentd.dc.yaml](assets/templates/fluentd.dc.yaml)
+- [Network Policy - allow-openshift-ingress-to-fluentd-master-app.yaml](assets/templates/allow-openshift-ingress-to-fluentd-master-app.yaml)
 
 ## Build the Fluentd image
 
@@ -45,4 +46,12 @@ Create the deployment in OpenShift by referencing the Deployment Config template
 export HOST_ROUTE=fluentd-csst.apps.silver.devops.gov.bc.ca
 
 oc process -n $NAMESPACE -f fluentd.dc.yaml -p INSTANCE=$INSTANCE -p NAMESPACE=$NAMESPACE -p APP_NAME=$APP_NAME -p HOST_ROUTE=$HOST_ROUTE -o yaml | oc apply -n $NAMESPACE -f -
+```
+
+## Network Policy
+
+Apply the network policy with the following command:
+
+``` bash
+oc apply -n $NAMESPACE -f allow-openshift-ingress-to-fluentd-master-app.yaml
 ```
