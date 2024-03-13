@@ -331,6 +331,26 @@ services:
         hosts:
           - coms.api.gov.bc.ca
       - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-permissionInviteGet
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/invite/(?<token>\S+)$
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-permissionInvitePost
+        methods:
+          - POST
+          - OPTIONS
+        paths:
+          - /api/v1/permission/invite
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
         name: COMS-prod-objectSearchPermissions
         methods:
           - GET

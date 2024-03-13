@@ -123,17 +123,21 @@ The **Service** configuration can be created using a command line utility called
 
     The process is also documented in the [APS documentation](https://bcgov.github.io/aps-infra-platform/guides/owner-journey/#41-gwa-command-line-recommended)
 
-4. Publish the gateway configuration
+4. Manually edit the gateway configuration
+
+    The config automatically generated from our API spec is not complete. For example, it does not create configuration for routes to the api spec itself (`/api/v1/docs`) or have the Tag annotations. So typically you will want to make some manual edits to the yaml file before publishing it to Kong (step 5).
+
+5. Publish the gateway configuration
 
     ```sh
-    gwa pg cdogs-service-dev.yaml
+    gwa pg --dry-run cdogs-service-dev.yaml
     ```
 
-5. You can confirm your config was completed by GET all service configurations for our namespace using the [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/#/Gateway%20Services/get-gateway-routes). Note: at time of writing response fom APi did not return the plugin configuration on routes.
+6. You can confirm your config was completed by GET all service configurations for our namespace using the [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/#/Gateway%20Services/get-gateway-routes). Note: at time of writing response fom APi did not return the plugin configuration on routes.
 
 The Response from the Portal Directory has been saved to a [Gateway Routes](saved-configurations) file.
 
-6. You can verify the routes have been added using cURL request
+7. You can verify the routes have been added using cURL request
 
   ```sh
   curl https://cdogs.api.gov.bc.ca/api/v2/health/headers

@@ -344,6 +344,26 @@ services:
         hosts:
           - coms-dev.api.gov.bc.ca
       - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-permissionInviteGet
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/invite/(?<token>\S+)$
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-permissionInvitePost
+        methods:
+          - POST
+          - OPTIONS
+        paths:
+          - /api/v1/permission/invite
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
         name: COMS-dev-objectListPermissions
         methods:
           - GET
