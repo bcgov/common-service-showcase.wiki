@@ -1,5 +1,5 @@
 
-# Steps to create or renew a SSL on Oopenshift
+# Steps to create or renew a SSL on Openshift
 
 1. create service desk ticket with the Infrastructire/Middle-tier dept.:
 https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941
