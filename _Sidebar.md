@@ -42,6 +42,7 @@
   - [Service Stability](Service-Stability)
   - [URL and Route Management](URL-Route-Management)
   - [API-Gateway Configuration](API-Gateway)
+  - [SSL Certificate renewal](SSL-Renewal)
   - [Useful Commands](Useful-Commands)
 - Research
   - [CHEFS Analytics Investigation (Redash)](Chefs-Analytics-Investigation-Redash)
