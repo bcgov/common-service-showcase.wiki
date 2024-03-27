@@ -43,3 +43,5 @@ https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941
     
 
     The site should work immediately after saving these OpenShift settings.
+    A tool to verify is: https://www.ssllabs.com/ssltest/analyze.html?d=bcbox.nrs.gov.bc.ca
+
