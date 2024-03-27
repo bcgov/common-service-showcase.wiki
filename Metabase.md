@@ -1,7 +1,7 @@
 # Metabase
 
-[Metabase](https://www.metabase.com/) is an open source analytics tool which allows users to view and analyze data. It is useful for creating business intelligence and analysis information mainly from SQL databases such as PostgreSQL.   
-> [Metabase Help](https://www.metabase.com/docs/v0.35.3/)   
+[Metabase](https://www.metabase.com/) is an open source analytics tool which allows users to view and analyze data. It is useful for creating business intelligence and analysis information mainly from SQL databases such as PostgreSQL.
+> [Metabase Help](https://www.metabase.com/docs/latest/)
 
 ## Quick Deployment
 
@@ -12,7 +12,6 @@ Assuming you already have a SQL database to analyze, refer to the following to q
 If you do not have an SQL database to connect to, but have tabular data you would like to analyze, refer to the following dedicated repository for how to quickly set up a fresh PostgreSQL DB, deploy a Metabase and attach it to the DB.
 
 - [nr-metabase-showcase](https://github.com/bcgov/nr-metabase-showcase)
-
 
 ## Collection Permissions
 
@@ -30,26 +29,26 @@ Metabase instances contain collections. Collections can contain other sub-collec
 
 - Login to Metabase as Admin and go to the Admin Console
 - Going through the settings in the left Navigation from Top to bottom
-     - GENERAL
-          - SITE URL: ```https://metabase-<namespace>-<env>.pathfinder.gov.bc.ca```
-          - REPORT TIMEZONE: Set the timezone to ```US/Pacific```
-          - FRIENDLY TABLE AND FIELD NAMES: ```Disabled```
-     - FORMATTING
-          - DATE STYLE: ```2018-1-7```
-          - DATE SEPARATORS: ```YYYY-M-D```
-     - PUBLIC SHARING
-          - ENABLE PUBLIC SHARING: ```Enabled```
-     - EMBEDDING IN OTHER APPLICATIONS
-          - ENABLE ENBEDDING IN OTHER APPLICATIONS: ```Enabled```
+  - GENERAL
+    - SITE URL: ```https://<acronym>-metabase.apps.silver.devops.gov.bc.ca```
+    - REPORT TIMEZONE: Set the timezone to ```US/Pacific```
+    - FRIENDLY TABLE AND FIELD NAMES: ```Disabled```
+  - FORMATTING
+    - DATE STYLE: ```2018-1-7```
+    - DATE SEPARATORS: ```YYYY-M-D```
+  - PUBLIC SHARING
+    - ENABLE PUBLIC SHARING: ```Enabled```
+  - EMBEDDING IN OTHER APPLICATIONS
+    - ENABLE ENBEDDING IN OTHER APPLICATIONS: ```Enabled```
 - Permissions
-     - DATA PERMISSIONS: 
-          - All Users should not have access to anything but the Sample dataset  
-          - Collection groups should have access to manage their Dataset
-     - COLLECTION PERMISSIONS:  
-          - All Users should have access to "Our Analytics" but no sub collections 
-          - Collection groups should have access to manage their Sub-Collection within the "Our Analytics" Collection
+  - DATA PERMISSIONS:
+    - All Users should not have access to anything but the Sample dataset
+    - Collection groups should have access to manage their Dataset
+  - COLLECTION PERMISSIONS:
+    - All Users should have access to "Our Analytics" but no sub collections
+    - Collection groups should have access to manage their Sub-Collection within the "Our Analytics" Collection
 - People
-     - PEOPLE: adding users who will manage collections   
-       ```https://metabase-<namespace>-<env>.pathfinder.gov.bc.ca/admin/people```
-     - GROUPS: adding groups for each collection which you will need to put users into  
-       ```https://metabase-<namespace>-<env>.pathfinder.gov.bc.ca/admin/people/groups```
+  - PEOPLE: adding users who will manage collections
+       ```https://<acronym>-metabase.apps.silver.devops.gov.bc.ca/admin/people```
+  - GROUPS: adding groups for each collection which you will need to put users into
+       ```https://<acronym>-metabase.apps.silver.devops.gov.bc.ca/admin/people/groups```

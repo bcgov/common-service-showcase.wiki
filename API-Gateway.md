@@ -1,6 +1,6 @@
 This section of our Wiki documents our configuration of the BC Gov API-Gateway service we use for managing access to our hosted API services.
 
-#### Sections of this page:
+#### Sections of this page
 
 - [What is the API Gateway](#what-is-gateway)
 - [Keycloak Setup](#keycloak-setup)
@@ -10,7 +10,7 @@ This section of our Wiki documents our configuration of the BC Gov API-Gateway s
 - [API Services Portal](#api-portal)
 - [Saved Configurations](#saved-configurations)
 
-#### External references:
+#### External references
 
 - [API Services Portal](https://api.gov.bc.ca/login)
 - [Portal Directory API](https://api.gov.bc.ca/ds/api/v2/console/)
@@ -31,7 +31,7 @@ Secure consumer access to our API is implemented using the OAUTH client credenti
 
 ### <a name="api-portal"></a>API Services Portal
 
-When you first log in to the Portal (https://api.gov.bc.ca/login), choose the API Providers Login.
+When you first log in to the Portal (<https://api.gov.bc.ca/login>), choose the API Providers Login.
 In the top menu you can change to our Namespace `csst1`.
 Our team's management tasks can be found from the [main page](https://api.gov.bc.ca/manager/namespaces).
 

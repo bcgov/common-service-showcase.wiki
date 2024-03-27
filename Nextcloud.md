@@ -15,7 +15,7 @@
 * Can be extended using 'apps' (contributed modules)
 * has a web interface (Javascript, JQuery, Vue)
 * Monitoring and logging streams
-* Can use OIDC Connect to manage Nextcloud users and Authentication (see: https://www.schiessle.org/articles/2020/07/26/nextcloud-and-openid-connect/)
+* Can use OIDC Connect to manage Nextcloud users and Authentication (see: <https://www.schiessle.org/articles/2020/07/26/nextcloud-and-openid-connect/>)
 * REDIS caching server can be used to speed up data access and lower the load on
 the database.
 
@@ -67,7 +67,7 @@ the database.
 
 * Run Nextcloud server
   * Install Nextcloud using docker image
-    * see: https://github.com/nextcloud/docker
+    * see: <https://github.com/nextcloud/docker>
     * admin / pass
 * [Configure with Object Storage](https://techstuffer.com/nextcloud-external-storage/)
 * Call Nextcloud API from a NodeJS application

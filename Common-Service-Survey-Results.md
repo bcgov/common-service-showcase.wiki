@@ -6,7 +6,7 @@
 
 ## Ranking Results
 
-|Component / Service|Ranking Score*|Rank Votes|Created / OS	Interested|Not Interested|< 3 Months|6 - 12 Months|> 12 Months|
+|Component / Service|Ranking Score*|Rank Votes|Created / OS Interested|Not Interested|< 3 Months|6 - 12 Months|> 12 Months|
 |---|---|---|---|---|---|---|---|
 |Messaging|24|5|1|5|1|2|2|1|
 |Doc Gen|18|5|3|4|0|2|2|0|

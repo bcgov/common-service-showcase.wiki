@@ -2,15 +2,47 @@
 
 This page will list useful commands that are not frequently used.
 
+## Git
+
+### Generic Rebase Instructions
+
+``` sh
+git fetch --all;git remote prune $(git remote)
+git add .
+git stash
+git rebase bcgov/master
+# follow rebase instructions in case of conflicts
+git stash pop
+```
+
+If your current "working" branch is only on local machine, you're done and can proceed.
+If your fork already has some WIP changes and previous commits, you need to force push.
+
+``` sh
+git push <yourforkremotename> <yourbranchname> --force
+```
+
+Double check this is exactly what you want to do before you force anything!!
+
+### Checking your Git Lineage
+
+If you rebased correctly, you can run the following command to see the commit topology:
+
+``` sh
+git log --pretty=oneline --graph --date=short
+```
+
+You should ideally see `bcgov/master` and then a string of your own branch contents in a line above that point.
+
 ## Openshift
 
-List all pods you have access to, which node they are on, and group them by namespace
+### List all pods you have access to, which node they are on, and group them by namespace
 
 ``` sh
 oc projects -q | xargs -I {} sh -c 'echo -e "\n{}:" && oc get -n {} pod -o wide 2>/dev/null | grep Running' | awk '{print $1","$7}' | column -t -s ,
 ```
 
-Remove all pull request image stream tags from a namespace
+### Remove all pull request image stream tags from a namespace
 
 ``` sh
 export $NAMESPACE=<NAMESPACE>
@@ -18,29 +50,74 @@ export $NAMESPACE=<NAMESPACE>
 oc get imagestreamtag -n $NAMESPACE -o name | grep ':pr-' | sort | sed 's|imagestreamtag.image.openshift.io/||' | xargs oc tag -n $NAMESPACE -d
 ```
 
-for each namespace, creates empty file <namespace>.yaml, writes all the secrets in there and outputs to current local directory.
+### Generate a Github Actions Service Account
+
+``` sh
+export NAMESPACE=<YOURNAMESPACE>
+
+# Create and bind roles to service account
+oc create -n $NAMESPACE sa github-actions
+oc policy -n $NAMESPACE add-role-to-user admin -z github-actions
+oc policy -n $NAMESPACE add-role-to-user edit -z github-actions
+
+# Get secret token (put this into OPENSHIFT_TOKEN environment secret)
+oc get -n $NAMESPACE secret $(oc get -n $NAMESPACE sa github-actions -o json | jq '.secrets[].name | select(test(.|"token"))' -r) -o json | jq '.data.token' -r | base64 -di
+```
+
+### Grant Openshift Access to DockerHub
+
+``` sh
+oc create -n $NAMESPACE secret docker-registry dockerhub-registry --docker-server=docker.io --docker-username=bcgovcommonservices --docker-password=REDACTED --docker-email=NR.CommonServiceShowcase@gov.bc.ca
+
+oc -n $NAMESPACE secrets link default dockerhub-registry --for=pull
+oc -n $NAMESPACE secrets link builder dockerhub-registry
+```
+
+### Grant Openshift Access to Artifactory
+
+``` sh
+oc create -n $NAMESPACE secret docker-registry artifactory-registry --docker-server=artifacts.developer.gov.bc.ca --docker-username=default-abc123-xyz456 --docker-password=REDACTED --docker-email=default-abc123-xyz456@$NAMESPACE.local
+
+oc -n $NAMESPACE secrets link default artifactory-registry --for=pull
+oc -n $NAMESPACE secrets link builder artifactory-registry
+```
+
+### Force a pod container to reset
+
+``` sh
+oc exec -n $NAMESPACE -it ches-app-master-61-9fkv8 -c app -- /bin/sh -c "kill 1"
+```
+
+### For each namespace, creates empty file <namespace>.yaml, writes all the secrets in there and outputs to current local directory.
 
 ``` sh
 oc projects -q | xargs -i sh -c 'type NUL > {}.yaml; oc get -n {} secrets -o yaml > {}.yaml'
 ```
 
-for each namespace, give user a role (where <role> is 'admin','edit' or 'view' and user is azure email address.
+### For each namespace, give user a role (where <role> is 'admin','edit' or 'view' and user is azure email address.
+
 ```sh
 oc projects -q | xargs -i sh -c 'echo -e "\n{}:" && oc adm policy add-role-to-user <role> <user> -n {}'
 ```
 
-for each namespace, give remove role from a user
+### For each namespace, give remove role from a user
 
 ```sh
 oc projects -q | xargs -i sh -c 'echo -e "\n{}:" && oc adm policy remove-role-from-user <role> <user> -n {}'
 ```
-for more details see: https://docs.developer.gov.bc.ca/grant-user-access-openshift/
 
+For more details see: <https://docs.developer.gov.bc.ca/grant-user-access-openshift/>
 
 ## Patroni
 
-Reinitializes Patroni cluster node (interactive)
+### Reinitializes Patroni cluster node (interactive)
 
 ``` sh
 patronictl reinit
+```
+
+### List all Postgres database files in order of size
+
+``` sh
+du -ah /home/postgres/pgdata/ | grep -v "/$" | sort -rh
 ```

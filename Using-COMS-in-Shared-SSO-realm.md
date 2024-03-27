@@ -1,3 +1,5 @@
+# Using COMS in shared SSO realm
+
 To use COMS in OIDC or FULL authentication mode (see a description of the different [Authentication Modes](https://github.com/bcgov/common-object-management-service/wiki/Deployment-Guide#authentication-modes)) and make use of features such as user-specific object permissions, connect COMS and your Line of Business (client) application to the same SSO realm.
 
 ## Run COMS and your application connected to the same SSO realm
@@ -17,7 +19,7 @@ We can generate SSO Clients using the Pathfinder's self-serve Common Hosted Sign
 
 Installation JSON:
 
-```JSON
+```json
 {
   "confidential-port": 0,
   "auth-server-url": "https://dev.oidc.gov.bc.ca/auth",
@@ -56,7 +58,7 @@ When creating a client using the SSO app, you can choose to have your client in 
 
 You can put the generated SSO client details into environment variables for your LoB app, for example via the vue-scaffold/app/config/local.json file:
 
-```JSON
+```json
 {
   "frontend": {
     "apiPath": "api/v1",
@@ -85,7 +87,7 @@ For more instructions on how to configure your app to use the SSO realm see: [Pa
 
 A note about the Vue-Scaffold keycloak adapter: For the Vue-Scaffold application, we had to modify the way we load keycloak by addng additonal options from the main.js file:
 
-```JS
+```js
 function loadKeycloak(config) {
   Vue.use(VueKeycloakJs, {
     init: { onLoad: 'check-sso', flow: 'standard', pkceMethod: 'S256'},

@@ -57,7 +57,7 @@ Core deployment infrastructure must also be updated as a part of the release pro
 ### Docker Updates
 
 - Visit <https://nodejs.org/en> and note down the latest current LTS version. We always follow the stable Long-Term Support channel for Node in order to keep up to date with security patching and minimizing potential impacts from new feature development from Node upstream.
-- On our `Dockerfile`, if the image is alpine-based, update the image tag to point to the noted down LTS release version (e.g. `docker.io/node:20.9.0-alpine`).
+- On our `Dockerfile`, if the image is alpine-based, update the image tag to point to the noted down LTS release version (e.g. `docker.io/node:20.11.1-alpine`).
 - In the rare event the docker image fails to build or run after the version update, consult with the Technical Lead for next steps and risk impact assessment.
 
 ### Helm Updates
@@ -75,6 +75,10 @@ This section requires that you have the `helm-docs` tool installed. If you do no
     ```txt
     Routine Dockerfile and Helm chart version bumps
     ```
+
+### Github Actions Updates
+
+In addition to updating the infrastructure code, the Devops pipeline code responsible for facilitating smooth continuous delivery needs to also be updated periodically. Ensure that as a part of the release cycle that dependent github actions are updated to the latest versions where appropriate. This is important in order to ensure we do not continue to run potentially vulnerable code in our pipelines.
 
 ## Publishing Checklist
 

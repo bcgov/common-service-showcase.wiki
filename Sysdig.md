@@ -10,15 +10,15 @@ This page gives a brief overview of our use of Sysdig
 
 #### External Links
 
-- BCDevOps Sysdig Monitor Service: https://app.sysdigcloud.com/api/oauth/openid/bcdevops
-- Sysdig documentation: https://docs.sysdig.com/en/docs/sysdig-monitor/
+- BCDevOps Sysdig Monitor Service: <https://app.sysdigcloud.com/api/oauth/openid/bcdevops>
+- Sysdig documentation: <https://docs.sysdig.com/en/docs/sysdig-monitor/>
 
 ## Access
 
 In the Sysdig UI, resources are available within the scope of a Team. We have one team per project. switch Team scope (from lower left-hand link) to see resourses for that project. After logging in to sysdig (using your Azure gov id), you need to switch to the team context in which the project exists. see Sysdig docs for [more details](https://docs.sysdig.com/en/docs/administration/administration-settings/access-and-secrets/user-and-team-administration/#how-team-membership-affects-users-experience-of-the-ui)
 
-An OpenShift SysdigTeam operator must be configured in the *-tools namespaces in OpenShift to enable access. BC Gov platform team have a guide for [configuring access](https://docs.developer.gov.bc.ca/sysdig-monitor-setup-team/
-https://app.sysdigcloud.com/#/settings/teams).
+An OpenShift SysdigTeam operator must be configured in the *-tools namespaces in OpenShift to enable access. BC Gov platform team have a guide for [configuring access](<https://docs.developer.gov.bc.ca/sysdig-monitor-setup-team/>
+<https://app.sysdigcloud.com/#/settings/teams>).
 
 Sysdig team for each project:
 
@@ -56,7 +56,7 @@ There are a library of pre-built dashboards for our projects. These show a range
 After logging in to sysdig (using your Azure gov id), you need to switch to the team context in which the project exists. see: [Access] information above. You can find the [dashbaord](https://app.sysdigcloud.com/#/dashboards?last=1209600).
 
 **Note:** Sysdig agents collect 1-second samples and report data at a 10-second resolution. It is the lowest resolution at which Sysdig Monitor stores the data.
-https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/data-aggregation/
+<https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/data-aggregation/>
 
 ## Alerts
 

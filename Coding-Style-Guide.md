@@ -18,6 +18,7 @@ In order to produce consistent, highly quality and readable code, our team follo
     * [Node.js](#nodejs)
     * [React.js](#react)
     * [Vue.js](#vue)
+  * [Typescript](#typescript)
   * [SQL](#sql)
   * [YAML](#yaml)
 
@@ -101,13 +102,13 @@ For the most part, Groovy code is mainly used in our Jenkinsfiles to dictate wha
 
 ### Javascript
 
-While there are plenty of Javascript style guidelines out there, we generally tend to loosely adhere to the [Google Javascript Style Guide](https://google.github.io/styleguide/jsguide.html) as that it generally aligns with most of the reasonable guidelines from [ESLint](https://eslint.org/docs/rules/) recommended defaults. For our codebases in Javascript, we store our ESLint configurations as part of the `package.json` file.
+While there are plenty of Javascript style guidelines out there, we generally tend to loosely adhere to the [Google Javascript Style Guide](https://google.github.io/styleguide/jsguide.html) as that it generally aligns with most of the reasonable guidelines from [ESLint](https://eslint.org/docs/rules/) recommended defaults. For our codebases in Javascript, we store our ESLint configurations in the eslintrc file or equivalent.
 
 #### Documentation
 
 We generally emphasize the use of [JSDoc](https://jsdoc.app/) to annotate our code. This has the added benefit of allowing certain IDEs to immediately pick up on things such as code descriptions, parameters, return values, errors, and more upon hover-over, which can help other developers when they use our codebase. Each function should have an attached JSDoc to describe its function and purpose.
 
-#### Formatting
+#### Formatting (JS)
 
 In general, the Google style guide on formatting [here](https://google.github.io/styleguide/jsguide.html#formatting) provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
 
@@ -161,6 +162,23 @@ For any Vue code, we generally adhere to the [Official Vue Style Guide](https://
 * Use PascalCase for referring to components ([ref](https://vuejs.org/v2/style-guide/#Component-name-casing-in-templates-strongly-recommended))
 
 Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. For Visual Studio Code users, we leverage the [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) plugin and let it manage our code formatting and consistency as its defaults generally align with the official Vue style guide.
+
+### Typescript
+
+While there are plenty of Typescript style guidelines out there, we generally tend to loosely adhere to the [Google Typescript Style Guide](https://google.github.io/styleguide/tsguide.html) as that it generally aligns with most of the reasonable guidelines already in place from Javascript.
+
+#### Formatting (TS)
+
+In general, the Google style guide on formatting from the Javascript guide provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
+
+* Use braces for all control structures
+* 2 spaces for indentation
+* Prefer using functional expressions (i.e. `(arg1, arg2) => { code stuff... }`)
+* Indent 2 spaces for switch statements
+* Semicolons are required at end of statement
+* Attempt to limit lines to 80 characters
+
+Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. Make sure if you are using VSCode that all workspace recommended extensions are installed, as auto-formatting should be in place to ensure your files are properly formatted on save.
 
 ### SQL
 
