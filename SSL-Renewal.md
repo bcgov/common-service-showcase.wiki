@@ -1,8 +1,9 @@
+# SSL Certificate Renewal
 
-# Steps to create or renew a SSL on Openshift
+## Steps to create or renew a SSL on Openshift
 
 1. create service desk ticket with the Infrastructire/Middle-tier dept.:
-https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941
+<https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941>
 
 2. Generate a Certificate Signing Request and Key using openssl cli on your workstation run the following command:
 
@@ -28,10 +29,9 @@ https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941
         - 'L1K Chain.txt'
         (see below for install instructions)
 
-
 6. install the new certificate:
 
-    Go to the route configuration in our openshift namespace. eg: https://console.apps.silver.devops.gov.bc.ca/k8s/ns/e7679d-prod/routes/bcbox-nrs-vanity
+    Go to the route configuration in our openshift namespace. eg: <https://console.apps.silver.devops.gov.bc.ca/k8s/ns/e7679d-prod/routes/bcbox-nrs-vanity>
 
     Edit the route and paste the contents of the files in the associated fields:
 
@@ -40,8 +40,5 @@ https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941
     - CA certificate: contents of both files 'L1K for certs.txt' and 'L1K root for certs.txt' pasted one after the other in the same ca field.
       (If only 2 files were provided for the certificate, L1 Chain.txt is pasted here)
 
-    
-
     The site should work immediately after saving these OpenShift settings.
-    A tool to verify is: https://www.ssllabs.com/ssltest/analyze.html?d=bcbox.nrs.gov.bc.ca
-
+    A tool to verify is: <https://www.ssllabs.com/ssltest/analyze.html?d=bcbox.nrs.gov.bc.ca>

@@ -1,3 +1,5 @@
+# Advanced Cluster Security
+
 Advanced cluster security tools are essential for organizations utilizing containerized environments and orchestration platforms. Here are several reasons why these tools are crucial:
 
 * Threat Detection and Prevention
@@ -9,12 +11,12 @@ Advanced cluster security tools are essential for organizations utilizing contai
 
 Overall, advanced cluster security tools play a crucial role in securing containerized environments, helping organizations mitigate risks, ensure compliance, and protect sensitive data and applications from evolving cyber threats.
 
-A periodic audit is recommended using RedHat ACS tool for any update or security vulnerabilities. We should at a minimum prioritize on fixing any critical or high level logged issues. 
+A periodic audit is recommended using RedHat ACS tool for any update or security vulnerabilities. We should at a minimum prioritize on fixing any critical or high level logged issues.
 
 It is possible and normal that a fix is not possible/available for some cases due to various reasons, in those cases it is better to leave it and make a note for a possible future fix (When available)
 
 RedHat ACS tool can be found at the following link
-https://acs.developer.gov.bc.ca/
+<https://acs.developer.gov.bc.ca/>
 
 Auditing using advanced cluster security tools typically involves several key steps to ensure that environments are compliant, secure, and resilient against potential threats.
 
