@@ -23,6 +23,12 @@ https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941
       - 'L1K for certs.txt'
       - 'L1K root for certs.txt'(sometimes equivalently named 'G2Root.txt')
 
+      There may be just 2 attached files:
+        - 'bcbox.nrs.gov.bc.ca.cert.txt'
+        - 'L1K Chain.txt'
+        (see below for install instructions)
+
+
 6. install the new certificate:
 
     Go to the route configuration in our openshift namespace. eg: https://console.apps.silver.devops.gov.bc.ca/k8s/ns/e7679d-prod/routes/bcbox-nrs-vanity
@@ -32,5 +38,8 @@ https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941
     - Certificate: contents of file 'bcbox.nrs.gov.bc.ca.cert.txt'
     - Key:contents of file 'bcbox.nrs.gov.bc.ca.key' (that you generated locally in step 2)
     - CA certificate: contents of both files 'L1K for certs.txt' and 'L1K root for certs.txt' pasted one after the other in the same ca field.
+      (If only 2 files were provided for the certificate, L1 Chain.txt is pasted here)
+
+    
 
     The site should work immediately after saving these OpenShift settings.
