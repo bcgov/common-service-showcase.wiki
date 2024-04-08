@@ -31,7 +31,7 @@ oc start-build -n $NAMESPACE $APP_NAME-$INSTANCE
 This configuration of the Fluentd container receives logs from a fluent-bit sidecar that runs on someof our other applications, and outputs error notifications to the Showcase Team's Discord channel.
 
 Create a Config Map from the file /fluent.conf
-note: config map Key for this file must be named 'fluent.conf'
+note: config map Key for this file must be named `fluent.conf`
 
 ``` bash
 oc create -n $NAMESPACE configmap $APP_NAME-$INSTANCE-config --from-file=fluent.conf
