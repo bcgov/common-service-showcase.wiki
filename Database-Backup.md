@@ -95,7 +95,10 @@ On OCP4. you will be looking for a PVC with StorageClass of `netapp-file-backup`
 
 As of June 2024 we are taking advantage of the backup container's ability to save a secondary copy of the backup to an S3 bucket.
 Because of this we have modified the cronjob deployment template (to include the S3 credentials)
-A copy of the template is here: [backup-cronjob.yml](assets/devops/backup-cronjob.yml)
+
+Create a secret in the same namespace named: `backup-s3` with keys: `S3_BUCKET`,`S3_ENDPOINT`,`S3_USER` and `S3_PASSWORD` 
+
+A copy of the template is here: [backup-cronjob.yml](assets/templates/backup-cronjob.yml)
 Run the following, with the template file either stored locally or via a URL, updating the export variables as necessary:
 
 ``` sh
@@ -104,24 +107,24 @@ export GIT_REF=2.9.0
 export PVC=backup-$NAMESPACE
 export DBNAME=$(oc -n $NAMESPACE get secret patroni-master -o jsonpath='{.data.app-db-name}' | base64 -d)
 
-oc process 
--n $NAMESPACE 
--f "./backup-cronjob.yml" 
--p JOB_PERSISTENT_STORAGE_NAME=$PVC 
--p IMAGE_REGISTRY=docker.io 
--p IMAGE_NAMESPACE=bcgovimages 
--p SOURCE_IMAGE_NAME=backup-container 
--p TAG_NAME=$GIT_REF 
--p DATABASE_SERVICE_NAME=patroni-master 
--p DATABASE_NAME=$DBNAME  # eg: `app` or `ches`
--p DATABASE_DEPLOYMENT_NAME=patroni-master 
--p DATABASE_USER_KEY_NAME=app-db-username 
--p DATABASE_PASSWORD_KEY_NAME=app-db-password 
--p SCHEDULE="0 8 * * *" 
--p DAILY_BACKUPS=7 
--p WEEKLY_BACKUPS=8 
--p MONTHLY_BACKUPS=3
--o yaml | oc -n $NAMESPACE apply -f -
+oc process \
+-n $NAMESPACE \
+-f "./backup-cronjob.yaml" \
+-p JOB_PERSISTENT_STORAGE_NAME=$PVC \
+-p IMAGE_REGISTRY=docker.io \
+-p IMAGE_NAMESPACE=bcgovimages \
+-p SOURCE_IMAGE_NAME=backup-container \
+-p TAG_NAME=$GIT_REF \
+-p DATABASE_SERVICE_NAME=patroni-master \
+-p DATABASE_NAME=$DBNAME  # eg: `app` or `ches` \
+-p DATABASE_DEPLOYMENT_NAME=patroni-master \
+-p DATABASE_USER_KEY_NAME=app-db-username \
+-p DATABASE_PASSWORD_KEY_NAME=app-db-password \
+-p SCHEDULE="0 8 * * *" \
+-p DAILY_BACKUPS=7 \
+-p WEEKLY_BACKUPS=8 \
+-p MONTHLY_BACKUPS=3\
+-o yaml | oc -n $NAMESPACE apply -f -\
 
 ```
 
