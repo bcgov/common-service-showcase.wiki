@@ -49,7 +49,7 @@ You should expect to see a new PVC with the following pattern in your namespace:
 
 For managing the backup operations, we leverage [BCDevOps/backup-container](https://github.com/BCDevOps/backup-container). The backup-container generates database dumps as well as database dump cycling based on a specified retention schedule. It supports two modes of operation: a legacy mode where there is a long-standing deployment which sleeps between job executions, and a CronJob mode which is managed by OpenShift. After evaluating both approaches, we have elected to use the CronJob mode as it is less resource intensive on the OCP platform, needing to have a running pod instantiated only when the backup task needs to run.
 
-_Note: At the time of writing, we are currently using version 2.6.1 of the backup-container._
+_Note: At the time of writing, we are currently using version 2.9.0 of the backup-container._
 
 #### Network Policies
 
@@ -93,15 +93,36 @@ oc get -n $NAMESPACE pvc
 
 On OCP4. you will be looking for a PVC with StorageClass of `netapp-file-backup` with a name following the pattern `backup-YOURNAMESPACE`.
 
-Run the following, updating the export variables as necessary:
+As of June 2024 we are taking advantage of the backup container's ability to save a secondary copy of the backup to an S3 bucket.
+Because of this we have modified the cronjob deployment template (to include the S3 credentials)
+A copy of the template is here: [backup-cronjob.yml](assets/devops/backup-cronjob.yml)
+Run the following, with the template file either stored locally or via a URL, updating the export variables as necessary:
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
-export GIT_REF=2.6.1
+export GIT_REF=2.9.0
 export PVC=backup-$NAMESPACE
 export DBNAME=$(oc -n $NAMESPACE get secret patroni-master -o jsonpath='{.data.app-db-name}' | base64 -d)
 
-oc process -n $NAMESPACE -f "https://raw.githubusercontent.com/BCDevOps/backup-container/$GIT_REF/openshift/templates/backup-cronjob/backup-cronjob.yaml" -p JOB_PERSISTENT_STORAGE_NAME=$PVC -p IMAGE_REGISTRY=docker.io -p IMAGE_NAMESPACE=bcgovimages -p SOURCE_IMAGE_NAME=backup-container -p TAG_NAME=$GIT_REF -p DATABASE_SERVICE_NAME=patroni-master -p DATABASE_NAME=$DBNAME -p DATABASE_DEPLOYMENT_NAME=patroni-master -p DATABASE_USER_KEY_NAME=app-db-username -p DATABASE_PASSWORD_KEY_NAME=app-db-password -p SCHEDULE="0 8 * * *" -p DAILY_BACKUPS=7 -p WEEKLY_BACKUPS=8 -p MONTHLY_BACKUPS=3 -o yaml | oc -n $NAMESPACE apply -f -
+oc process 
+-n $NAMESPACE 
+-f "./backup-cronjob.yml" 
+-p JOB_PERSISTENT_STORAGE_NAME=$PVC 
+-p IMAGE_REGISTRY=docker.io 
+-p IMAGE_NAMESPACE=bcgovimages 
+-p SOURCE_IMAGE_NAME=backup-container 
+-p TAG_NAME=$GIT_REF 
+-p DATABASE_SERVICE_NAME=patroni-master 
+-p DATABASE_NAME=$DBNAME  # eg: `app` or `ches`
+-p DATABASE_DEPLOYMENT_NAME=patroni-master 
+-p DATABASE_USER_KEY_NAME=app-db-username 
+-p DATABASE_PASSWORD_KEY_NAME=app-db-password 
+-p SCHEDULE="0 8 * * *" 
+-p DAILY_BACKUPS=7 
+-p WEEKLY_BACKUPS=8 
+-p MONTHLY_BACKUPS=3
+-o yaml | oc -n $NAMESPACE apply -f -
+
 ```
 
 Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 7 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
