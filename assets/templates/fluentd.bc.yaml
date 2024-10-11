@@ -68,7 +68,7 @@ objects:
         dockerStrategy:
           from:
             kind: DockerImage
-            name: docker.io/fluent/fluentd:v1.16-debian-2
+            name: docker.io/fluent/fluentd:v1.17-debian-1
         type: Docker
       successfulBuildsHistoryLimit: 3
 parameters:
