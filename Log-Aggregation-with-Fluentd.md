@@ -19,6 +19,13 @@ export APP_NAME=fluentd
 export INSTANCE=master
 export NAMESPACE=example123-dev
 
+# setup Docker Hub credentials (if necessary)
+oc create secret docker-registry csst-dockerhub-secret \
+    --docker-server=docker.io \
+    --docker-username=<Docker Hub username> \
+    --docker-password=<Docker Hub personal access token> \
+    --docker-email=<email>
+
 # Create the Image Stream:
 oc process -n $NAMESPACE -f fluentd.bc.yaml -p INSTANCE=$INSTANCE -o yaml | oc apply -n $NAMESPACE -f -
 
