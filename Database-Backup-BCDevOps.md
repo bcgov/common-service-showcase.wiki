@@ -1,4 +1,8 @@
-# Database Backup
+# Managing Backups with the BCDevOps Backup Container
+
+> [!NOTE]
+> ### For our deployments of CrunchyDB we use the built-in pgBackrest to manage backups
+> read more here: [Database-Backup](Database-Backup)
 
 Production level databases need some form of automated backup strategy in order to satisfy certain retention and reliability guarantees. One of the ways we can do this is by exporting or dumping a database periodically.
 
@@ -35,12 +39,12 @@ The main goal is to be able to generate full database snapshot dumps at a regula
 
 On OCP4, the storage class we will normally be using for backup is called `netapp-file-backup`. More background details can be found [here](https://developer.gov.bc.ca/OCP4-Backup-and-Restore).
 
-If your target namespace does not have a backup PVC yet, run the following [template](assets/templates/backup.pvc.yaml):
+If your target namespace does not have a backup PVC yet, run the following [template](assets/backups-bcdevops/templates/backup.pvc.yaml):
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
 
-oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/templates/backup.pvc.yaml -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/backups-bcdevops/templates/backup.pvc.yaml -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 You should expect to see a new PVC with the following pattern in your namespace: `backup-YOURNAMESPACE`.
@@ -53,13 +57,13 @@ _Note: At the time of writing, we are currently using version 2.9.0 of the backu
 
 #### Network Policies
 
-On OCP4, you will need to ensure that your backup-postgres container is allowed to connect with the Patroni database. To do that, run the following [template](assets/templates/backup.np.yaml):
+On OCP4, you will need to ensure that your backup-postgres container is allowed to connect with the Patroni database. To do that, run the following [template](assets/backups-bcdevops/templates/backup.np.yaml):
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
 export INSTANCE=YOURAPPDBINSTANCE
 
-oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/templates/backup.np.yaml -p INSTANCE=$INSTANCE -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/backups-bcdevops/templates/backup.np.yaml -p INSTANCE=$INSTANCE -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 _Note: The above template assumes you are connecting to a Patroni cluster. If you are connecting to a Postgres database instead, make sure you manually update the podSelector labels accordingly depending on your deployment configuration!_
@@ -98,7 +102,7 @@ Because of this we have modified the cronjob deployment template (to include the
 
 Create a secret in the same namespace named: `backup-s3` with keys: `S3_BUCKET`,`S3_ENDPOINT`,`S3_USER` and `S3_PASSWORD` 
 
-A copy of the template is here: [backup-cronjob.yml](assets/templates/backup-cronjob.yml)
+A copy of the template is here: [backup-cronjob.yml](assets/backups-bcdevops/templates/backup-cronjob.yml)
 Run the following, with the template file either stored locally or via a URL, updating the export variables as necessary:
 
 ``` sh

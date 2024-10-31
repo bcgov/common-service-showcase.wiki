@@ -2,6 +2,8 @@
 
 Generally once you have a Patroni cluster up and running, there is not much else that needs to be done for day to day operations and maintenance. However, High Availability is a complex topic, and there can be many subtle ways for a cluster to fail, eventually leading to an outage. This article will outline general tips and suggestions for common Patroni maintenance related tasks, as well as considerations and steps on how to recover from more serious issues. Check out the official [Patroni Documentation](https://patroni.readthedocs.io) for more in-depth details on how Patroni works.
 
+We also have some [old documentaion](High-Availability) around how to deploy Patroni and HA databases.
+
 ## Useful Maintenance Commands
 
 Most of the time, you will be interacting with Patroni directly through their CLI application `patronictl`. When you run `patronictl`, you will get the following:

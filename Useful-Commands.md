@@ -36,6 +36,20 @@ You should ideally see `bcgov/master` and then a string of your own branch conte
 
 ## Openshift
 
+### get into pod's container
+
+`oc exec -ti -n <namespace id eg: abcdef-dev> <pod name> <container_name> -- sh`
+
+### copy file from pod to local
+
+ref: [stackoverflow](https://stackoverflow.com/questions/67025213/how-can-i-browse-a-persistent-volume-in-kubernetes-and-edit-files-with-gui)
+
+`oc cp <namespace_name>/<pod_name>:<remote_file_path> <local_file_path> -c <container_name>`
+
+### Copy FROM local machine to pod
+
+`oc cp <local_file_path> <namespace_name>/<pod_name>:<remote_file_path> -c <container_name>`
+
 ### List all pods you have access to, which node they are on, and group them by namespace
 
 ``` sh
@@ -121,3 +135,33 @@ patronictl reinit
 ``` sh
 du -ah /home/postgres/pgdata/ | grep -v "/$" | sort -rh
 ```
+
+### read patroni config
+
+`cat /home/postgres/pgdata/pgroot/data/pg_hba.conf`
+
+### open postgres auth config file:
+
+from inside a patroni pod:
+`cat /home/postgres/pgdata/pgroot/data/pg_hba.conf`
+
+## Helm
+
+- Add the Patroni chart repository:
+`helm repo add <repo name> <repo url>`
+- search versions in repo:
+`helm search repo <repo name> -l`
+- update repo with new versions
+`helm repo update <repo name>`
+- Install a chart:
+  `helm install -n abcdef-dev <release name> <repo name>/<chart name> --version 0.0.1`
+- lists all of the releases
+`helm list --all`
+- Uninstall a release
+`helm uninstall -n abcdef-dev <release name>`
+
+## General
+
+### unzip tar file
+
+`tar -xvzf .\a.tgz -C .`
