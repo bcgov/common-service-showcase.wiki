@@ -10,16 +10,14 @@
 > References our COMS (Common Object Management Service) project for an example.<br />
 > All CI/CD code added to COMS to implement CrunchyDB can be seen [here](https://github.com/bcgov/common-object-management-service/compare/9fcb83e8ce37a810e37cb407f44ac966894881bc...e26ff32685e97335ec9af707808c7d2542df3813)
 
-The `postgrescluster` [Helm Chart](https://github.com/bcgov/common-object-management-service/blob/master/charts/postgres) is a fork of the official [CrunchyData](https://access.crunchydata.com/documentation/postgres-operator/latest/installation/helm) Helm chart example [version: 5.6.0](https://github.com/CrunchyData/postgres-operator-examples/tree/main/helm/postgres). No changes have been made to the `postgres.yaml` PostgresCluster template or the `values.yaml` files.
+The `postgrescluster` [Helm Chart](https://github.com/bcgov/common-object-management-service/blob/master/charts/postgres) is a fork of the official [CrunchyData](https://access.crunchydata.com/documentation/postgres-operator/latest/installation/helm) Helm chart example [version: 5.6.0](https://github.com/CrunchyData/postgres-operator-examples/tree/main/helm/postgres). No changes have been made to the `postgres.yaml` PostgresCluster template or the `values.yaml` files. 2 additional templates have been added to our copy of this helm chart repo, that should not need editing, whose values are passed in during deployment:
 
-2 additional templates have been added to our copy of the repo, that should not need editing, whose values are passed in during deployment:
+- secret `pgbackrest-s3-secret.yaml` to store S3 credentials, should you enable postgres data backeups to S3 using pgBackrest
+- configMap `postgres-bootstrap-sql-configmap.yaml` containing any psql commands you want to run when crunchyDB initializes (see `databaseInitSQL` value)
 
-- `pgbackrest-s3-secret.yaml` to store S3 credentials, should you enable postgres data backeups to S3 using pgBackrest
-- `postgres-bootstrap-sql-configmap.yaml` a config map containing any psql commands you want to run when crunchyDB initializes (see `databaseInitSQL` value)
+Our pipeline installs the main `coms` Helm chart which has the `postgrescluster` Helm chart as a 'local' dependency. Our GitHub Actions-based pipeline uses distinct sets of values for each deployment environment. [more info](https://github.com/bcgov/common-object-management-service/blob/e26ff32685e97335ec9af707808c7d2542df3813/charts/NOTES.md?plain=1#L10)
 
-Our pipeline installs the main `coms` Helm chart which has this `postgrescluster` Helm chart as a 'local' dependency. Our GitHub Actions-based pipeline uses distinct sets of values for each deployment environment. [more info](https://github.com/bcgov/common-object-management-service/blob/e26ff32685e97335ec9af707808c7d2542df3813/charts/NOTES.md?plain=1#L10)
-
-- in COMS pipeline we pass this in Helm deploy command in github action (eg: `--set postgres. name=postgres-master`). This name is required in the postgres templates and becomes the `name` of the PostgresCluster object.
+- in the COMS pipeline we run `helm install..` command in a github action and set the postgrescluster release name (eg: `--set postgres.name=postgres-master`). This name is required in the postgres templates and becomes the `name` of the PostgresCluster object.
 
 - In our values we provide a `users` object to create a database and user that our COMS app will use.
 
