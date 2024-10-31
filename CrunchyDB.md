@@ -7,7 +7,7 @@
 ## PostreSQL Deployment using Helm Charts
 
 > **Note**:
-> Reference our COMS (Common Object Management Service) project for an example.<br />
+> References our COMS (Common Object Management Service) project for an example.<br />
 > All CI/CD code added to COMS to implement CrunchyDB can be seen [here](https://github.com/bcgov/common-object-management-service/compare/9fcb83e8ce37a810e37cb407f44ac966894881bc...e26ff32685e97335ec9af707808c7d2542df3813)
 
 The `postgrescluster` [Helm Chart](https://github.com/bcgov/common-object-management-service/blob/master/charts/postgres) is a fork of the official [CrunchyData](https://access.crunchydata.com/documentation/postgres-operator/latest/installation/helm) Helm chart example [version: 5.6.0](https://github.com/CrunchyData/postgres-operator-examples/tree/main/helm/postgres). No changes have been made to the `postgres.yaml` PostgresCluster template or the `values.yaml` files.
