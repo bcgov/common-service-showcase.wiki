@@ -19,7 +19,7 @@ Our pipeline installs the main `coms` Helm chart which has the `postgrescluster`
 
 - in the COMS pipeline we run `helm install..` command in a github action and set the postgrescluster release name (eg: `--set postgres.name=postgres-master`). This name is required in the postgres templates and becomes the `name` of the PostgresCluster object.
 
-- In our values we provide a `users` object to create a database and user that our COMS app will use.
+- In our values we provide a `users` object to create a database and user that our COMS app will use. see [User / Database Management](https://access.crunchydata.com/documentation/postgres-operator/latest/tutorials/basic-setup/user-management) for more details
 
 ```yaml
   users:
@@ -30,9 +30,9 @@ Our pipeline installs the main `coms` Helm chart which has the `postgrescluster`
 
 When crunchyDB is installed a secret is created called `postgres-master-pguser-app` that contains postgres credentials that must be referenced in our [COMS deployment template](https://github.com/bcgov/common-object-management-service/blob/921154defa5ba0baa35ed55a4d3436c456017701/charts/coms/templates/deploymentconfig.yaml#L5)
 
-## PR Deployments share the main CrunchyDB in our Dev enviromnment
+## PR Deployments share the main CrunchyDB in our Dev environment
 
-- PR deployments of COMS deploy a dedicated instance of the COMS app in our DEV environment in OPenShift. To reduce server resources, instead of also deploying an extra instance of CrunchyDB, the GitHub action 'On PR Opened' creates a temporary database and user (both named, eg `pr-123`) in the `master` (main) DEV instance of Postgres, that will get dropped when the PR is merged.
+- PR deployments of COMS deploy a dedicated instance of the COMS app in our DEV environment in OpenShift. To reduce server resources, instead of also deploying an extra instance of CrunchyDB, the GitHub action 'On PR Opened' creates a temporary database and user (both named, eg `pr-123`) in the `master` (main) DEV instance of Postgres, that will get dropped when the PR is merged.
 
 ## resource configuration
 
