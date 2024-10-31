@@ -1,7 +1,6 @@
 ## Reference documentation:
 
 - [Using Postgres on OpenShift with Patroni and CrunchyDB](https://developer.gov.bc.ca/docs/default/component/platform-developer-docs/docs/database-and-api-management/postgres-how-to/)
-
 - [Crunchy Postgres for Kubernetes](https://access.crunchydata.com/documentation/postgres-operator/latest)
 - [CrunchyDB Helm chart example](https://github.com/CrunchyData/postgres-operator-examples/tree/main/helm/postgres)
 
