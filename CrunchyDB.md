@@ -34,7 +34,7 @@ When crunchyDB is installed a secret is created called `postgres-master-pguser-a
 
 - PR deployments of COMS deploy a dedicated instance of the COMS app in our DEV environment in OpenShift. To reduce server resources, instead of also deploying an extra instance of CrunchyDB, the GitHub action 'On PR Opened' creates a temporary database and user (both named, eg `pr-123`) in the `master` (main) DEV instance of Postgres, that will get dropped when the PR is merged.
 
-## resource configuration
+## Memory and CPU Resource Allocation
 
 - CrunchyDB has some very high defaults set by the PGO operator. It is important to override these or re-configure these during your deployment of a crunchyDB cluster. Refer to our [COMS database config](https://github.com/bcgov/common-object-management-service/blob/e26ff32685e97335ec9af707808c7d2542df3813/.github/environments/values.prod.yaml#L35) as an example.
 
@@ -61,7 +61,7 @@ an alternate method is to run the pgBackrest command from the master postgres po
   - from the repo pod (eg `postgres-master-repo-host-0`), in `pgbackrest-config` container
   - check config with: `cat /etc/pgbackrest/conf.d/pgbackrest_instance.conf`
 
-### Other  Postgres
+### Other  Postgres stuff
 
 Ref: [connect to postgres master using Port-forward and PSQL](https://access.crunchydata.com/documentation/postgres-operator/latest/quickstart#connect-using-a-port-forward).
 
