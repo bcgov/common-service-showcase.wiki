@@ -46,7 +46,7 @@ oc annotate -n <namespace> postgrescluster postgres-master --overwrite postgres-
 
 This will trigger the restore operation using the specified repository and options.
 
-Make sure to run `Helm upgrade` after setting `restore` to `false` in step 3
+Once the restore is complete, run `Helm upgrade` after setting `restore` to `false` in step 3
 
 In some database restore scenarios, if the replica pod fails to start successfully, you can try adjusting the number of replicas in the `Postgres-master` YAML file.
 
