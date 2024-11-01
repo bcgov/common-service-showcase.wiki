@@ -17,7 +17,7 @@ The `postgrescluster` [Helm Chart](https://github.com/bcgov/common-object-manage
 
 Our pipeline installs the main `coms` Helm chart which has the `postgrescluster` Helm chart as a 'local' dependency. Our GitHub Actions-based pipeline uses distinct sets of values for each deployment environment. [more info](https://github.com/bcgov/common-object-management-service/blob/e26ff32685e97335ec9af707808c7d2542df3813/charts/NOTES.md?plain=1#L10)
 
-- in the COMS pipeline we run `helm install..` command in a github action and set the postgrescluster release name (eg: `--set postgres.name=postgres-master`). This name is required in the postgres templates and becomes the `name` of the PostgresCluster object.
+- in the COMS pipeline we run `helm install..` command in a github action and set the postgrescluster name (eg: `--set postgres.name=postgres-master`). This name is required in the postgres templates and becomes the `name` of the PostgresCluster object.
 
 - In our values we provide a `users` object to create a database and user that our COMS app will use. see [User / Database Management](https://access.crunchydata.com/documentation/postgres-operator/latest/tutorials/basic-setup/user-management) for more details
 
