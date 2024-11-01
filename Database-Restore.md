@@ -1,18 +1,18 @@
 ## Reference documentation:
 [Disaster Recovery and Cloning](https://access.crunchydata.com/documentation/postgres-operator/latest/tutorials/backups-disaster-recovery/disaster-recovery#perform-a-point-in-time-recovery-pitr)
 
-## Step 1: Identify Your Repository
+#### Step 1: Identify Your Repository
 You can restore the COMS test and production databases from either:
 - **repo1** (backed up on PVC in OpenShift)
 - **repo2** (stored in an S3 bucket)
 
-## Step 2: Update the Helm Chart
+#### Step 2: Update the Helm Chart
 To prepare for restoration:
 1. Access the corresponding namespace in your environment
 2. Modify the Helm chart to enable restoration by setting `enabled` to `true` in the following code:
    - [GitHub Link](https://github.com/bcgov/common-object-management-service/blob/e26ff32685e97335ec9af707808c7d2542df3813/.github/environments/values.test.yaml#L137)
 
-## Step 3: Configure Restoration Options
+#### Step 3: Configure Restoration Options
 In your Helm values file, locate the restoration section and modify it as follows:
 
 ```yaml
@@ -24,7 +24,7 @@ restore:
     - --target="2024-10-28 14:15:11-04"  # Specify your desired timestamp
 ```
 
-## Step 4: Run the Helm Upgrade Command
+#### Step 4: Run the Helm Upgrade Command
 Execute the following Helm command to initiate the restoration:
 
 ```bash
@@ -40,7 +40,7 @@ helm upgrade --install
   --timeout 15m --wait
 ```
 
-## Step 5: Trigger the Restoration
+#### Step 5: Trigger the Restoration
 To finalize the restoration process, run the following command to annotate the OpenShift namespace:
 
 ```bash
