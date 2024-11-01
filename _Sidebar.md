@@ -15,6 +15,7 @@
   - [WebADE Access](WebADE-Access)
 - Data Persistence
   - [CrunchyDB](CrunchyDB)
+     - [Database Restore](Database-Restore)
   - [Object Storage](Object-Storage)
   - [Redis Troubleshooting](Redis-Troubleshooting)
   - [Patroni Troubleshooting](Patroni-Troubleshooting)
