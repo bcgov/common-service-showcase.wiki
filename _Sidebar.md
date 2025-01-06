@@ -29,6 +29,8 @@
     - [Common Hosted Form Service](Forms#common-hosted-forms-service---chefs)
     - [Common Forms Toolkit](Common-Forms-Toolkit)
     - [Orbeon Forms](Orbeon-Forms)
+  - Web App Starter Kit
+    - [Discovery Notes](Web-App-Starter-Kit)
 - [Observability](Observability)
   - Logging
     - [Checking Logs](Checking-Logs)
