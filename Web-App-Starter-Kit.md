@@ -17,7 +17,7 @@ This page of our wiki will be evolving over the next few days as we document our
 
 The Common Services team have deployed a sandbox app using the **QS**.
 
-#### Notes taken throughout the process of deploying with QS to a sandbox environment
+#### Notes taken throughout this learning process 
 
 1. Use the [Quickstart Openshift](https://github.com/bcgov/quickstart-openshift) repo as a template
 2. In your GitHUb repo, add secrets and variables to GH Settings as described in the [QS readme](https://github.com/bcgov/quickstart-openshift/blob/main/README.md)
