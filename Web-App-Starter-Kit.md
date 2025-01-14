@@ -1,6 +1,6 @@
 The Common Services team is proud to become an active supporter of the [QuickStart for OpenShift](https://github.com/bcgov/quickstart-openshift)(QS). The Quickstart is a fully functional set of GitHub Actions workflows and a starter application stack intended to help Agile teams hit the ground running.
 
-This page of our wiki will be evolving over the next few days as we document our own experiences with the QuickStart and a supplementary guide that may help other teams get started.
+This page of our wiki will be evolving over the next few days as we document our own experiences with the QuickStart.
 
 ## Table of Contents
 
