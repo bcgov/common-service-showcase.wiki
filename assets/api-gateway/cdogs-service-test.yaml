@@ -9,6 +9,14 @@ services:
     connect_timeout: 60000
     write_timeout: 60000
     read_timeout: 60000
+    plugins:
+    # - name: rate-limiting
+    #   service: CDOGS-test
+    #   tags: [ ns.csst1.cdogs-test ]
+    #   config:
+    #     fault_tolerant: true
+    #     hide_client_headers: false
+    #     minute: 200
     routes:
       - tags: [ ns.csst1.cdogs-test ]
         name: CDOGS-test-index
@@ -185,6 +193,13 @@ services:
         hosts:
           - cdogs-test.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-test ]
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "consumer"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-test ]
           enabled: true
@@ -220,6 +235,13 @@ services:
         hosts:
           - cdogs-test.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-test ]
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "consumer"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-test ]
           enabled: true
@@ -255,6 +277,13 @@ services:
         hosts:
           - cdogs-test.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-test ]
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "consumer"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-test ]
           enabled: true
@@ -290,6 +319,13 @@ services:
         hosts:
           - cdogs-test.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-test ]
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "consumer"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-test ]
           enabled: true

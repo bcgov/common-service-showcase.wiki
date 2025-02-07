@@ -9,6 +9,15 @@ services:
     connect_timeout: 60000
     write_timeout: 60000
     read_timeout: 60000
+    plugins:
+    # - name: rate-limiting
+    #   service: CDOGS-dev
+    #   tags: [ ns.csst1.cdogs-dev ]
+    #   config:
+    #     fault_tolerant: true
+    #     hide_client_headers: false
+    #     minute: 200
+    #     limit_by: "credential"
     routes:
       - tags: [ ns.csst1.cdogs-dev ]
         name: CDOGS-dev-index
@@ -185,6 +194,13 @@ services:
         hosts:
           - cdogs-dev.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-dev ]
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-dev ]
           enabled: true
@@ -220,6 +236,13 @@ services:
         hosts:
           - cdogs-dev.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-dev ]
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-dev ]
           enabled: true
@@ -255,6 +278,13 @@ services:
         hosts:
           - cdogs-dev.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-dev ]
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-dev ]
           enabled: true
@@ -290,6 +320,13 @@ services:
         hosts:
           - cdogs-dev.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-dev ]
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-dev ]
           enabled: true
