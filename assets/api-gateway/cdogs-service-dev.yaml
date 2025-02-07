@@ -9,15 +9,6 @@ services:
     connect_timeout: 60000
     write_timeout: 60000
     read_timeout: 60000
-    plugins:
-    # - name: rate-limiting
-    #   service: CDOGS-dev
-    #   tags: [ ns.csst1.cdogs-dev ]
-    #   config:
-    #     fault_tolerant: true
-    #     hide_client_headers: false
-    #     minute: 200
-    #     limit_by: "credential"
     routes:
       - tags: [ ns.csst1.cdogs-dev ]
         name: CDOGS-dev-index
@@ -196,6 +187,7 @@ services:
         plugins:
         - name: rate-limiting
           tags: [ ns.csst1.cdogs-dev ]
+          route: CDOGS-dev-getTemplate
           config:
             fault_tolerant: true
             hide_client_headers: false
@@ -238,6 +230,7 @@ services:
         plugins:
         - name: rate-limiting
           tags: [ ns.csst1.cdogs-dev ]
+          route: CDOGS-dev-deleteTemplate
           config:
             fault_tolerant: true
             hide_client_headers: false
@@ -280,6 +273,7 @@ services:
         plugins:
         - name: rate-limiting
           tags: [ ns.csst1.cdogs-dev ]
+          route: CDOGS-dev-renderReportFromTemplate
           config:
             fault_tolerant: true
             hide_client_headers: false
@@ -322,6 +316,7 @@ services:
         plugins:
         - name: rate-limiting
           tags: [ ns.csst1.cdogs-dev ]
+          route: CDOGS-dev-uploadTemplateAndRenderReport
           config:
             fault_tolerant: true
             hide_client_headers: false

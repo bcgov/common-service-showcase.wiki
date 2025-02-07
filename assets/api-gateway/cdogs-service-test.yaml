@@ -9,14 +9,6 @@ services:
     connect_timeout: 60000
     write_timeout: 60000
     read_timeout: 60000
-    plugins:
-    # - name: rate-limiting
-    #   service: CDOGS-test
-    #   tags: [ ns.csst1.cdogs-test ]
-    #   config:
-    #     fault_tolerant: true
-    #     hide_client_headers: false
-    #     minute: 200
     routes:
       - tags: [ ns.csst1.cdogs-test ]
         name: CDOGS-test-index
@@ -195,11 +187,12 @@ services:
         plugins:
         - name: rate-limiting
           tags: [ ns.csst1.cdogs-test ]
+          route: CDOGS-test-getTemplate
           config:
             fault_tolerant: true
             hide_client_headers: false
             minute: 200
-            limit_by: "consumer"
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-test ]
           enabled: true
@@ -237,11 +230,12 @@ services:
         plugins:
         - name: rate-limiting
           tags: [ ns.csst1.cdogs-test ]
+          route: CDOGS-test-deleteTemplate
           config:
             fault_tolerant: true
             hide_client_headers: false
             minute: 200
-            limit_by: "consumer"
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-test ]
           enabled: true
@@ -279,11 +273,12 @@ services:
         plugins:
         - name: rate-limiting
           tags: [ ns.csst1.cdogs-test ]
+          route: CDOGS-test-renderReportFromTemplate
           config:
             fault_tolerant: true
             hide_client_headers: false
             minute: 200
-            limit_by: "consumer"
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-test ]
           enabled: true
@@ -321,11 +316,12 @@ services:
         plugins:
         - name: rate-limiting
           tags: [ ns.csst1.cdogs-test ]
+          route: CDOGS-test-uploadTemplateAndRenderReport
           config:
             fault_tolerant: true
             hide_client_headers: false
             minute: 200
-            limit_by: "consumer"
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-test ]
           enabled: true
