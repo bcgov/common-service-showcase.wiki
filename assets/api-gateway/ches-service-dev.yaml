@@ -1,7 +1,7 @@
 _format_version: "1.1"
 services:
   - name: CHES-dev
-    host: ches-app-master.b160aa-dev.svc
+    host: common-hosted-email-service-master.b160aa-dev.svc
     tags: [ ns.csst1.ches-dev ]
     port: 3000
     protocol: http

@@ -201,6 +201,16 @@ services:
         hosts:
           - coms-test.api.gov.bc.ca
       - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-copyVersion
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - /api/v1/object/(?<objectId>\S+)/version$
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
         name: COMS-test-togglePublic
         methods:
           - PATCH
@@ -331,6 +341,16 @@ services:
         hosts:
           - coms-test.api.gov.bc.ca
       - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-objectSearchPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/object
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
         name: COMS-test-permissionInviteGet
         methods:
           - GET
@@ -347,16 +367,6 @@ services:
           - OPTIONS
         paths:
           - /api/v1/permission/invite
-        strip_path: false
-        hosts:
-          - coms-test.api.gov.bc.ca
-      - tags: [ ns.csst1.coms-test, OAS3_import ]
-        name: COMS-test-objectSearchPermissions
-        methods:
-          - GET
-          - OPTIONS
-        paths:
-          - /api/v1/permission/object
         strip_path: false
         hosts:
           - coms-test.api.gov.bc.ca
