@@ -180,7 +180,7 @@ services:
         methods:
           - GET
         paths:
-          - /api/v2/template/(?<uid>\S+)$
+          - ~/api/v2/template/(?<uid>\S+)$
         strip_path: false
         hosts:
           - cdogs-dev.api.gov.bc.ca
@@ -223,7 +223,7 @@ services:
         methods:
           - DELETE
         paths:
-          - /api/v2/template/(?<uid>\S+)$
+          - ~/api/v2/template/(?<uid>\S+)$
         strip_path: false
         hosts:
           - cdogs-dev.api.gov.bc.ca
@@ -266,7 +266,7 @@ services:
         methods:
           - POST
         paths:
-          - /api/v2/template/(?<uid>\S+)/render$
+          - ~/api/v2/template/(?<uid>\S+)/render$
         strip_path: false
         hosts:
           - cdogs-dev.api.gov.bc.ca

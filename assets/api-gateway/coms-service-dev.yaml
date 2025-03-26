@@ -80,7 +80,7 @@ services:
           - HEAD
           - OPTIONS
         paths:
-          - /api/v1/bucket/(?<bucketId>\S+)$
+          - ~/api/v1/bucket/(?<bucketId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -90,7 +90,7 @@ services:
           - GET
           - OPTIONS
         paths:
-          - /api/v1/bucket/(?<bucketId>\S+)$
+          - ~/api/v1/bucket/(?<bucketId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -100,7 +100,7 @@ services:
           - PATCH
           - OPTIONS
         paths:
-          - /api/v1/bucket/(?<bucketId>\S+)$
+          - ~/api/v1/bucket/(?<bucketId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -110,7 +110,7 @@ services:
           - DELETE
           - OPTIONS
         paths:
-          - /api/v1/bucket/(?<bucketId>\S+)$
+          - ~/api/v1/bucket/(?<bucketId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -156,7 +156,7 @@ services:
           - GET
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)$
+          - ~/api/v1/object/(?<objectId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -166,7 +166,7 @@ services:
           - HEAD
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)$
+          - ~/api/v1/object/(?<objectId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -179,7 +179,7 @@ services:
           - PUT
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)$
+          - ~/api/v1/object/(?<objectId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -189,7 +189,7 @@ services:
           - DELETE
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)$
+          - ~/api/v1/object/(?<objectId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -199,7 +199,7 @@ services:
           - GET
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/version$
+          - ~/api/v1/object/(?<objectId>\S+)/version$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -209,7 +209,7 @@ services:
           - PUT
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/version$
+          - ~/api/v1/object/(?<objectId>\S+)/version$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -219,7 +219,7 @@ services:
           - PATCH
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/public$
+          - ~/api/v1/object/(?<objectId>\S+)/public$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -229,7 +229,7 @@ services:
           - PATCH
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/metadata$
+          - ~/api/v1/object/(?<objectId>\S+)/metadata$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -239,7 +239,7 @@ services:
           - PUT
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/metadata$
+          - ~/api/v1/object/(?<objectId>\S+)/metadata$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -249,7 +249,7 @@ services:
           - DELETE
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/metadata$
+          - ~/api/v1/object/(?<objectId>\S+)/metadata$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -259,7 +259,7 @@ services:
           - PATCH
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/tagging$
+          - ~/api/v1/object/(?<objectId>\S+)/tagging$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -269,7 +269,7 @@ services:
           - PUT
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/tagging$
+          - ~/api/v1/object/(?<objectId>\S+)/tagging$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -279,7 +279,7 @@ services:
           - DELETE
           - OPTIONS
         paths:
-          - /api/v1/object/(?<objectId>\S+)/tagging$
+          - ~/api/v1/object/(?<objectId>\S+)/tagging$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -319,7 +319,7 @@ services:
           - GET
           - OPTIONS
         paths:
-          - /api/v1/permission/bucket/(?<bucketId>\S+)$
+          - ~/api/v1/permission/bucket/(?<bucketId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -329,7 +329,7 @@ services:
           - PUT
           - OPTIONS
         paths:
-          - /api/v1/permission/bucket/(?<bucketId>\S+)$
+          - ~/api/v1/permission/bucket/(?<bucketId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -339,7 +339,7 @@ services:
           - DELETE
           - OPTIONS
         paths:
-          - /api/v1/permission/bucket/(?<bucketId>\S+)$
+          - ~/api/v1/permission/bucket/(?<bucketId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -359,7 +359,7 @@ services:
           - GET
           - OPTIONS
         paths:
-          - /api/v1/permission/invite/(?<token>\S+)$
+          - ~/api/v1/permission/invite/(?<token>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -379,7 +379,7 @@ services:
           - GET
           - OPTIONS
         paths:
-          - /api/v1/permission/object/(?<objectId>\S+)$
+          - ~/api/v1/permission/object/(?<objectId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -389,7 +389,7 @@ services:
           - PUT
           - OPTIONS
         paths:
-          - /api/v1/permission/object/(?<objectId>\S+)$
+          - ~/api/v1/permission/object/(?<objectId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
@@ -399,7 +399,7 @@ services:
           - DELETE
           - OPTIONS
         paths:
-          - /api/v1/permission/object/(?<objectId>\S+)$
+          - ~/api/v1/permission/object/(?<objectId>\S+)$
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca

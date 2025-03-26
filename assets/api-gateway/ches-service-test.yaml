@@ -247,7 +247,7 @@ services:
         methods:
           - GET
         paths:
-          - /api/v1/status/(?<msgId>\S+)$
+          - ~/api/v1/status/(?<msgId>\S+)$
         strip_path: false
         hosts:
           - ches-test.api.gov.bc.ca
@@ -317,7 +317,7 @@ services:
         methods:
           - POST
         paths:
-          - /api/v1/promote/(?<msgId>\S+)$
+          - ~/api/v1/promote/(?<msgId>\S+)$
         strip_path: false
         hosts:
           - ches-test.api.gov.bc.ca
@@ -387,7 +387,7 @@ services:
         methods:
           - DELETE
         paths:
-          - /api/v1/cancel/(?<msgId>\S+)$
+          - ~/api/v1/cancel/(?<msgId>\S+)$
         strip_path: false
         hosts:
           - ches-test.api.gov.bc.ca
