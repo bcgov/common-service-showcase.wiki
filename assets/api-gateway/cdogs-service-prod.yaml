@@ -185,6 +185,14 @@ services:
         hosts:
           - cdogs.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-prod ]
+          route: CDOGS-prod-getTemplate
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-prod ]
           enabled: true
@@ -220,6 +228,14 @@ services:
         hosts:
           - cdogs.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-prod ]
+          route: CDOGS-prod-deleteTemplate
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-prod ]
           enabled: true
@@ -255,6 +271,14 @@ services:
         hosts:
           - cdogs.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-prod ]
+          route: CDOGS-prod-renderReportFromTemplate
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-prod ]
           enabled: true
@@ -290,6 +314,14 @@ services:
         hosts:
           - cdogs.api.gov.bc.ca
         plugins:
+        - name: rate-limiting
+          tags: [ ns.csst1.cdogs-prod ]
+          route: CDOGS-prod-uploadTemplateAndRenderReport
+          config:
+            fault_tolerant: true
+            hide_client_headers: false
+            minute: 200
+            limit_by: "credential"
         - name: jwt-keycloak
           tags: [ ns.csst1.cdogs-prod ]
           enabled: true
