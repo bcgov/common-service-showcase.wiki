@@ -35,7 +35,7 @@
   - [Azure](Azure)
     - [Azure Bastion Guide](Azure-Bastion-Guide)
     - [Azure VM Proxy Tunnel](Azure-VM-proxy-tunnel)
-    - [Azure VM SCP](Azure VM SCP)
+    - [Azure VM SCP](Azure-VM-SCP)
 - [Observability](Observability)
   - Logging
     - [Checking Logs](Checking-Logs)
