@@ -144,6 +144,49 @@ services:
         strip_path: false
         hosts:
           - coms-test.api.gov.bc.ca
+        plugins:
+          - name: rate-limiting
+            tags: [ ns.csst1.coms-test, OAS3_import ]
+            route: COMS-prod-searchObjects
+            config:
+              fault_tolerant: true
+              hide_client_headers: false
+              minute: 200
+              limit_by: consumer
+          - name: rate-limiting
+            tags: [ ns.csst1.coms-test, OAS3_import ]
+            route: COMS-prod-searchObjects
+            consumer:
+              id: ce26955a-cf08-4907-9427-12d01c8bd94c
+            config:
+              fault_tolerant: true
+              hide_client_headers: false
+              minute: 100
+              limit_by: ip
+          - name: jwt-keycloak
+            tags: [ ns.csst1.coms-test, OAS3_import ]
+            enabled: true
+            config:
+              algorithm: RS256
+              well_known_template: https://test.loginproxy.gov.bc.ca/auth/realms/standard/.well-known/openid-configuration
+              allowed_iss:
+              - https://test.loginproxy.gov.bc.ca/auth/realms/standard
+              run_on_preflight: true
+              iss_key_grace_period: 10
+              maximum_expiration: 0
+              claims_to_verify:
+              - exp
+              uri_param_names:
+              - jwt
+              cookie_names: []
+              scope: null
+              roles: null
+              realm_roles: null
+              client_roles: null
+              anonymous: ce26955a-cf08-4907-9427-12d01c8bd94c
+              consumer_match: true
+              consumer_match_claim_custom_id: true
+              consumer_match_ignore_not_found: false
       - tags: [ ns.csst1.coms-test, OAS3_import ]
         name: COMS-test-readObject
         # disable writing payload to temp disk in gateway for speed gains
