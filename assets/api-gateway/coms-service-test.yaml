@@ -112,6 +112,16 @@ services:
         hosts:
           - coms-test.api.gov.bc.ca
       - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-toggleBucketPublic
+        methods:
+          - PATCH
+          - OPTIONS
+        paths:
+          - ~/api/v1/bucket/(?<bucketId>\S+)/public$
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
         name: COMS-test-searchMetadata
         methods:
           - GET
@@ -450,3 +460,12 @@ services:
         strip_path: false
         hosts:
           - coms-test.api.gov.bc.ca
+    plugins:
+      - name: rate-limiting
+        service: COMS-test
+        tags: [ ns.csst1.coms-test, OAS3_import ]
+        config:
+          fault_tolerant: true
+          hide_client_headers: false
+          limit_by: ip
+          minute: 500

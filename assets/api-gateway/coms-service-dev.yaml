@@ -115,6 +115,16 @@ services:
         hosts:
           - coms-dev.api.gov.bc.ca
       - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-toggleBucketPublic
+        methods:
+          - PATCH
+          - OPTIONS
+        paths:
+          - ~/api/v1/bucket/(?<bucketId>\S+)/public$
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
         name: COMS-dev-searchMetadata
         methods:
           - GET
@@ -454,3 +464,12 @@ services:
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
+    plugins:
+      - name: rate-limiting
+        service: COMS-dev
+        tags: [ ns.csst1.coms-dev, OAS3_import ]
+        config:
+          fault_tolerant: true
+          hide_client_headers: false
+          limit_by: ip
+          minute: 500
