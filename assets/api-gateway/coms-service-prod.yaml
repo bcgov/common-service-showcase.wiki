@@ -410,6 +410,95 @@ services:
         strip_path: false
         hosts:
           - coms.api.gov.bc.ca
+#
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-bucketIdpSearchPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/idp/bucket
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-bucketIdpListPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-bucketIdpAddPermissions
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-bucketIdpRemovePermissions
+        methods:
+          - DELETE
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-objectIdpSearchPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/idp/object
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-objectIdpListPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-objectIdpAddPermissions
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-prod, OAS3_import ]
+        name: COMS-prod-objectIdpRemovePermissions
+        methods:
+          - DELETE
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms.api.gov.bc.ca
+#
       - tags: [ ns.csst1.coms-prod, OAS3_import ]
         name: COMS-prod-searchTags
         methods:

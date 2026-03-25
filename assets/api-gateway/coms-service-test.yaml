@@ -410,6 +410,97 @@ services:
         strip_path: false
         hosts:
           - coms-test.api.gov.bc.ca
+
+#
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-bucketIdpSearchPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/idp/bucket
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-bucketIdpListPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-bucketIdpAddPermissions
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-bucketIdpRemovePermissions
+        methods:
+          - DELETE
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-objectIdpSearchPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/idp/object
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-objectIdpListPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-objectIdpAddPermissions
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-test, OAS3_import ]
+        name: COMS-test-objectIdpRemovePermissions
+        methods:
+          - DELETE
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-test.api.gov.bc.ca
+#
+
       - tags: [ ns.csst1.coms-test, OAS3_import ]
         name: COMS-test-searchTags
         methods:

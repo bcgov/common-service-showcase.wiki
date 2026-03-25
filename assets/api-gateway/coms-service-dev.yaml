@@ -413,6 +413,95 @@ services:
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
+#
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-bucketIdpSearchPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/idp/bucket
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-bucketIdpListPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-bucketIdpAddPermissions
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-bucketIdpRemovePermissions
+        methods:
+          - DELETE
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/bucket/(?<bucketId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-objectIdpSearchPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - /api/v1/permission/idp/object
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-objectIdpListPermissions
+        methods:
+          - GET
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-objectIdpAddPermissions
+        methods:
+          - PUT
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+
+      - tags: [ ns.csst1.coms-dev, OAS3_import ]
+        name: COMS-dev-objectIdpRemovePermissions
+        methods:
+          - DELETE
+          - OPTIONS
+        paths:
+          - ~/api/v1/permission/idp/object/(?<objectId>\S+)$
+        strip_path: false
+        hosts:
+          - coms-dev.api.gov.bc.ca
+#
       - tags: [ ns.csst1.coms-dev, OAS3_import ]
         name: COMS-dev-searchTags
         methods:
@@ -423,7 +512,6 @@ services:
         strip_path: false
         hosts:
           - coms-dev.api.gov.bc.ca
-
       - tags: [ ns.csst1.coms-dev, OAS3_import ]
         name: COMS-dev-searchUsers
         methods:
