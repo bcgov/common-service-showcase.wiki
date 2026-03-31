@@ -9,7 +9,9 @@
 
     `openssl req -new -newkey rsa:2048 -nodes -out bcbox.nrs.gov.bc.ca.csr -keyout bcbox.nrs.gov.bc.ca.key -subj "/C=CA/ST=British Columbia/L=Victoria/O=Government of the Province of British Columbia/OU=Ministry of Water Land and Resource Stewardship/CN=bcbox.nrs.gov.bc.ca"`
 
-    This will create the `.csr` and `.key` files in the current directory
+    This will create the `.csr` and `.key` files in the current directory.
+
+Note: `openssl` is bundled with the git cli. if you get errors when you run the command due to escaping of backslashes you can try appending the subject param like `//C=CA/C=CA/ST=British Columbia...`
 
 3. Attach the `.csr` file to the service desk ticket.
 
