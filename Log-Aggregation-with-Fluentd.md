@@ -8,7 +8,7 @@ OpenShift Templates:
 
 - [Build Config - fluentd.bc.yaml](assets/templates/fluentd.bc.yaml)
 - [Config Map - fluent.conf](assets/templates/fluent.conf)
-- [Deployment Config - fluentd.dc.yaml](assets/templates/fluentd.dc.yaml)
+- [Deployment - fluentd.dc.yaml](assets/templates/fluentd.deploy.yaml)
 - [Network Policy - allow-openshift-ingress-to-fluentd-master-app.yaml](assets/templates/allow-openshift-ingress-to-fluentd-master-app.yaml)
 
 ## Build the Fluentd image
@@ -37,8 +37,9 @@ oc start-build -n $NAMESPACE $APP_NAME-$INSTANCE
 
 This configuration of the Fluentd container receives logs from a fluent-bit sidecar that runs on someof our other applications, and outputs error notifications to the Showcase Team's Discord channel.
 
-Create a Config Map from the file /fluent.conf
-note: config map Key for this file must be named `fluent.conf`
+Create a Config Map from the file `/fluent.conf`
+
+*Note:* Config Map Key for this file must be named `fluent.conf`
 
 ``` bash
 oc create -n $NAMESPACE configmap $APP_NAME-$INSTANCE-config --from-file=fluent.conf
@@ -52,7 +53,7 @@ Create the deployment in OpenShift by referencing the Deployment Config template
 # set an environment variable in your CLI session for the http route to the Fluentd service
 export HOST_ROUTE=fluentd-csst.apps.silver.devops.gov.bc.ca
 
-oc process -n $NAMESPACE -f fluentd.dc.yaml -p INSTANCE=$INSTANCE -p NAMESPACE=$NAMESPACE -p APP_NAME=$APP_NAME -p HOST_ROUTE=$HOST_ROUTE -o yaml | oc apply -n $NAMESPACE -f -
+oc process -n $NAMESPACE -f fluentd.deploy.yaml -p INSTANCE=$INSTANCE -p NAMESPACE=$NAMESPACE -p APP_NAME=$APP_NAME -p HOST_ROUTE=$HOST_ROUTE -o yaml | oc apply -n $NAMESPACE -f -
 ```
 
 ## Network Policy

@@ -40,20 +40,31 @@ objects:
         app: ${APP_NAME}-${INSTANCE}
         role: ${APP_NAME}
 
-  - apiVersion: v1
-    kind: DeploymentConfig
+  - apiVersion: apps/v1
+    kind: Deployment
     metadata:
       name: ${APP_NAME}-${INSTANCE}
+      annotations:
+        image.openshift.io/triggers: |
+          [
+            {
+              "from": {
+                "kind": "ImageStreamTag",
+                "name": "${APP_NAME}-custom:${INSTANCE}",
+                "namespace": "${NAMESPACE}"
+              },
+              "fieldPath": "spec.template.spec.containers[?(@.name==\"app\")].image",
+              "paused": false
+            }
+          ]
     spec:
       replicas: 2
       selector:
-        app: ${APP_NAME}-${INSTANCE}
-        role: ${APP_NAME}
+        matchLabels:
+          app: ${APP_NAME}-${INSTANCE}
+          role: ${APP_NAME}
       strategy:
-        type: Rolling
-        resources: {}
-        rollingParams:
-          timeoutSeconds: 600
+        type: RollingUpdate
       template:
         metadata:
           labels:
@@ -118,18 +129,6 @@ objects:
                 - containerPort: 8080
                   name: http-plugin
                   protocol: TCP
-      test: false
-      triggers:
-        - type: ConfigChange
-        - type: ImageChange
-          imageChangeParams:
-            automatic: true
-            containerNames:
-              - app
-            from:
-              kind: ImageStreamTag
-              name: "${APP_NAME}-custom:${INSTANCE}"
-              namespace: "${NAMESPACE}"
 parameters:
   - name: APP_NAME
     description: Application name
