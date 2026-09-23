@@ -2,10 +2,12 @@
 
 ## Steps to create or renew a SSL on OpenShift
 
-1. Create a **service desk ticket** with Infrastructure & Middle Tier Services:
-<https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1/create/941>
+1. Create a **service desk ticket** with CITZ Identity Management Solutions CITZ:EX - IMS@gov.bc.ca:
 
-2. Generate a **Certificate Signing Request (CSR)** and Key using openssl cli on your workstation run the following command:
+https://citz-imb.atlassian.net/servicedesk/customer/portal/5/group/286/create/135
+
+2. Generate a **Certificate Signing Request (CSR)** and Key using openssl cli on your workstation.<br />
+Using BCBox as an example, run the following command:
 
     `openssl req -new -newkey rsa:2048 -nodes -out bcbox.nrs.gov.bc.ca.csr -keyout bcbox.nrs.gov.bc.ca.key -subj "/C=CA/ST=British Columbia/L=Victoria/O=Government of the Province of British Columbia/OU=Ministry of Water Land and Resource Stewardship/CN=bcbox.nrs.gov.bc.ca"`
 
@@ -13,19 +15,9 @@
 
     ***Note:*** `openssl` is bundled with the git cli. if you get errors when you run the command due to escaping of backslashes you can try appending the subject param like `//C=CA/C=CA/ST=British Columbia...`
 
-3. **Attach the `.csr` file** to the service desk ticket.
+3. **Attach the `.csr` file** to the service desk ticket or send them it by email.
 
-4. Attach the **iStore billing codes** to the service desk ticket. There are six: 
-    - Client
-    - Responsibility
-    - Service Line
-    - Project
-    - Expense Authority
-    - TCA Account (Also called Financial Reporting account)
-
-    ***Note:*** This step may not be required if you are doing a renewal, or if the infrastructure team have your details already. Referencing the name of the person on Infrastructure and Middle Tier who handled our last certificate renewal should be sufficient.
-
-5. **Infrastructure will place an iStore order** for the certificate and attach the required files to the the service desk ticket. Typically these are:
+5. **IMS will generate the certificate and attach or reply with the required files. Typically these are:
 
     - the original .csr file (which we don't need other than to check it matches our request)
 
